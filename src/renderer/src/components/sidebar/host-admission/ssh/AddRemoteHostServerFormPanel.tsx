@@ -39,7 +39,7 @@ export function AddRemoteHostServerFormPanel({
         <DialogDescription>
           {t(
             'auto.components.sidebar.AddRemoteHostDialog.serverDescription',
-            'Pair with Coto running on another computer.'
+            'Pair with Coto on another computer on the same network.'
           )}
         </DialogDescription>
       </DialogHeader>

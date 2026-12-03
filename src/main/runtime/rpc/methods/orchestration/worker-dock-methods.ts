@@ -19,12 +19,13 @@ import {
   refreshWorkerDockActivity,
   workerDockActivitySource
 } from '../../../orchestration/dock/worker-dock-activity'
+import {
+  refreshWorkerDockElsewhereActivity,
+  releaseWorkerDockElsewhereActivity,
+  workerDockElsewhereActivitySource
+} from '../../../orchestration/dock/worker-dock-elsewhere-activity'
 import { subscribeWorkerDock } from '../../../orchestration/dock/worker-dock-stream'
 import { stopWorkerAndHelpers } from './worker/worker-stop'
-import {
-  holdWorkerDockStopping,
-  isConfirmedWorkerStop
-} from '../../../orchestration/dock/worker-dock-owner-stop'
 import { OrchestrationError } from '../../../orchestration/orchestration-error'
 import { isPersonCaller } from './access/worker-approval-access'
 import type { RpcContext } from '../../core'
@@ -56,8 +57,17 @@ export const ORCHESTRATION_WORKER_DOCK_METHODS = [
       if (!request.seed) {
         refreshWorkerDockActivity(db, request.party, runtime)
       }
-      const result = readWorkerDock(db, request)
-      return result
+      // Other chats' counted ready workers are refreshed on every read, seeds included; the copy
+      // is kept only while an open island of this chat watches them.
+      try {
+        return readWorkerDock(db, request, {
+          refreshElsewhere: (ready) => {
+            refreshWorkerDockElsewhereActivity(db, source, ready, runtime)
+          }
+        })
+      } finally {
+        releaseWorkerDockElsewhereActivity(db, source)
+      }
     }
   }),
   defineOrchestrationMethod({
@@ -87,7 +97,7 @@ export const ORCHESTRATION_WORKER_DOCK_METHODS = [
       rule: requireOwner
     },
     params: WorkerDockStop,
-    handler: async ({ party, dispatch, requestId }, { runtime, orchestrationMutation }) => {
+    handler: async ({ party, dispatch }, { runtime, orchestrationMutation }) => {
       const db = runtime.getOrchestrationDb()
       const source = workerDockSession(party)
       if (db.getFederatedDispatch(dispatch)) {
@@ -97,7 +107,7 @@ export const ORCHESTRATION_WORKER_DOCK_METHODS = [
         )
       }
       const fact = db.db
-        .prepare('SELECT source, settlement FROM worker_dock_facts WHERE dispatch_id = ?')
+        .prepare('SELECT source FROM worker_dock_facts WHERE dispatch_id = ?')
         .get(dispatch)
       if (!fact || fact.source !== source) {
         throw new OrchestrationError(
@@ -105,33 +115,8 @@ export const ORCHESTRATION_WORKER_DOCK_METHODS = [
           'This worker is not part of this source session.'
         )
       }
-      db.db
-        .prepare(
-          'INSERT OR IGNORE INTO worker_dock_owner_stops(request_id, source, dispatch_id) VALUES(?, ?, ?)'
-        )
-        .run(requestId, source, dispatch)
-      const request = db.db
-        .prepare(
-          'SELECT source, dispatch_id, receipt FROM worker_dock_owner_stops WHERE request_id = ?'
-        )
-        .get(requestId)
-      if (request?.source !== source || request.dispatch_id !== dispatch) {
-        throw new OrchestrationError(
-          'invalid_argument',
-          'Stop request identity was already used for another worker.'
-        )
-      }
-      if (typeof request.receipt === 'string') {
-        return JSON.parse(request.receipt)
-      }
-      return holdWorkerDockStopping(db, dispatch, async () => {
-        const receipt = await stopWorkerAndHelpers(runtime, dispatch, orchestrationMutation)
-        db.db
-          .prepare(`UPDATE worker_dock_owner_stops SET receipt = ?, confirmed = ?, settlement =
-          (SELECT settlement FROM worker_dock_facts WHERE dispatch_id = ?) WHERE request_id = ?`)
-          .run(JSON.stringify(receipt), Number(isConfirmedWorkerStop(receipt)), dispatch, requestId)
-        return receipt
-      })
+      // The worker-stop owner: a repeat joins the stop in flight or finds the worker settled.
+      return stopWorkerAndHelpers(runtime, dispatch, orchestrationMutation)
     }
   }),
   defineOrchestrationStreamingMethod({
@@ -158,7 +143,8 @@ export const ORCHESTRATION_WORKER_DOCK_METHODS = [
           emit,
           workerDockActivitySource(db, party, runtime),
           includeRows !== false,
-          currentOnly
+          currentOnly,
+          workerDockElsewhereActivitySource(db, workerDockSession(party), runtime)
         )
         runtime.registerSubscriptionCleanup(
           key,

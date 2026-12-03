@@ -8,6 +8,7 @@ import {
 import { PluginKillListStore } from './plugin-kill-list-store'
 import { fetchBoundedJson } from './plugin-bounded-json-fetch'
 
+const PLUGIN_KILL_LIST_FETCH_ENABLED = false
 export const PLUGIN_KILL_LIST_URL = 'https://coto.app/plugins/kill-list.json'
 const PLUGIN_KILL_LIST_DOWNLOAD_LIMIT = 4 * 1024 * 1024
 // Why: revocations must reach sessions that stay open for days, not only fresh launches.
@@ -156,6 +157,10 @@ export async function fetchPluginKillList(
   fetcher: typeof fetch = fetch,
   url = PLUGIN_KILL_LIST_URL
 ): Promise<PluginKillList> {
+  // Coto has no plugin safety-list server; never contact a third-party host for it.
+  if (!PLUGIN_KILL_LIST_FETCH_ENABLED) {
+    return emptyKillList()
+  }
   const json = await fetchBoundedJson(fetcher, url, {
     label: 'plugin kill-list',
     maxBytes: PLUGIN_KILL_LIST_DOWNLOAD_LIMIT,

@@ -1,5 +1,6 @@
 import { clampUtf8TextPrefix } from '../../../src/shared/text/utf8-byte-limits'
 
+const CONNECTION_DIAGNOSTICS_UPLOAD_ENABLED = false
 const CONNECTION_DIAGNOSTICS_ENDPOINT = 'https://coto.app/v1/feedback'
 const SUBMISSION_TIMEOUT_MS = 10_000
 const MAX_SUBMISSION_BYTES = 64 * 1024
@@ -17,6 +18,10 @@ export async function submitConnectionDiagnostics(
   submission: ConnectionDiagnosticsSubmission,
   fetchImpl: (url: string, init: RequestInit) => Promise<Response> = fetch
 ): Promise<ConnectionDiagnosticsSubmissionResult> {
+  // Coto has no diagnostics server; reports are never uploaded.
+  if (!CONNECTION_DIAGNOSTICS_UPLOAD_ENABLED) {
+    return { ok: false, error: 'Diagnostics upload is disabled in Coto.' }
+  }
   const report = boundConnectionDiagnosticsReport(submission.report)
   const controller = new AbortController()
   const timeout = setTimeout(() => controller.abort(), SUBMISSION_TIMEOUT_MS)

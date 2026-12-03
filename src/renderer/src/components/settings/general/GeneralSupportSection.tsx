@@ -1,8 +1,4 @@
-type GeneralSupportSectionProps = {
-  inline?: boolean
-  hasPrecedingSections: boolean
-}
-
-export function GeneralSupportSection(_props: GeneralSupportSectionProps): null {
+// Coto shows no GitHub star action and never queries star state.
+export function GeneralSupportStarAction(): null {
   return null
 }

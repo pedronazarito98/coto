@@ -1,5 +1,6 @@
 import { net } from 'electron'
 import { compareVersions, isValidVersion } from '../releases/updater-fallback'
+import { recordRolloutPayload } from '../rollout/rollout-flags'
 
 export type NudgeConfig = {
   id: string
@@ -7,7 +8,13 @@ export type NudgeConfig = {
   maxVersion?: string
 }
 
+const NUDGE_FETCH_ENABLED = false
+
 export async function fetchNudge(): Promise<NudgeConfig | null> {
+  // Coto never polls a nudge server.
+  if (!NUDGE_FETCH_ENABLED) {
+    return null
+  }
   try {
     const res = await net.fetch('https://coto.app/whats-new/nudge.json', {
       signal: AbortSignal.timeout(5000)
@@ -20,6 +27,8 @@ export async function fetchNudge(): Promise<NudgeConfig | null> {
     if (!json || typeof json !== 'object' || Array.isArray(json)) {
       return null
     }
+    // Rides the campaign poll, independent of whether a nudge is active.
+    void recordRolloutPayload(json)
 
     const { id, minVersion, maxVersion } = json as Record<string, unknown>
     if (typeof id !== 'string' || !id.trim()) {

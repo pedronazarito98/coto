@@ -1,3 +1,9 @@
+import { app, powerMonitor } from 'electron'
+import {
+  AUTO_UPDATE_CHECK_INTERVAL_MS,
+  TEAM_POLICY_CHECK_RETRY_MS
+} from '../lifecycle/updater-state'
+import { isTeamUpdatesDisabled, type TeamUpdatePolicy } from '../releases/updater-release-policy'
 import { UpdaterBuildSelection } from '../releases/updater-build-selection'
 
 export abstract class UpdaterNudge extends UpdaterBuildSelection {
@@ -9,6 +15,86 @@ export abstract class UpdaterNudge extends UpdaterBuildSelection {
     if (this.nudgeCheckTimer) {
       clearTimeout(this.nudgeCheckTimer)
       this.nudgeCheckTimer = null
+    }
+  }
+
+  protected armAutomaticUpdateSchedules(options?: {
+    lastUpdateCheckAt?: number | null
+    forceImmediate?: boolean
+  }): void {
+    if (!this.areBackgroundUpdateChecksEnabled()) {
+      this.clearAutomaticUpdateTimers()
+      return
+    }
+    if (!this.nudgeCheckTimer) {
+      this.scheduleUpdateNudgeCheck()
+    }
+    if (this.autoUpdateCheckTimer) {
+      return
+    }
+    const lastCheck = options?.lastUpdateCheckAt ?? this._getLastUpdateCheckAt?.() ?? null
+    const msSince = lastCheck === null ? Number.POSITIVE_INFINITY : Date.now() - lastCheck
+    if (msSince >= AUTO_UPDATE_CHECK_INTERVAL_MS || options?.forceImmediate) {
+      this.runBackgroundUpdateCheck()
+      this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
+    } else {
+      this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS - msSince)
+    }
+  }
+
+  protected startAutomaticUpdateMonitors(options?: {
+    lastUpdateCheckAt?: number | null
+    forceImmediate?: boolean
+  }): void {
+    if (this.areBackgroundUpdateChecksEnabled()) {
+      void this.checkForUpdateNudge()
+    }
+    const checkDailyOnWake = () => {
+      if (!this.areBackgroundUpdateChecksEnabled()) {
+        return
+      }
+      void this.checkForUpdateNudge()
+      if (
+        this.backgroundCheckLaunchPending ||
+        this.currentStatus.state === 'checking' ||
+        this.currentStatus.state === 'downloading'
+      ) {
+        return
+      }
+      const lastCheck = this._getLastUpdateCheckAt?.() ?? null
+      const msSince = lastCheck === null ? Number.POSITIVE_INFINITY : Date.now() - lastCheck
+      if (msSince >= AUTO_UPDATE_CHECK_INTERVAL_MS) {
+        this.runBackgroundUpdateCheck()
+        this.scheduleAutomaticUpdateCheck(AUTO_UPDATE_CHECK_INTERVAL_MS)
+      }
+    }
+    powerMonitor.on('resume', checkDailyOnWake)
+    app.on('browser-window-focus', checkDailyOnWake)
+    this.armAutomaticUpdateSchedules(options)
+  }
+
+  protected applyTeamPolicyUpdateChange(next: TeamUpdatePolicy | undefined): void {
+    if (isTeamUpdatesDisabled(next, app.getVersion())) {
+      this.clearAutomaticUpdateTimers()
+      if (
+        this.currentStatus.state === 'available' ||
+        this.currentStatus.state === 'downloading' ||
+        this.currentStatus.state === 'downloaded'
+      ) {
+        this.holdUpdateForTeamPolicy(this.getPendingInstallVersion(), false)
+      }
+      return
+    }
+    if (!this.areBackgroundUpdateChecksEnabled()) {
+      this.clearAutomaticUpdateTimers()
+      return
+    }
+    if (!this.nudgeCheckTimer) {
+      this.scheduleUpdateNudgeCheck()
+    }
+    this.teamPolicyCheckPending = true
+    if (!this.runBackgroundUpdateCheck()) {
+      this.scheduleAutomaticUpdateCheck(TEAM_POLICY_CHECK_RETRY_MS)
     }
   }
 
