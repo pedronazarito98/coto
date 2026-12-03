@@ -1,0 +1,223 @@
+name: Coto macOS Release
+
+run-name: Coto macOS release ${{ inputs.version || inputs.bump }}
+
+# Mac-only release for Coto: bump, tag, build, sign, notarize and publish so installed apps auto-update.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: Version part to bump when no explicit version is given
+        required: true
+        default: patch
+        type: choice
+        options:
+          - patch
+          - minor
+          - major
+      version:
+        description: Exact version to release (e.g. 1.4.300); overrides bump
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: coto-mac-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'pedronazarito98/coto' && github.ref == 'refs/heads/main'
+    runs-on: macos-15
+    timeout-minutes: 120
+    env:
+      ORCA_BACKGROUND_LAUNCH: '1'
+      NODE_OPTIONS: --max-old-space-size=4096
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Setup pnpm
+        uses: pnpm/setup@v2
+        with:
+          install: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: package.json
+          check-latest: true
+          cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            mobile/pnpm-lock.yaml
+
+      # Fail before the version bump lands on main if signing secrets are missing.
+      - name: Verify macOS signing environment
+        run: node config/scripts/desktop-distribution/macos/verify-macos-release-env.mjs
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERTS }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+      - name: Resolve release version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+          EXPLICIT: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          current="$(node -p "require('./package.json').version")"
+          if [[ -n "$EXPLICIT" ]]; then
+            next="${EXPLICIT#v}"
+          else
+            IFS=. read -r major minor patch <<<"${current%%-*}"
+            case "$BUMP" in
+              major) next="$((major + 1)).0.0" ;;
+              minor) next="$major.$((minor + 1)).0" ;;
+              *) next="$major.$minor.$((patch + 1))" ;;
+            esac
+          fi
+          if [[ ! "$next" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Version $next is not X.Y.Z"
+            exit 1
+          fi
+          # electron-updater only installs strictly newer versions; SemVer ranks X.Y.Z above X.Y.Z-rc.N.
+          IFS=. read -r cma cmi cpa <<<"${current%%-*}"
+          IFS=. read -r nma nmi npa <<<"$next"
+          if (( nma != cma )); then newer=$(( nma > cma ))
+          elif (( nmi != cmi )); then newer=$(( nmi > cmi ))
+          elif (( npa != cpa )); then newer=$(( npa > cpa ))
+          else newer=$([[ "$current" == *-* ]] && echo 1 || echo 0)
+          fi
+          if (( newer != 1 )); then
+            echo "::error::Version $next must be greater than current $current"
+            exit 1
+          fi
+          if git rev-parse -q --verify "refs/tags/v$next" >/dev/null; then
+            echo "::error::Tag v$next already exists"
+            exit 1
+          fi
+          echo "version=$next" >>"$GITHUB_OUTPUT"
+          echo "tag=v$next" >>"$GITHUB_OUTPUT"
+          echo "Releasing $current -> $next"
+
+      - name: Resolve electron-builder download versions
+        id: eb-versions
+        run: node -p "const d = require('./package.json').devDependencies; 'versions=electron' + d.electron + '-builder' + d['electron-builder']" >> "$GITHUB_OUTPUT"
+
+      - name: Cache electron-builder downloads
+        uses: actions/cache@v5
+        with:
+          path: |
+            ~/Library/Caches/electron
+            ~/Library/Caches/electron-builder
+          key: electron-builder-mac-${{ steps.eb-versions.outputs.versions }}
+          restore-keys: |
+            electron-builder-mac-
+
+      - name: Install dependencies
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 10
+          max_attempts: 3
+          retry_wait_seconds: 30
+          command: pnpm install --frozen-lockfile --cpu=current,arm64
+
+      - uses: ./.github/actions/install-mobile-dependencies
+
+      - name: Verify macOS entitlements
+        run: pnpm verify:macos-entitlements
+
+      - name: Set package version
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: npm version "$VERSION" --no-git-tag-version --allow-same-version
+
+      - name: Build app
+        run: pnpm run build:release
+        env:
+          ORCA_BUILD_IDENTITY: stable
+
+      - name: Package, sign, notarize and upload draft
+        uses: nick-fields/retry@v4
+        with:
+          timeout_minutes: 45
+          max_attempts: 2
+          retry_wait_seconds: 30
+          command: node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON config/scripts/orcad-distribution/prebuilds/pinned-node-downloads.mjs darwin-arm64 && node config/scripts/native-build/node-addons/ensure-native-runtime.mjs --runtime=electron && ORCA_MAC_RELEASE=1 node config/scripts/desktop-distribution/macos/build-mac-notarization-overlap.mjs --publish always --draft
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ORCA_REUSE_PREPARED_NATIVE_RUNTIME: '1'
+          CSC_LINK: ${{ secrets.MAC_CERTS }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERTS_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+
+      # Builder cannot write the minimum macOS into the manifest; older macOS would install a build that won't launch.
+      - name: Gate the update manifest on the minimum macOS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          node config/scripts/desktop-distribution/macos/gate-mac-update-manifests.mjs dist
+          gh release upload "$TAG" dist/*-mac.yml --repo "$GITHUB_REPOSITORY" --clobber
+
+      - name: Verify required update assets
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          assets="$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets -q '.assets[].name')"
+          for pattern in 'latest-mac.yml' '-arm64-mac.zip$' '\.dmg$'; do
+            if ! grep -qE -- "$pattern" <<<"$assets"; then
+              echo "::error::Release $TAG is missing an asset matching $pattern"
+              exit 1
+            fi
+          done
+
+      # Tag only after artifacts exist, so a failed build leaves no tag behind.
+      - name: Commit version bump and push tag
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add package.json
+          git commit -m "chore(release): $TAG"
+          git tag -a "$TAG" -m "Coto $TAG"
+          git push origin "refs/tags/$TAG"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          gh release edit "$TAG" \
+            --repo "$GITHUB_REPOSITORY" \
+            --title "Coto $TAG — Apple Silicon (arm64), macOS 26+" \
+            --verify-tag \
+            --draft=false \
+            --prerelease=false \
+            --latest
+
+      # After publish: a protected or moved main must not leave the release stuck as a draft.
+      - name: Fast-forward main to the release commit
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if ! git push origin HEAD:main; then
+            echo "::warning::Release $TAG is published, but main could not be fast-forwarded (protected or moved). Bump package.json on main to match $TAG via a PR."
+          fi
