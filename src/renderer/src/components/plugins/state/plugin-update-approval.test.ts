@@ -18,7 +18,7 @@ function previewFor(
   return {
     marketplaceSourceId: 'official',
     marketplaceName: 'Orca Plugins',
-    marketplaceOwner: 'pedronazarito98',
+    marketplaceOwner: 'stablyai',
     marketplaceCommit: 'c',
     pluginKey,
     source: { kind: 'git', url: 'https://github.com/acme/plugin.git', ref: 'v1' },

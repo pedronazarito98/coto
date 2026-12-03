@@ -13,7 +13,7 @@ export function pluginInstallTrustError(
   if (source.kind === 'bundled') {
     return source.bundleId === pluginKey && hasOfficialPluginPublisher(pluginKey)
       ? null
-      : 'bundled plugins must use the official coto publisher'
+      : 'bundled plugins must use the official stablyai publisher'
   }
   if (!isReservedPluginIdentity(pluginKey)) {
     return null

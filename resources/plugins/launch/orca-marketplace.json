@@ -1,12 +1,12 @@
 {
-  "name": "Coto Official Plugins",
-  "owner": "coto",
+  "name": "Orca Official Plugins",
+  "owner": "stablyai",
   "plugins": [
     {
-      "id": "coto.coto-multipass-recipes",
+      "id": "stablyai.orca-multipass-recipes",
       "source": {
         "kind": "git",
-        "url": "https://github.com/coto/coto-multipass-recipes.git",
+        "url": "https://github.com/stablyai/orca-multipass-recipes.git",
         "ref": "v1.0.0"
       },
       "description": "A reviewed starter lifecycle for disposable Multipass workspaces.",

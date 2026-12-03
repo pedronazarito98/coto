@@ -26,7 +26,7 @@ function manifest(version: string, extra: Record<string, unknown> = {}): PluginM
   return pluginManifestSchema.parse({
     manifestVersion: 2,
     id: 'orca-excalidraw',
-    publisher: 'pedronazarito98',
+    publisher: 'stablyai',
     name: 'Excalidraw',
     version,
     execution: 'sandboxed-ui',
@@ -42,9 +42,9 @@ function manifest(version: string, extra: Record<string, unknown> = {}): PluginM
 const installedManifest = manifest('2.1.0')
 
 const installedExcalidraw: PluginHostListEntry = {
-  pluginKey: 'coto.coto-excalidraw',
+  pluginKey: 'stablyai.orca-excalidraw',
   name: 'Excalidraw',
-  publisher: 'pedronazarito98',
+  publisher: 'stablyai',
   version: '2.1.0',
   status: 'idle',
   execution: 'sandboxed-ui',
@@ -60,13 +60,13 @@ const installedExcalidraw: PluginHostListEntry = {
   restarts: 0,
   source: {
     kind: 'marketplace',
-    reference: 'https://github.com/coto/coto-plugins.git (plugins/excalidraw)',
-    url: 'https://github.com/coto/coto-plugins.git',
+    reference: 'https://github.com/stablyai/orca-plugins.git (plugins/excalidraw)',
+    url: 'https://github.com/stablyai/orca-plugins.git',
     path: 'plugins/excalidraw',
     resolvedCommit: 'a'.repeat(40),
     contentHash: 'b'.repeat(64),
     marketplace: {
-      reference: 'https://github.com/coto/coto-plugins.git',
+      reference: 'https://github.com/stablyai/orca-plugins.git',
       ref: 'main',
       resolvedCommit: 'c'
     }
@@ -93,14 +93,10 @@ function preview(
   return {
     marketplaceSourceId: 'official',
     marketplaceName: 'Orca Plugins',
-    marketplaceOwner: 'pedronazarito98',
+    marketplaceOwner: 'stablyai',
     marketplaceCommit: 'c',
     pluginKey: official ? entry.pluginKey : mermaidEntry.pluginKey,
-    source: {
-      kind: 'git',
-      url: 'https://github.com/pedronazarito98/coto-excalidraw.git',
-      ref: 'v2.3.1'
-    },
+    source: { kind: 'git', url: 'https://github.com/stablyai/orca-excalidraw.git', ref: 'v2.3.1' },
     resolvedCommit: 'd'.repeat(40),
     contentHash: 'e'.repeat(64),
     consentFingerprint: 'next',

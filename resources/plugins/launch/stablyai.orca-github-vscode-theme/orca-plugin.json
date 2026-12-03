@@ -1,13 +1,13 @@
 {
   "manifestVersion": 2,
-  "id": "coto-github-vscode-theme",
-  "publisher": "coto",
-  "name": "GitHub Themes for Coto",
+  "id": "orca-github-vscode-theme",
+  "publisher": "stablyai",
+  "name": "GitHub Themes for Orca",
   "version": "1.0.0",
   "execution": "data",
   "description": "GitHub's own VS Code themes: Light Default, Dark Default, Dark Dimmed and the high-contrast variants.",
   "license": "MIT",
-  "repository": "https://github.com/coto/coto-plugins/tree/main/plugins/github-vscode-theme",
+  "repository": "https://github.com/stablyai/orca-plugins/tree/main/plugins/github-vscode-theme",
   "engines": {
     "orca": ">=1.4.245"
   },

@@ -78,10 +78,10 @@ export function pluginRepositoryOrigin(
   return { owner: identity.owner, repository: path ? `${repository} (${path})` : repository }
 }
 
-/** Who an install confirmation asks the reader to trust: the repository owner Coto parsed, else
- *  the publisher. Why the community catalog's Coto-hosted sources name the publisher: Coto mirrors
- *  community plugins there, so the owner would read pedronazarito98; any other catalog cannot use an
- *  Coto repository to put a publisher of its choosing in the prompt. */
+/** Who an install confirmation asks the reader to trust: the repository owner Orca parsed, else
+ *  the publisher. Why the community catalog's Orca-hosted sources name the publisher: Orca mirrors
+ *  community plugins there, so the owner would read stablyai; any other catalog cannot use an
+ *  Orca repository to put a publisher of its choosing in the prompt. */
 export function pluginInstallTrustee(source: {
   url: string
   publisher: string | null

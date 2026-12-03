@@ -15,12 +15,12 @@ function entry(
   categories: string[],
   extra: Partial<PluginMarketplaceHostListing> = {}
 ): PluginListEntry {
-  const official = pluginKey.startsWith('coto.')
+  const official = pluginKey.startsWith('stablyai.')
   return {
     ...pluginListEntryFromListing({
       marketplaceSourceId: official ? 'official' : 'community',
       marketplaceName: official ? 'Orca Official Plugins' : 'Orca Community Plugins',
-      marketplaceOwner: 'pedronazarito98',
+      marketplaceOwner: 'stablyai',
       marketplaceCommit: 'c'.repeat(40),
       pluginKey,
       source: { kind: 'git', url: `https://github.com/${pluginKey}.git`, ref: 'main' },
@@ -40,25 +40,25 @@ const addedHoursAgo = (hours: number): string =>
 
 const entries = [
   entry(
-    'coto.coto-ayu-theme',
+    'stablyai.orca-ayu-theme',
     'Ayu for Orca',
     'Simple, bright and elegant: Ayu Light, Mirage and Dark app themes with matching code and terminal colors.',
     ['themes']
   ),
   entry(
-    'coto.coto-catppuccin-theme',
+    'stablyai.orca-catppuccin-theme',
     'Catppuccin for Orca',
     'Soothing pastel app themes for Orca: Mocha for dark mode and Latte for light mode.',
     ['themes']
   ),
   entry(
-    'coto.coto-excalidraw',
+    'stablyai.orca-excalidraw',
     'Excalidraw',
     'Draw and edit .excalidraw diagrams, and .excalidraw.svg and .excalidraw.png images, right in Orca.',
     ['editors']
   ),
   entry(
-    'coto.coto-material-icons',
+    'stablyai.orca-material-icons',
     'Material Icon Theme for Orca',
     'Colorful Material file icons for about 470 file types and names, with a variant for light themes.',
     ['icons']
@@ -163,10 +163,10 @@ const handlers: CatalogCardHandlers = {
 function setup(): void {
   usePluginInstallCountsStore.setState({
     counts: {
-      'coto.coto-ayu-theme': 2467,
-      'coto.coto-catppuccin-theme': 2134,
-      'coto.coto-excalidraw': 2384,
-      'coto.coto-material-icons': 1576,
+      'stablyai.orca-ayu-theme': 2467,
+      'stablyai.orca-catppuccin-theme': 2134,
+      'stablyai.orca-excalidraw': 2384,
+      'stablyai.orca-material-icons': 1576,
       'thailoc-dev.dev-toolbox': 422
     }
   })
@@ -200,12 +200,12 @@ const fiveNew = (() => {
 /** Highlights over the catalog groups, as the plugins page lays them out. */
 function renderPage(pageEntries: readonly PluginListEntry[]): () => React.JSX.Element {
   const groups = [
-    { id: 'official', title: 'Orca Official Plugins', detail: 'verified · pedronazarito98' },
+    { id: 'official', title: 'Orca Official Plugins', detail: 'verified · stablyai' },
     {
       id: 'community',
       title: 'Orca Community Plugins',
       // Why unverified with the URL: community sources are not official, so the app names the repo.
-      detail: 'unverified · https://github.com/coto/coto-community-plugins.git'
+      detail: 'unverified · https://github.com/stablyai/orca-community-plugins.git'
     }
   ]
   return () => (

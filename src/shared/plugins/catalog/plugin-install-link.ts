@@ -12,7 +12,7 @@ const PLUGIN_INSTALL_LINK_PREFIX = 'coto://plugins'
 
 export const COMMUNITY_MARKETPLACE_GIT_SOURCE: PluginMarketplaceGitSource = {
   kind: 'git',
-  url: 'https://github.com/coto/coto-community-plugins.git',
+  url: 'https://github.com/stablyai/orca-community-plugins.git',
   ref: 'main'
 }
 

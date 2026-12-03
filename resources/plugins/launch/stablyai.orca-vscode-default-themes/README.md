@@ -1,4 +1,4 @@
-# VS Code Default Themes for Coto
+# VS Code Default Themes for Orca
 
 - VS Code Dark+ (dark)
 - VS Code Dark Modern (dark)
@@ -10,8 +10,8 @@ Choose a theme under Settings → Appearance.
 ## Attribution
 
 Converted from the VS Code color theme [Default Themes](https://github.com/microsoft/vscode/tree/main/extensions/theme-defaults) with `tools/import-vscode-theme` in
-[coto/coto-plugins](https://github.com/coto/coto-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
+[stablyai/orca-plugins](https://github.com/stablyai/orca-plugins). The upstream license notice is kept in [LICENSE](LICENSE).
 
 Visual Studio Code is a trademark of Microsoft Corporation. This port is unofficial and not
-endorsed by Microsoft. VS Code's terminal colors are not part of these themes, so Coto's default
+endorsed by Microsoft. VS Code's terminal colors are not part of these themes, so Orca's default
 terminal colors apply.

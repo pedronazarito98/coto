@@ -2,14 +2,14 @@
   "version": 1,
   "plugins": [
     {
-      "pluginKey": "coto.coto-github-vscode-theme",
-      "path": "coto.coto-github-vscode-theme",
-      "contentHash": "14e2f3f43e1a5ac8c136201fc9693167e2bb47edff44ce03ae338e679ed7349f"
+      "pluginKey": "stablyai.orca-github-vscode-theme",
+      "path": "stablyai.orca-github-vscode-theme",
+      "contentHash": "7e17af8557dd0163ee0bc74aca3a6eb227f00bdd4b2ca04a68d78d891a24afb3"
     },
     {
-      "pluginKey": "coto.coto-vscode-default-themes",
-      "path": "coto.coto-vscode-default-themes",
-      "contentHash": "ea719f7302001fa73467e34dcad0f46cb4a77e4bb1e3262f55e4f04350a2441b"
+      "pluginKey": "stablyai.orca-vscode-default-themes",
+      "path": "stablyai.orca-vscode-default-themes",
+      "contentHash": "ce11b29f4c21bedeaa3613e7ce9c4a6863f800e6945754ad1e36d04e24991139"
     }
   ]
 }

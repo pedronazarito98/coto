@@ -16,12 +16,12 @@ function communityListing(
   return {
     marketplaceSourceId: 'community',
     marketplaceName: 'Orca Community Plugins',
-    marketplaceOwner: 'pedronazarito98',
+    marketplaceOwner: 'stablyai',
     marketplaceCommit: 'c',
     pluginKey: `octocat.${id}`,
     source: {
       kind: 'git',
-      url: 'https://github.com/coto/coto-community-plugins.git',
+      url: 'https://github.com/stablyai/orca-community-plugins.git',
       ref: 'main'
     },
     description,
@@ -47,7 +47,7 @@ function entryFor(listing: PluginMarketplaceHostListing): PluginListEntry {
     ...pluginListEntryFromListing(
       listing,
       [listing.marketplaceSourceId],
-      'https://github.com/coto/coto-community-plugins.git'
+      'https://github.com/stablyai/orca-community-plugins.git'
     ),
     installCountEligible: true
   }
@@ -129,14 +129,15 @@ const installedMirror = pluginListEntryFromInstalled(
     restarts: 0,
     source: {
       kind: 'marketplace',
-      reference: 'https://github.com/coto/coto-community-plugins.git (plugins/monospace-themes)',
-      url: 'https://github.com/coto/coto-community-plugins.git',
+      reference:
+        'https://github.com/stablyai/orca-community-plugins.git (plugins/monospace-themes)',
+      url: 'https://github.com/stablyai/orca-community-plugins.git',
       path: 'plugins/monospace-themes',
       authorRepository: 'https://github.com/octocat/monospace-themes.git',
       resolvedCommit: 'd'.repeat(40),
       contentHash: 'e'.repeat(64),
       marketplace: {
-        reference: 'https://github.com/coto/coto-community-plugins.git',
+        reference: 'https://github.com/stablyai/orca-community-plugins.git',
         ref: 'main',
         resolvedCommit: 'c'
       }

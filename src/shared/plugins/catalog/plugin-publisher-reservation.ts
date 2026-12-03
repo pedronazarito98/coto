@@ -3,13 +3,13 @@
 
 /** Publishers only Orca's official catalog may use, plus every name starting with `orca`. */
 export const RESERVED_PLUGIN_PUBLISHERS: readonly string[] = [
-  'coto',
+  'stablyai',
   'official',
   'anthropic',
   'openai',
   'github'
 ]
-export const RESERVED_PLUGIN_PUBLISHER_PREFIX = 'coto'
+export const RESERVED_PLUGIN_PUBLISHER_PREFIX = 'orca'
 
 export function isReservedPluginPublisher(publisher: string): boolean {
   const name = publisher.toLowerCase()

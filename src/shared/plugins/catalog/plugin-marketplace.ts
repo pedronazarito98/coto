@@ -19,10 +19,10 @@ export const PLUGIN_MARKETPLACE_FILENAME = 'orca-marketplace.json'
 export const PLUGIN_MARKETPLACE_ENTRY_LIMIT = 2_048
 export const PLUGIN_MARKETPLACE_CATEGORY_LIMIT = 16
 
-export const OFFICIAL_PLUGIN_PUBLISHER = 'coto'
-export const OFFICIAL_PLUGIN_ID_PREFIX = 'coto-'
-export const OFFICIAL_MARKETPLACE_OWNER = 'coto'
-export const OFFICIAL_MARKETPLACE_REPOSITORY = 'coto-plugins'
+export const OFFICIAL_PLUGIN_PUBLISHER = 'stablyai'
+export const OFFICIAL_PLUGIN_ID_PREFIX = 'orca-'
+export const OFFICIAL_MARKETPLACE_OWNER = 'stablyai'
+export const OFFICIAL_MARKETPLACE_REPOSITORY = 'orca-plugins'
 
 // Why: skill contributions are not supported, so a plugin declaring one fails to install.
 // Shared catalogs this build does not control still list such packs; hide them so users never
@@ -190,7 +190,7 @@ export const marketplaceHeaderFields = {
     pluginFieldDoc('Catalog display name.', NEXT, ['Orca Plugins'])
   ),
   owner: marketplaceOwnerSchema.meta(
-    pluginFieldDoc('Account that publishes the catalog.', NEXT, ['coto'])
+    pluginFieldDoc('Account that publishes the catalog.', NEXT, ['stablyai'])
   )
 }
 
@@ -226,7 +226,7 @@ export type PluginCatalogGitSource = z.infer<typeof catalogV2GitSourceSchema>
 
 export const OFFICIAL_MARKETPLACE_GIT_SOURCE: PluginMarketplaceGitSource = {
   kind: 'git',
-  url: 'https://github.com/coto/coto-plugins.git',
+  url: 'https://github.com/stablyai/orca-plugins.git',
   ref: 'main'
 }
 

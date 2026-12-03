@@ -39,30 +39,38 @@ afterEach(async () => {
 })
 
 describe('plugin install trust', () => {
-  const official = 'https://github.com/coto/coto-plugins.git'
+  const official = 'https://github.com/stablyai/orca-plugins.git'
   const marketplace = (url: string, plugin: string): PluginInstallSource => ({
     kind: 'marketplace',
     marketplace: { url, ref: 'main', resolvedCommit: 'a'.repeat(40) },
     plugin: { url: plugin, ref: 'main' }
   })
   const refused = (key: string): string =>
-    `${key} uses a name reserved for official Coto plugins; Coto installs it only from its official catalog`
+    `${key} uses a name reserved for official Orca plugins; Orca installs it only from its official catalog`
 
   it.each<[string, PluginInstallSource, boolean]>([
-    ['coto.coto-secrets', marketplace(official, 'git@github.com:coto/coto-secrets.git'), true],
-    ['openai.tools', marketplace(official, 'https://github.com/coto/tools.git'), true],
-    ['coto.coto-secrets', marketplace(official, 'https://github.com/attacker/x.git'), false],
     [
-      'coto.coto-secrets',
+      'stablyai.orca-secrets',
+      marketplace(official, 'git@github.com:stablyai/orca-secrets.git'),
+      true
+    ],
+    ['openai.tools', marketplace(official, 'https://github.com/stablyai/tools.git'), true],
+    ['stablyai.orca-secrets', marketplace(official, 'https://github.com/attacker/x.git'), false],
+    [
+      'stablyai.orca-secrets',
       marketplace(
         'https://github.com/acme/plugins.git',
-        'https://github.com/coto/coto-secrets.git'
+        'https://github.com/stablyai/orca-secrets.git'
       ),
       false
     ],
-    ['coto.tools', { kind: 'git', url: 'https://github.com/coto/tools.git', ref: '' }, false],
     [
-      'coto-team.tools',
+      'stablyai.tools',
+      { kind: 'git', url: 'https://github.com/stablyai/tools.git', ref: '' },
+      false
+    ],
+    [
+      'orca-team.tools',
       marketplace('https://gitlab.com/acme/plugins.git', 'https://gitlab.com/acme/t.git'),
       false
     ],
@@ -75,13 +83,13 @@ describe('plugin install trust', () => {
   it('rejects locally installed reserved identities before publication', async () => {
     const sourcePath = await tempRoot('orca-reserved-plugin-')
     const pluginsDir = await tempRoot('orca-plugin-installs-')
-    await writePlugin(sourcePath, 'coto', 'coto-skills')
+    await writePlugin(sourcePath, 'stablyai', 'orca-skills')
 
     await expect(
       installPluginFromLocalPath({ pluginsDir, sourcePath, hostVersion: '1.4.0' })
     ).resolves.toEqual({
       ok: false,
-      error: refused('coto.coto-skills')
+      error: refused('stablyai.orca-skills')
     })
     await expect(readPluginLockfile(pluginsDir)).resolves.toEqual({ version: 1, plugins: {} })
   })
@@ -89,20 +97,20 @@ describe('plugin install trust', () => {
   it('allows the app-bundled path only for the complete official identity', async () => {
     const sourcePath = await tempRoot('orca-bundled-plugin-')
     const pluginsDir = await tempRoot('orca-plugin-installs-')
-    await writePlugin(sourcePath, 'coto', 'coto-skills')
+    await writePlugin(sourcePath, 'stablyai', 'orca-skills')
 
     const result = await installBundledPlugin({
       pluginsDir,
       sourcePath,
       hostVersion: '1.4.0',
-      expectedPluginKey: 'coto.coto-skills'
+      expectedPluginKey: 'stablyai.orca-skills'
     })
 
-    expect(result).toMatchObject({ ok: true, pluginKey: 'coto.coto-skills' })
+    expect(result).toMatchObject({ ok: true, pluginKey: 'stablyai.orca-skills' })
     const lock = await readPluginLockfile(pluginsDir)
-    expect(lock.plugins['coto.coto-skills']?.source).toEqual({
+    expect(lock.plugins['stablyai.orca-skills']?.source).toEqual({
       kind: 'bundled',
-      bundleId: 'coto.coto-skills'
+      bundleId: 'stablyai.orca-skills'
     })
   })
 
