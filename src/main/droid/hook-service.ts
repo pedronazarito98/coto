@@ -165,7 +165,7 @@ function writeDroidConfigFiles(files: DroidConfigFiles, command: string | null):
 function describeUneditableHooksFile(hooksFile: DroidHooksFile, missing: string[]): string | null {
   return !hooksFile.editable &&
     missing.some((eventName) => Object.hasOwn(hooksFile.events, eventName))
-    ? `${hooksFile.path} has comments; Orca cannot edit it`
+    ? `${hooksFile.path} has comments; Coto cannot edit it`
     : null
 }
 

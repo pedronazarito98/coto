@@ -22,7 +22,7 @@ export async function fetchLatestStableReleaseTag(
       return { tag: null }
     }
     const target = new URL(response.redirectUrl, latestUrl)
-    const match = target.pathname.match(/^\/pedronazarito98\/orca\/releases\/tag\/([^/]+)$/)
+    const match = target.pathname.match(/^\/pedronazarito98\/coto\/releases\/tag\/([^/]+)$/)
     if (target.origin !== 'https://github.com' || !match) {
       return { tag: null }
     }

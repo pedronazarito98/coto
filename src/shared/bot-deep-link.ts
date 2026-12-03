@@ -16,7 +16,7 @@ export type BotDeepLink = {
 export type ConnectorLinkSource = ConnectorConnectSource
 
 /**
- * `orca://<source>/link?t=<result>` from a connect trip's "Open Orca", when this computer had no
+ * `coto://<source>/link?t=<result>` from a connect trip's "Open Coto", when this computer had no
  * loopback port: the trip's one-time result, redeemed as is.
  */
 export type ConnectorLinkDeepLink = { source: ConnectorLinkSource; token: string }
@@ -34,7 +34,7 @@ export function parseConnectorLinkUrl(value: string): ConnectorLinkDeepLink | nu
   }
   const source = CONNECTOR_CONNECT_SOURCES.find((known) => known === url.host)
   const token = url.searchParams.get('t')
-  return url.protocol === 'orca:' &&
+  return url.protocol === 'coto:' &&
     source !== undefined &&
     /^\/link\/?$/.test(url.pathname) &&
     token !== null &&

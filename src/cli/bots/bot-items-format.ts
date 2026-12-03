@@ -178,7 +178,7 @@ function shownLinkLines(links: readonly BotItemLinkView[]): string[] {
 }
 
 function eventLine(event: BotItemEvent): string | null {
-  const who = event.actor.kind === 'bot' ? '' : event.actor.kind === 'owner' ? 'Owner: ' : 'Orca: '
+  const who = event.actor.kind === 'bot' ? '' : event.actor.kind === 'owner' ? 'Owner: ' : 'Coto: '
   const data = event.data
   const words = (() => {
     switch (event.kind) {

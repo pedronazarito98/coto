@@ -421,7 +421,7 @@ describe('daemon-host copy with the production manifest', () => {
     const daemonChunks = [chunkAPath, chunkBPath]
     const sources = {
       appDir: installDir,
-      execPath: join(installDir, 'Coto.exe'),
+      execPath: join(installDir, 'Orca.exe'),
       resourcesPath: join(installDir, 'resources'),
       entrySourcePath,
       entryRelPath: toPosixRelative(installDir, entrySourcePath),

@@ -267,7 +267,7 @@ function unverifiable(dispatchId: string, reason: string): OrchestrationError {
 function notRestartable(dispatchId: string): OrchestrationError {
   return new OrchestrationError(
     'worker_not_restartable',
-    `Dispatch ${dispatchId} has no worker Orca started that it can continue; start a new worker with worker-start. No effects were applied.`,
+    `Dispatch ${dispatchId} has no worker Coto started that it can continue; start a new worker with worker-start. No effects were applied.`,
     { effectsApplied: false }
   )
 }
