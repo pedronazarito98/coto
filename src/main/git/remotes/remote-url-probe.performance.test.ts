@@ -89,7 +89,12 @@ describe('signed remote URL and stand-in probe caching', () => {
     expect(d?.trim()).toBe('https://github.com/pedronazarito98/coto.git')
     expect(spawns.getUrlCount()).toBe(1)
 
-    git(repoPath, ['remote', 'set-url', 'origin', 'https://github.com/pedronazarito98/coto-next.git'])
+    git(repoPath, [
+      'remote',
+      'set-url',
+      'origin',
+      'https://github.com/pedronazarito98/coto-next.git'
+    ])
     const updated = await getRemoteUrl(repoPath)
     expect(updated).toBe('https://github.com/pedronazarito98/coto-next.git')
     expect(spawns.getUrlCount()).toBe(2)
@@ -107,7 +112,12 @@ describe('signed remote URL and stand-in probe caching', () => {
     )
     expect(spawns.getUrlCount()).toBe(1)
 
-    git(repoPath, ['remote', 'add', 'missing-remote', 'https://github.com/pedronazarito98/coto.git'])
+    git(repoPath, [
+      'remote',
+      'add',
+      'missing-remote',
+      'https://github.com/pedronazarito98/coto.git'
+    ])
     const added = await readRemoteUrl({ repoPath }, 'missing-remote')
     expect(added?.trim()).toBe('https://github.com/pedronazarito98/coto.git')
     expect(spawns.getUrlCount()).toBe(2)
@@ -154,7 +164,12 @@ describe('signed remote URL and stand-in probe caching', () => {
     let secondRead: Promise<string | null>
     try {
       await Promise.race([firstStarted.promise, firstRead])
-      git(repoPath, ['remote', 'set-url', 'origin', 'https://github.com/pedronazarito98/coto-new.git'])
+      git(repoPath, [
+        'remote',
+        'set-url',
+        'origin',
+        'https://github.com/pedronazarito98/coto-new.git'
+      ])
       secondRead = readRemoteUrl({ repoPath }, 'origin')
     } finally {
       releaseFirst.resolve()
@@ -182,7 +197,12 @@ describe('signed remote URL and stand-in probe caching', () => {
     expect(spawns.getUrlCount()).toBe(1)
 
     // Without a config signature nothing proves the answer is still current, so the next read re-probes.
-    git(repoPath, ['remote', 'set-url', 'github', 'https://github.com/pedronazarito98/coto-fork.git'])
+    git(repoPath, [
+      'remote',
+      'set-url',
+      'github',
+      'https://github.com/pedronazarito98/coto-fork.git'
+    ])
     expect((await readRemoteUrl({ repoPath }, 'github'))?.trim()).toBe(
       'https://github.com/pedronazarito98/coto-fork.git'
     )

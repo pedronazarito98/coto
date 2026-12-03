@@ -101,7 +101,9 @@ export const githubConnectedGhSignedOut = defineFixture({
         value: {
           installUrl: 'https://github.com/apps/orca-ide/installations/new',
           account: { userId: '42', login: 'cos-orca' },
-          installations: [{ installationId: '1', accountLogin: 'pedronazarito98', repositories: null }],
+          installations: [
+            { installationId: '1', accountLogin: 'pedronazarito98', repositories: null }
+          ],
           defaultBotId: null,
           gh: 'signed-out'
         }

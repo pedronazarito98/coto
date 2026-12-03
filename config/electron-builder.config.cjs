@@ -97,11 +97,7 @@ const {
   verifySkillsCliRuntime
 } = require('./scripts/runtime-verification/skills-cli/verify-skills-cli-runtime.cjs')
 const { assertNotDarkBuild } = require('./dark-build-switches.cjs')
-const {
-  applyWindowsInstallerArchiveFilter,
-  getWindowsInstallerArtifactName,
-  getWindowsUpdateChannelPublishOptions
-} = require('./windows-package-architecture.cjs')
+const { applyWindowsInstallerArchiveFilter } = require('./windows-package-architecture.cjs')
 
 applyWindowsInstallerArchiveFilter()
 const {

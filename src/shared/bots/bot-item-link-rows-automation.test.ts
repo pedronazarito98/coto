@@ -56,9 +56,9 @@ describe('automation link rows', () => {
       'Watching PR #48061'
     )
     // An older host sends no triggers: the stored name, as before.
-    expect(itemAutomationRowLabel({ name: 'PR pedronazarito98/coto#48061' }, englishTranslate)).toBe(
-      'PR pedronazarito98/coto#48061'
-    )
+    expect(
+      itemAutomationRowLabel({ name: 'PR pedronazarito98/coto#48061' }, englishTranslate)
+    ).toBe('PR pedronazarito98/coto#48061')
     expect(botItemLinkChipOrder(botItemLinkPage(links, BOT_ITEM_LINK_ROWS).rows)).toHaveLength(
       others.length + 1
     )
