@@ -5,7 +5,7 @@ This narrow harness runs the packaged `Orca.exe` with `ELECTRON_RUN_AS_NODE=1` a
 Run it against an unpacked Windows package:
 
 ```text
-pnpm run smoke:windows-pty-native-capability -- --exe=dist/win-unpacked/Orca.exe
+pnpm run smoke:windows-pty-native-capability -- --exe=dist/win-unpacked/Coto.exe
 ```
 
 The official `v1.4.158` package is the causal red artifact: it fails immediately because its
