@@ -90,8 +90,15 @@ jobs:
             echo "::error::Version $next is not X.Y.Z"
             exit 1
           fi
-          # electron-updater only installs strictly newer versions.
-          if [[ "$(printf '%s\n%s\n' "$current" "$next" | sort -V | tail -1)" != "$next" || "$current" == "$next" ]]; then
+          # electron-updater only installs strictly newer versions; SemVer ranks X.Y.Z above X.Y.Z-rc.N.
+          IFS=. read -r cma cmi cpa <<<"${current%%-*}"
+          IFS=. read -r nma nmi npa <<<"$next"
+          if (( nma != cma )); then newer=$(( nma > cma ))
+          elif (( nmi != cmi )); then newer=$(( nmi > cmi ))
+          elif (( npa != cpa )); then newer=$(( npa > cpa ))
+          else newer=$([[ "$current" == *-* ]] && echo 1 || echo 0)
+          fi
+          if (( newer != 1 )); then
             echo "::error::Version $next must be greater than current $current"
             exit 1
           fi
@@ -180,10 +187,9 @@ jobs:
             fi
           done
 
-      # Commit and tag only after artifacts exist, so a failed build leaves main untouched.
+      # Tag only after artifacts exist, so a failed build leaves no tag behind.
       - name: Commit version bump and push tag
         env:
-          VERSION: ${{ steps.version.outputs.version }}
           TAG: ${{ steps.version.outputs.tag }}
         run: |
           set -euo pipefail
@@ -192,7 +198,7 @@ jobs:
           git add package.json
           git commit -m "chore(release): $TAG"
           git tag -a "$TAG" -m "Coto $TAG"
-          git push origin HEAD:main "$TAG"
+          git push origin "refs/tags/$TAG"
 
       - name: Publish release
         env:
@@ -206,3 +212,12 @@ jobs:
             --draft=false \
             --prerelease=false \
             --latest
+
+      # After publish: a protected or moved main must not leave the release stuck as a draft.
+      - name: Fast-forward main to the release commit
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          if ! git push origin HEAD:main; then
+            echo "::warning::Release $TAG is published, but main could not be fast-forwarded (protected or moved). Bump package.json on main to match $TAG via a PR."
+          fi
