@@ -3201,9 +3201,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "Com estrela"
-      },
       "servers": {
         "readyCount": "{{value0}} prontos",
         "updateAll": "Atualizar tudo",
@@ -9500,10 +9497,6 @@
           "2f3cda96f5": "Fixado para este repositório",
           "ee110e1830": "Nenhuma ref base padrão"
         },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "Dar estrela ao Coto no GitHub",
-          "964acc6bb4": "Dar Estrela"
-        },
         "MobileEmulatorAgentControlRow": {
           "8af7a8bc38": "Os comandos têm como alvo o emulador ativo da worktree atual. As coordenadas são normalizadas de 0 a 1.",
           "c7f3fe0a6e": "Comandos comuns do emulador",
@@ -13932,7 +13925,6 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Reiniciar o Coto",
           "29c56f30ee": "Verificar Atualizações",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Documentação",
@@ -13943,8 +13935,7 @@
           "4e8f5710d3": "Não foi possível reiniciar o Coto.",
           "5161eef55d": "Reiniciando o Coto…",
           "f8a2c91d4e": "Marcos",
-          "b7e4d2a19c": "Integração",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Integração"
         },
         "AddRepoRemoteStep": {
           "6680289908": "/home/user/project",

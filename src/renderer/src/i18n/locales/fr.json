@@ -1941,9 +1941,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "Étoile ajoutée"
-      },
       "servers": {
         "readyCount": "{{value0}} prêts",
         "updateAll": "Tout mettre à jour",
@@ -7644,7 +7641,6 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Redémarrer Coto",
           "29c56f30ee": "Rechercher des mises à jour",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Journal des modifications",
           "cdc87f897e": "Docs",
@@ -7655,8 +7651,7 @@
           "4e8f5710d3": "Impossible de redémarrer Coto.",
           "5161eef55d": "Redémarrage de Coto…",
           "f8a2c91d4e": "Jalons",
-          "b7e4d2a19c": "Prise en main",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Prise en main"
         },
         "SidebarToolbar": {
           "87d0064026": "Tableau des espaces de travail déplacé dans la barre inférieure",
@@ -9502,10 +9497,6 @@
           "5cb5475664": "Confirmer avant de fermer les onglets épinglés",
           "editor_preview_tabs": "Réutiliser un onglet d'aperçu lors de la navigation dans les fichiers",
           "confirm_running_work_close": "Confirmer avant de fermer des conversations ou terminaux actifs"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "Ajouter une étoile à Coto sur GitHub",
-          "964acc6bb4": "Ajouter une étoile"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Impossible de démarrer le téléchargement de la mise à jour.",
