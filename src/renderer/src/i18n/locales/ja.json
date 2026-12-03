@@ -1519,9 +1519,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "スター済み"
-      },
       "servers": {
         "readyCount": "{{value0}} 件準備完了",
         "updateAll": "すべて更新",
@@ -6985,7 +6982,6 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Coto を再起動",
           "29c56f30ee": "アップデートをチェックする",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "変更履歴",
           "cdc87f897e": "ドキュメント",
@@ -6996,8 +6992,7 @@
           "4e8f5710d3": "Coto を再起動できませんでした。",
           "5161eef55d": "Coto を再起動しています…",
           "f8a2c91d4e": "マイルストーン",
-          "b7e4d2a19c": "オンボーディング",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "オンボーディング"
         },
         "SidebarToolbar": {
           "87d0064026": "ワークスペースボードは下部バーに移動しました",
@@ -8815,10 +8810,6 @@
           "5cb5475664": "ピン留めしたタブを閉じる前に確認",
           "editor_preview_tabs": "ファイルを参照するときにプレビュータブを再利用する",
           "confirm_running_work_close": "実行中のチャットやターミナルを閉じる前に確認する"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "GitHub 上のスター Coto",
-          "964acc6bb4": "スター"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "アップデートのダウンロードを開始できませんでした。",

@@ -127,7 +127,7 @@ describe('Google read output', () => {
     )
     const lines = page.split('\n')
     expect(lines.at(-1)).toBe('Next page: orca gmail search "x" --page p2 --account ada@acme.dev')
-    expect(lines.at(-2)).toMatch(/^\[Orca: truncated at 20000 of \d+ characters\./)
+    expect(lines.at(-2)).toMatch(/^\[Coto: truncated at 20000 of \d+ characters\./)
     expect(lines.at(-3)).toBe('>>>')
   })
 })

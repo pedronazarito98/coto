@@ -210,6 +210,13 @@
     "count": 1
   },
   {
+    "filePath": "mobile/src/diagnostics/connection-diagnostics-submission.ts",
+    "kind": "object-property:error",
+    "text": "Diagnostics upload is disabled in Coto.",
+    "dynamic": false,
+    "count": 1
+  },
+  {
     "filePath": "mobile/src/diagnostics/native-render-log.ts",
     "kind": "object-property:message",
     "text": "Native screen failed to render",

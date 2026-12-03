@@ -3339,7 +3339,6 @@
         }
       }
     },
-    "orchestrationCrew": {},
     "settings": {
       "workspaceCleanup": {
         "activity": {
@@ -3645,7 +3644,7 @@
       "hostSaveFailed": "Coto verified the host but could not save it. Check local settings storage and try again.",
       "idNeedsNewerOrca": "A server with this id already exists in a format that needs a newer version of Coto.",
       "invalidPairingCode": "Invalid pairing code. Expected an coto://pair?... URL or bare pairing payload.",
-      "managedDeployment": "Coto runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `coto environment stop --environment <name> --yes` or use Settings > Coto on your SSH hosts; for a host that is gone, run `coto environment forget --environment <name> --yes`.",
+      "managedDeployment": "Coto runs this server on an SSH host for you; its pairing cannot be replaced or removed here. To decommission it, run `orca environment stop --environment <name> --yes` or use Settings > Coto on your SSH hosts; for a host that is gone, run `orca environment forget --environment <name> --yes`.",
       "nameTaken": "A server named \"{{name}}\" already exists.",
       "repairCloudWorkspace": "This server belongs to a cloud workspace, which pairs it again when it resumes.",
       "repairSaveFailed": "Coto verified the server but could not save the new pairing. Check local settings storage and try again.",
