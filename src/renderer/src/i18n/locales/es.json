@@ -1563,9 +1563,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "Con estrella"
-      },
       "servers": {
         "readyCount": "{{value0}} listos",
         "updateAll": "Actualizar todo",
@@ -7257,7 +7254,6 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Reiniciar Coto",
           "29c56f30ee": "Buscar actualizaciones",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Documentación",
@@ -7268,8 +7264,7 @@
           "4e8f5710d3": "No se pudo reiniciar Coto.",
           "5161eef55d": "Reiniciando Coto...",
           "f8a2c91d4e": "Milestones",
-          "b7e4d2a19c": "Onboarding",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Onboarding"
         },
         "SidebarToolbar": {
           "87d0064026": "El tablero de espacios de trabajo se movió a la barra inferior",
@@ -9130,10 +9125,6 @@
           "5cb5475664": "Confirmar antes de cerrar pestañas fijadas",
           "editor_preview_tabs": "Reutilice una pestaña de vista previa al explorar archivos",
           "confirm_running_work_close": "Confirmar antes de cerrar chats o terminales activos"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "Dale una estrella a Coto en GitHub",
-          "964acc6bb4": "Dar una estrella"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "No se pudo iniciar la descarga de la actualización.",

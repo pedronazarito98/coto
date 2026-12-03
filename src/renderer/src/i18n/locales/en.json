@@ -2389,9 +2389,6 @@
       }
     },
     "about": {
-      "star": {
-        "starred": "Starred"
-      },
       "servers": {
         "readyCount": "{{value0}} ready",
         "updateAll": "Update all",
@@ -8060,7 +8057,6 @@
         "SidebarSettingsHelpMenu": {
           "ad3d3ed7f1": "Restart Coto",
           "29c56f30ee": "Check for Updates",
-          "eb9884e55b": "Discord",
           "5687ab246a": "GitHub",
           "5f83d86d92": "Changelog",
           "cdc87f897e": "Docs",
@@ -8071,8 +8067,7 @@
           "4e8f5710d3": "Couldn't restart Coto.",
           "5161eef55d": "Restarting Coto…",
           "f8a2c91d4e": "Milestones",
-          "b7e4d2a19c": "Onboarding",
-          "c4f8e1b72a": "X"
+          "b7e4d2a19c": "Onboarding"
         },
         "SidebarToolbar": {
           "87d0064026": "Workspace board moved to the bottom bar",
@@ -9910,10 +9905,6 @@
           "editor_preview_tabs": "Reuse a preview tab when browsing files",
           "confirm_running_work_close": "Confirm before closing active chats or terminals",
           "5cb5475664": "Confirm before closing pinned tabs"
-        },
-        "GeneralSupportSection": {
-          "6922c1fa2b": "Star Coto on GitHub",
-          "964acc6bb4": "Star"
         },
         "GeneralUpdateSettingsSection": {
           "02dc082e70": "Could not start the update download.",
