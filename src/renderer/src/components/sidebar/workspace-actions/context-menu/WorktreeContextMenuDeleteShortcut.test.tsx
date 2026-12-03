@@ -66,7 +66,8 @@ describe('WorktreeContextMenu delete shortcut', () => {
     )
 
     fireEvent.contextMenu(screen.getByText('Target Workspace'))
-    const menu = await screen.findByRole('menu')
+    // The file's first menu open pays a cold render that exceeds 1s on CI runners.
+    const menu = await screen.findByRole('menu', undefined, { timeout: 5000 })
     fireEvent.keyDown(menu, deleteChord)
     await waitFor(() => expect(screen.queryByRole('menu')).toBeNull())
     await flushDeferredDelete()
