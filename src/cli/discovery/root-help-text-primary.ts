@@ -155,6 +155,7 @@ export const ROOT_HELP_TEXT_PRIMARY = [
   '  agent wait                Wait for the turn that took an agent send to end',
   '  agent hooks               Inspect and toggle Coto agent lifecycle hooks',
   '  claude-teams              Start Claude Code Agent Teams in the current Coto terminal',
+  '  triage                    Start your agent with a playbook to investigate a Coto problem',
   '',
   'Chats:',
   '  chat rename               Rename a chat tab',

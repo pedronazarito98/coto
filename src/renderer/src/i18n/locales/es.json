@@ -18700,6 +18700,17 @@
             "description": "Comando del plugin {{value0}}",
             "keyword": "comando del plugin",
             "newFileDescription": "Crea un archivo {{value0}} sin título en el espacio de trabajo activo."
+          },
+          "triage": {
+            "title": "Analizar un problema con {{agent}}",
+            "description": "Deja que tu agente investigue un problema de Coto usando sus registros, informes de fallos y código fuente.",
+            "failed": "No se pudo iniciar el análisis del problema",
+            "commandAutoApproves": "Tu comando personalizado de {{agent}} desactiva las aprobaciones. Quita esa opción en Ajustes para analizar con este agente.",
+            "verbs": {
+              "triage": "analizar",
+              "reportBug": "informar error",
+              "issue": "problema"
+            }
           }
         }
       },

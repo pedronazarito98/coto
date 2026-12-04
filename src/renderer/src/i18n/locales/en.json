@@ -19432,6 +19432,17 @@
             "description": "{{value0}} plugin command",
             "keyword": "plugin command",
             "newFileDescription": "Create an untitled {{value0}} file in the active workspace."
+          },
+          "triage": {
+            "title": "Triage an Issue with {{agent}}",
+            "description": "Let your agent investigate a Coto problem using its logs, crash reports and source.",
+            "failed": "Could not start issue triage",
+            "commandAutoApproves": "Your custom {{agent}} command turns off approvals. Remove that flag in Settings to triage with this agent.",
+            "verbs": {
+              "triage": "triage",
+              "reportBug": "report bug",
+              "issue": "issue"
+            }
           }
         }
       },

@@ -18434,6 +18434,17 @@
             "description": "{{value0}} 플러그인 명령",
             "keyword": "플러그인 명령",
             "newFileDescription": "활성 워크스페이스에 제목 없는 {{value0}} 파일을 만듭니다."
+          },
+          "triage": {
+            "title": "{{agent}}(으)로 문제 분류",
+            "description": "로그, 충돌 보고서, 소스 코드를 사용해 에이전트가 Coto 문제를 조사하게 합니다.",
+            "failed": "문제 분류를 시작할 수 없습니다",
+            "commandAutoApproves": "{{agent}} 사용자 지정 명령이 승인을 끕니다. 이 에이전트로 분류하려면 설정에서 해당 플래그를 제거하세요.",
+            "verbs": {
+              "triage": "분류",
+              "reportBug": "버그 신고",
+              "issue": "문제"
+            }
           }
         }
       },

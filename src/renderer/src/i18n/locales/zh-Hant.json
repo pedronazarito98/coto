@@ -18998,6 +18998,17 @@
             "description": "{{value0}} 外掛命令",
             "keyword": "外掛命令",
             "newFileDescription": "在目前的工作區中建立未命名的 {{value0}} 檔案。"
+          },
+          "triage": {
+            "title": "用 {{agent}} 排查問題",
+            "description": "讓你的代理透過記錄、當機報告和原始碼排查 Coto 問題。",
+            "failed": "無法開始問題排查",
+            "commandAutoApproves": "你自訂的 {{agent}} 指令關閉了審核。請在設定中移除該參數後再用此代理排查。",
+            "verbs": {
+              "triage": "排查",
+              "reportBug": "回報錯誤",
+              "issue": "問題"
+            }
           }
         }
       },

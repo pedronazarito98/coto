@@ -78,6 +78,14 @@ export async function main(
     await runClaudeTeams(argv.slice(1), cwd)
     return
   }
+  if (argv[0] === 'triage') {
+    if (argv.includes('--help') || argv.includes('-h')) {
+      printHelp(COMMAND_SPECS, ['triage'])
+      return
+    }
+    await runTriage(argv.slice(1))
+    return
+  }
   // Why: tools that use orca as BROWSER run it with the URL as the only argument (#21956).
   const commandArgv =
     argv.length === 1 && /^https?:\/\//i.test(argv[0]) ? ['open-url', '--url', argv[0]] : argv
@@ -258,6 +266,17 @@ async function runClaudeTeams(argv: string[], cwd: string): Promise<void> {
     })
   } catch (error) {
     reportCliError(error, false, { commandPath: ['claude-teams'] })
+    process.exitCode = 1
+  }
+}
+
+// Runs without the app or its runtime: triage is for when Coto itself is broken.
+async function runTriage(argv: string[]): Promise<void> {
+  try {
+    const { runTriageCommand } = await import('./triage/triage-command.js')
+    await runTriageCommand(argv)
+  } catch (error) {
+    reportCliError(error, false, { commandPath: ['triage'] })
     process.exitCode = 1
   }
 }

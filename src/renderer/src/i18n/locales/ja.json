@@ -18262,6 +18262,17 @@
             "description": "{{value0}} プラグインのコマンド",
             "keyword": "プラグインのコマンド",
             "newFileDescription": "アクティブなワークスペースに無題の {{value0}} ファイルを作成します。"
+          },
+          "triage": {
+            "title": "{{agent}} で問題をトリアージ",
+            "description": "ログ、クラッシュレポート、ソースコードを使って Coto の問題を Agent に調査させます。",
+            "failed": "問題のトリアージを開始できませんでした",
+            "commandAutoApproves": "{{agent}} のカスタムコマンドは承認をオフにします。この Agent でトリアージするには、設定でそのフラグを削除してください。",
+            "verbs": {
+              "triage": "トリアージ",
+              "reportBug": "バグ報告",
+              "issue": "問題"
+            }
           }
         }
       },
