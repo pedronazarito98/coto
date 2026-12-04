@@ -32,8 +32,8 @@ export type Source = {
 
 const LIST_LIMIT = 30
 const OTHER_FORGE_HOSTS = /bitbucket|azure|visualstudio\.com|gitea|codeberg|forgejo/i
-// A host found to have no GitLab project behind its remote stays text for this session.
-const noForgeRepos = new Set<string>()
+// A source found to have no GitLab project behind its remote stays text for this session.
+const noForgeSources = new Set<string>()
 
 export function resolveSource(state: AppState, worktreeId: string): Source | null {
   const worktree = findWorktreeById(state, worktreeId)
@@ -45,11 +45,25 @@ export function resolveSource(state: AppState, worktreeId: string): Source | nul
   const provider = getProjectProviderIdentity(repo)?.provider === 'github' ? 'github' : 'gitlab'
   const host = repo.gitRemoteIdentity?.canonicalKey.split('/', 1)[0] ?? ''
   // Bitbucket, Azure DevOps and Gitea clients can't list or search yet; any other host may be GitLab.
-  if (provider === 'gitlab' && (OTHER_FORGE_HOSTS.test(host) || noForgeRepos.has(repo.id))) {
+  if (provider === 'gitlab' && OTHER_FORGE_HOSTS.test(host)) {
     return null
   }
   const sourceContext = getTaskPageRepoSourceContext(repo, provider)
-  return sourceContext ? { provider, repo, worktree, sourceContext } : null
+  const source: Source | null = sourceContext ? { provider, repo, worktree, sourceContext } : null
+  return source && !noForgeSources.has(sourceScope(source)) ? source : null
+}
+
+/** Which forge project answers, and from which host: local and remote twins share repo ids. */
+export function sourceScope(source: Source): string {
+  const { provider, repo, sourceContext } = source
+  return [
+    provider,
+    repo.id,
+    getRepoExecutionHostId(repo),
+    sourceContext.hostId,
+    sourceContext.projectId,
+    sourceContext.projectHostSetupId ?? ''
+  ].join('\0')
 }
 
 /** Read at the moment it is needed, so the caller subscribes only to the source's identity. */
@@ -61,10 +75,9 @@ export function sourceIdentity(source: Source | null): string | null {
   if (!source) {
     return null
   }
-  const { provider, repo, worktree } = source
+  const { worktree } = source
   return [
-    provider,
-    repo.id,
+    sourceScope(source),
     worktree.id,
     resolveWorktreeBranchLabel(worktree),
     worktree.linkedPR ?? '',
@@ -135,14 +148,41 @@ export async function listGitLab(
     perPage: LIST_LIMIT,
     query
   })
-  // A remote GitLab can't answer for is some other forge, so `#` goes back to plain text.
   if (result.error && result.items.length === 0) {
-    noForgeRepos.add(repo.id)
-    throw new NoForgeError(result.error.message)
+    // No GitLab project behind the remote: some other forge, so `#` goes back to plain text.
+    // Auth, network and rate-limit failures stay retryable.
+    if (result.error.type === 'not_found') {
+      noForgeSources.add(sourceScope(source))
+      throw new NoForgeError(result.error.message)
+    }
+    throw new Error(result.error.message)
   }
   return result.items.map((item) =>
     option({ kind: item.type === 'mr' ? 'mr' : 'issue', ...pick(item) })
   )
+}
+
+/** `#123` by IID, issue and merge request alike: GitLab numbers them separately. */
+export async function readGitLabNumber(
+  source: Source,
+  number: number
+): Promise<NativeChatWorkItemOption[]> {
+  const { repo, sourceContext } = source
+  const api = gitLabApiFor({
+    repoPath: repo.path,
+    repoId: repo.id,
+    sourceContext,
+    repoOwnerExecutionHostId: getRepoExecutionHostId(repo)
+  })
+  const read = await Promise.all(
+    (['mr', 'issue'] as const).map((type) =>
+      api
+        .workItemDetails({ repoPath: repo.path, repoId: repo.id, sourceContext, iid: number, type })
+        .then((details) => (details ? option({ kind: type, ...pick(details.item) }) : null))
+        .catch(() => null)
+    )
+  )
+  return read.filter((item): item is NativeChatWorkItemOption => item !== null)
 }
 
 export class NoForgeError extends Error {}

@@ -11,9 +11,11 @@ import {
   NoForgeError,
   option,
   readGitHubNumber,
+  readGitLabNumber,
   resolveCurrentSource,
   resolveSource,
   sourceIdentity,
+  sourceScope,
   withLinkedItems,
   type NativeChatWorkItemOption
 } from './native-chat-work-item-sources'
@@ -83,7 +85,7 @@ export function useNativeChatWorkItemReferences(args: {
     items: readonly NativeChatWorkItemOption[]
   } | null>(null)
   const [noForge, setNoForge] = useState<string | null>(null)
-  const sourceKey = source ? `${source.provider}:${source.repo.id}` : null
+  const sourceKey = source ? sourceScope(source) : null
   // Read by the list effects, which rerun only when the repository or query changes.
   // The full identity, so a newly linked PR or issue is read even when it isn't in the first page.
   const baseKey = source ? identity : null
@@ -147,7 +149,7 @@ export function useNativeChatWorkItemReferences(args: {
         number !== null
           ? source.provider === 'github'
             ? readGitHubNumber(source, number).then((item) => (item ? [item] : []))
-            : listGitLab(source, trimmed)
+            : readGitLabNumber(source, number)
           : (source.provider === 'github' ? listGitHub : listGitLab)(source, trimmed)
       read.then(
         (items) => latestSearch.current === searchKey && setSearched({ key: searchKey, items }),
