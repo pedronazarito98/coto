@@ -20,6 +20,12 @@ export function triagePermissionArgs(agent: TuiAgent): string {
   return agentPermissionArgs(agent, triagePermissionChoice(agent))
 }
 
+/** A custom command can carry its own bypass flag, which no launch override removes. */
+export function agentCommandSetsPermission(agent: TuiAgent, command: string | undefined): boolean {
+  const parsed = tokenizeStartupCommand(command ?? '', 'posix')
+  return parsed.ok && analyzeAgentChoiceWords(agent, parsed.tokens).carrierIndices.length > 0
+}
+
 /** Saved Arguments minus every permission option and its value (`--dangerously-skip-permissions`, `--mode yolo`); null when they cannot be split safely. */
 export function withoutAgentPermissionArgs(agent: TuiAgent, text: string): string | null {
   const parsed = tokenizeStartupCommand(text, 'posix')

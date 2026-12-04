@@ -19043,6 +19043,17 @@
             "description": "commande du plugin {{value0}}",
             "keyword": "commande de plugin",
             "newFileDescription": "Créer un fichier {{value0}} sans titre dans l’espace de travail actif."
+          },
+          "triage": {
+            "title": "Analyser un problème avec {{agent}}",
+            "description": "Laissez votre agent examiner un problème de Coto à partir de ses journaux, rapports de plantage et code source.",
+            "failed": "Impossible de lancer l'analyse du problème",
+            "commandAutoApproves": "Votre commande {{agent}} personnalisée désactive les validations. Retirez cette option dans les Réglages pour analyser avec cet agent.",
+            "verbs": {
+              "triage": "analyser",
+              "reportBug": "signaler un bug",
+              "issue": "problème"
+            }
           }
         }
       },

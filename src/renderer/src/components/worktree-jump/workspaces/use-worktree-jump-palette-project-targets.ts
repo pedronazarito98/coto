@@ -15,7 +15,7 @@ import {
   buildPluginNewFileQuickActions,
   buildPluginQuickActions
 } from '@/components/cmd-j/plugin-quick-actions'
-import { buildTriageQuickActions } from '@/components/cmd-j/triage-quick-actions'
+import { useTriageQuickActions } from '@/components/cmd-j/triage-quick-actions'
 import type { ProjectTargetPaletteItem } from '../worktree-jump-palette-model'
 import type { WorktreeJumpPaletteFilter } from '../results/use-worktree-jump-palette-filter'
 import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-palette-local-state'
@@ -48,7 +48,7 @@ export function useWorktreeJumpPaletteProjectTargets({
   defaultHostId
 }: WorktreeJumpPaletteProjectTargetsInput) {
   const floatingWorkspaceShortcutsActive = useAppStore(selectFloatingWorkspaceShortcutsActive)
-  const detectedAgentIds = useAppStore((s) => s.detectedAgentIds)
+  const triageQuickActions = useTriageQuickActions()
   const settingsResults = useMemo(
     () => buildCmdJSettingsResults(settingsSections),
     [settingsSections]
@@ -59,9 +59,9 @@ export function useWorktreeJumpPaletteProjectTargets({
         ...getCmdJQuickActions(),
         ...buildPluginNewFileQuickActions(pluginNewFiles),
         ...buildPluginQuickActions(pluginCommands, floatingWorkspaceShortcutsActive),
-        ...buildTriageQuickActions(detectedAgentIds)
+        ...triageQuickActions
       ]),
-    [detectedAgentIds, floatingWorkspaceShortcutsActive, pluginCommands, pluginNewFiles]
+    [floatingWorkspaceShortcutsActive, pluginCommands, pluginNewFiles, triageQuickActions]
   )
   const renderableProjectRepoIds = useMemo(() => {
     const ids = new Set<string>()

@@ -19180,6 +19180,17 @@
             "description": "Befehl des Plugins {{value0}}",
             "keyword": "Plugin-Befehl",
             "newFileDescription": "Eine unbenannte {{value0}}-Datei im aktiven Arbeitsbereich erstellen."
+          },
+          "triage": {
+            "title": "Problem mit {{agent}} untersuchen",
+            "description": "Lass deinen Agenten ein Coto-Problem anhand von Logs, Absturzberichten und Quellcode untersuchen.",
+            "failed": "Problemanalyse konnte nicht gestartet werden",
+            "commandAutoApproves": "Dein benutzerdefinierter {{agent}}-Befehl schaltet Freigaben ab. Entferne diese Option in den Einstellungen, um mit diesem Agenten zu analysieren.",
+            "verbs": {
+              "triage": "analysieren",
+              "reportBug": "Fehler melden",
+              "issue": "Problem"
+            }
           }
         }
       },

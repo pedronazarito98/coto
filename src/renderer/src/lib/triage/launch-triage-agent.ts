@@ -7,7 +7,9 @@ import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-t
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import { TRIAGE_DRAFT_PROMPT } from '../../../../shared/triage/triage-playbook'
+import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
 import {
+  agentCommandSetsPermission,
   triagePermissionChoice,
   withoutAgentPermissionArgs
 } from '../../../../shared/triage/triage-agent-permission'
@@ -23,6 +25,17 @@ function notifyTriageFailure(description?: string): void {
 /** Opens the app-data triage folder as a local folder project and leaves the playbook prompt as an unsent draft. */
 export async function launchTriageAgent(agent: TuiAgent): Promise<void> {
   try {
+    const settings = useAppStore.getState().settings
+    if (agentCommandSetsPermission(agent, settings?.agentCmdOverrides?.[agent])) {
+      notifyTriageFailure(
+        translate(
+          'auto.components.cmd.j.triage.commandAutoApproves',
+          'Your custom {{agent}} command turns off approvals. Remove that flag in Settings to triage with this agent.',
+          { agent: getAgentLabel(agent) }
+        )
+      )
+      return
+    }
     // Coto's own logs live on this machine, so triage always runs locally.
     const folderPath = await window.api.app.prepareTriageFolder()
     const repo = await useAppStore.getState().addRepoPath(folderPath, 'folder', {
@@ -31,6 +44,12 @@ export async function launchTriageAgent(agent: TuiAgent): Promise<void> {
     })
     if (!repo) {
       return
+    }
+    // A user may hide the triage project between runs; the new agent must be visible.
+    if (useAppStore.getState().repos.find((candidate) => candidate.id === repo.id)?.hiddenAt) {
+      await useAppStore
+        .getState()
+        .updateRepo(repo.id, { hiddenAt: null }, { hostId: LOCAL_EXECUTION_HOST_ID })
     }
     await useAppStore
       .getState()
@@ -47,7 +66,7 @@ export async function launchTriageAgent(agent: TuiAgent): Promise<void> {
       executionHostId: LOCAL_EXECUTION_HOST_ID
     })
     // For this launch only: the saved permission (even full access) yields to the agent's asking mode.
-    const savedArgs = useAppStore.getState().settings?.agentDefaultArgs?.[agent]
+    const savedArgs = settings?.agentDefaultArgs?.[agent]
     launchAgentInNewTabWithOutcome({
       requestId: createNonSecureContextUuid(),
       agent,

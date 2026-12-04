@@ -1,4 +1,7 @@
+import { useEffect, useMemo } from 'react'
 import { LifeBuoy } from 'lucide-react'
+import { useAppStore } from '@/store/index'
+import { readNativeDetectedAgents } from '@/store/slices/agent-inventory/local-detected-agent-store-state'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import { getAgentLabel } from '@/lib/agent-catalog/agent-catalog'
@@ -44,4 +47,24 @@ export function buildTriageQuickActions(
       }
     }
   })
+}
+
+/** Triage runs on this computer, so it lists this computer's agents, not the workspace's (WSL, remote). */
+export function useTriageQuickActions(): CmdJQuickAction[] {
+  const ensureNativeDetectedAgents = useAppStore((state) => state.ensureNativeDetectedAgents)
+  const detectedAgentIds = useAppStore(readNativeDetectedAgents)
+  const disabledAgents = useAppStore((state) => state.settings?.disabledTuiAgents)
+  // Settings changes clear the inventory; probe again whenever it is empty.
+  useEffect(() => {
+    if (detectedAgentIds === null) {
+      void ensureNativeDetectedAgents().catch(() => {})
+    }
+  }, [detectedAgentIds, ensureNativeDetectedAgents])
+  return useMemo(
+    () =>
+      buildTriageQuickActions(
+        detectedAgentIds?.filter((agent) => !disabledAgents?.includes(agent)) ?? null
+      ),
+    [detectedAgentIds, disabledAgents]
+  )
 }

@@ -18255,6 +18255,17 @@
             "description": "{{value0}} 插件命令",
             "keyword": "插件命令",
             "newFileDescription": "在当前工作区中创建未命名的 {{value0}} 文件"
+          },
+          "triage": {
+            "title": "用 {{agent}} 排查问题",
+            "description": "让你的代理通过日志、崩溃报告和源代码排查 Coto 问题。",
+            "failed": "无法开始问题排查",
+            "commandAutoApproves": "你自定义的 {{agent}} 命令关闭了审批。请在设置中移除该参数后再用此代理排查。",
+            "verbs": {
+              "triage": "排查",
+              "reportBug": "报告错误",
+              "issue": "问题"
+            }
           }
         }
       },
