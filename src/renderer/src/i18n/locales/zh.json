@@ -22082,7 +22082,15 @@
       "htmlView": "HTML 视图",
       "htmlViewCode": "代码",
       "htmlViewPreview": "预览",
-      "htmlViewPreviewWaiting": "此代码块完成后即可预览"
+      "htmlViewPreviewWaiting": "此代码块完成后即可预览",
+      "promptStash": {
+        "title": "已暂存的提示词",
+        "delete": "删除暂存的提示词",
+        "attachmentsOnly": "仅附件",
+        "unavailable": "部分暂存的附件已不可用。请在发送前重新附加。",
+        "full": "你已有 {{count}} 条暂存的提示词。请删除一条后再暂存。",
+        "failed": "无法暂存此提示词。"
+      }
     },
     "tab": {
       "bar": {
@@ -26408,7 +26416,8 @@
       "5468defe61": "折叠/展开所有项目",
       "botItemPrevious": "上一个事项",
       "botItemNext": "下一个事项",
-      "pageSearch": "在此页面中搜索"
+      "pageSearch": "在此页面中搜索",
+      "chatStashPrompt": "暂存或恢复提示词"
     },
     "group": {
       "global": "全局",

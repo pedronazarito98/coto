@@ -57,6 +57,15 @@ export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
     defaultBindings: platformBindings(['Mod+F'])
   },
   {
+    id: 'chat.stashPrompt',
+    title: 'Stash or restore prompt',
+    group: 'Chat',
+    scope: 'chat',
+    searchKeywords: ['shortcut', 'chat', 'prompt', 'draft', 'stash', 'restore', 'save'],
+    // Why Mod+S is safe: it only runs with focus in the chat prompt, where nothing is saved to disk.
+    defaultBindings: platformBindings(['Mod+S'])
+  },
+  {
     id: 'terminal.toggleNativeChat',
     title: 'Switch between Chat UI and terminal',
     group: 'Chat',

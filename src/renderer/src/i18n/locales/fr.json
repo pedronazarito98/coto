@@ -23059,6 +23059,14 @@
           "session": "Session"
         },
         "stillFailing": "Échoue toujours après la reconnexion."
+      },
+      "promptStash": {
+        "title": "Prompts mis de côté",
+        "delete": "Supprimer le prompt mis de côté",
+        "attachmentsOnly": "Pièces jointes uniquement",
+        "unavailable": "Certaines pièces jointes mises de côté ne sont plus disponibles. Joignez-les à nouveau avant l’envoi.",
+        "full": "Vous avez {{count}} prompts mis de côté. Supprimez-en un pour en mettre un autre de côté.",
+        "failed": "Impossible de mettre ce prompt de côté."
       }
     },
     "tab": {
@@ -27119,7 +27127,8 @@
       "botItemBack": "Retour aux éléments",
       "botItemPrevious": "Élément précédent",
       "botItemNext": "Élément suivant",
-      "pageSearch": "Rechercher dans cette page"
+      "pageSearch": "Rechercher dans cette page",
+      "chatStashPrompt": "Mettre de côté ou restaurer le prompt"
     },
     "group": {
       "global": "Global",

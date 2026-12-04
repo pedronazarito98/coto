@@ -23216,6 +23216,14 @@
           "session": "Sitzung"
         },
         "stillFailing": "Nach dem erneuten Verbinden weiterhin fehlerhaft."
+      },
+      "promptStash": {
+        "title": "Zurückgelegte Prompts",
+        "delete": "Zurückgelegten Prompt löschen",
+        "attachmentsOnly": "Nur Anhänge",
+        "unavailable": "Einige zurückgelegte Anhänge sind nicht mehr verfügbar. Hänge sie vor dem Senden erneut an.",
+        "full": "Du hast {{count}} zurückgelegte Prompts. Lösche einen, um einen weiteren zurückzulegen.",
+        "failed": "Dieser Prompt konnte nicht zurückgelegt werden."
       }
     },
     "tab": {
@@ -26911,7 +26919,8 @@
       "botItemBack": "Zurück zu den Elementen",
       "botItemPrevious": "Vorheriges Element",
       "botItemNext": "Nächstes Element",
-      "pageSearch": "Diese Seite durchsuchen"
+      "pageSearch": "Diese Seite durchsuchen",
+      "chatStashPrompt": "Prompt zurücklegen oder wiederherstellen"
     },
     "group": {
       "global": "Global",
