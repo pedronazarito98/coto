@@ -38,7 +38,8 @@ export function useNativeChatPromptStash(
   draftScopeKey: string,
   setNotice: (text: string | null) => void,
   inputRef: RefObject<NativeChatComposerInput | null>,
-  handleKeyDown: KeyboardEventHandler<HTMLElement>
+  handleKeyDown: KeyboardEventHandler<HTMLElement>,
+  isComposing: () => boolean
 ): {
   onKeyDown: KeyboardEventHandler<HTMLElement>
   menu: React.JSX.Element | null
@@ -96,7 +97,9 @@ export function useNativeChatPromptStash(
       if (
         !enabled ||
         inputRef.current?.disabled ||
+        isComposing() ||
         event.nativeEvent.isComposing ||
+        event.keyCode === 229 ||
         !keybindingMatchesAction(
           'chat.stashPrompt',
           event.nativeEvent,
@@ -125,7 +128,7 @@ export function useNativeChatPromptStash(
           busy.current = false
         })
     },
-    [enabled, handleKeyDown, inputRef, run, setNotice]
+    [enabled, handleKeyDown, inputRef, isComposing, run, setNotice]
   )
 
   const menu =
@@ -170,6 +173,7 @@ export function useNativeChatComposerKeyDownWithStash({
     stash.draftScopeKey,
     stash.setNotice,
     stash.inputRef,
-    handleKeyDown
+    handleKeyDown,
+    args.isComposing
   )
 }
