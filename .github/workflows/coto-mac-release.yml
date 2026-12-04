@@ -56,7 +56,6 @@ jobs:
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml
-            mobile/pnpm-lock.yaml
 
       # Fail before the version bump lands on main if signing secrets are missing.
       - name: Verify macOS signing environment
@@ -131,8 +130,6 @@ jobs:
           max_attempts: 3
           retry_wait_seconds: 30
           command: pnpm install --frozen-lockfile --cpu=current,arm64
-
-      - uses: ./.github/actions/install-mobile-dependencies
 
       - name: Verify macOS entitlements
         run: pnpm verify:macos-entitlements

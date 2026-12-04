@@ -78,7 +78,7 @@ export function RuntimePairingUrlGenerator({
         setRefreshingNetworkInterfaces(true)
       }
       try {
-        const result = await window.api.mobile.listNetworkInterfaces()
+        const result = await window.api.runtimePairing.listNetworkInterfaces()
         if (mountedRef.current && loadId === networkInterfaceLoadIdRef.current) {
           setNetworkInterfaces(result.interfaces)
         }
@@ -154,7 +154,7 @@ export function RuntimePairingUrlGenerator({
     }
     setIsGeneratingPairing(true)
     try {
-      const result = await window.api.mobile.getRuntimePairingUrl({
+      const result = await window.api.runtimePairing.getPairingUrl({
         address,
         rotate: true,
         // Send declared reach with the address; loopback alone cannot distinguish local-only intent from a tunnel frontend.
@@ -223,7 +223,7 @@ export function RuntimePairingUrlGenerator({
   const revokeRuntimeAccess = async (grant: RuntimeAccessGrant): Promise<void> => {
     setRevokingGrantId(grant.deviceId)
     try {
-      const result = await window.api.mobile.revokeRuntimeAccess({ deviceId: grant.deviceId })
+      const result = await window.api.runtimePairing.revokeAccess({ deviceId: grant.deviceId })
       if (!result.revoked) {
         if (mountedRef.current) {
           toast.error(

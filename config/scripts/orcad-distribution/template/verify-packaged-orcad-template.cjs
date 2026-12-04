@@ -2,13 +2,11 @@ const { createHash } = require('node:crypto')
 const { existsSync, lstatSync, readFileSync, readdirSync } = require('node:fs')
 const { basename, join, relative, sep } = require('node:path')
 const {
-  ORCAD_MOBILE_WEB_MANIFEST,
   ORCAD_NODE_RUNTIME_MARKER_FILENAME,
   ORCAD_SERVER_TARGET_FILENAME,
   ORCAD_TEMPLATE_MANIFEST_FILENAME,
   ORCAD_TEMPLATE_TARGETS_DIR,
   isSafeOrcadPackagedCommonPath,
-  orcadMobileWebAssetFilenames,
   orcadTemplateCommonFilenames,
   orcadTemplatePackagedRipgrep,
   orcadTemplateTargetFilenames
@@ -193,15 +191,7 @@ function verifyPackagedOrcadTemplate(resourcesDir, targets = ORCAD_TEMPLATE_TARG
     }
     return join(templateDir, ...filename.split('/'))
   }
-  const pageManifest = resolveCommonPath(ORCAD_MOBILE_WEB_MANIFEST)
-  verifyFile(
-    pageManifest,
-    requireSha256(commonSha256[ORCAD_MOBILE_WEB_MANIFEST], `${ORCAD_MOBILE_WEB_MANIFEST} checksum`),
-    ORCAD_MOBILE_WEB_MANIFEST
-  )
-  const commonFilenames = orcadTemplateCommonFilenames(
-    orcadMobileWebAssetFilenames(readFileSync(pageManifest, 'utf8'))
-  )
+  const commonFilenames = orcadTemplateCommonFilenames()
   requireExactNames(Object.keys(commonSha256), commonFilenames, 'common manifest inventory')
   const commonSet = new Set(commonFilenames)
   for (const filename of Object.keys(packagedCommonPaths)) {

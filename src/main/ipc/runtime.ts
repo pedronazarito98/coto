@@ -19,8 +19,6 @@ import {
   EAGER_RPC_METHODS
 } from '../runtime/rpc/methods/eager-rpc-method-registry'
 import { DesktopRuntimeSenderLifecycle } from './runtime-client/desktop-runtime-sender-lifecycle'
-import { publishMobileProjectSections } from '../runtime/sidebar-inputs/catalog/mobile-project-sections-snapshot'
-import { ensureBundledMobileWebBundleCheckedAsync } from '../runtime/rpc/methods/mobile-delivery/bundled-mobile-web-bundle'
 import { warmGitBashAvailabilityWithin } from '../pty/shell-startup/git-bash'
 import { MACHINE_NAME_PUBLISH_WAIT_MS } from '../runtime/hosts/platform-probe/runtime-machine-name'
 
@@ -34,7 +32,6 @@ function boundTerminalFitRestore(pending: Promise<boolean>): Promise<boolean> {
 }
 
 export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
-  void ensureBundledMobileWebBundleCheckedAsync().catch(() => {})
   const pendingTerminalFitRestores = new Map<string, Promise<boolean>>()
   const desktopSenders = new DesktopRuntimeSenderLifecycle(runtime)
   ipcMain.removeHandler('runtime:syncWindowGraph')
@@ -80,14 +77,6 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
       if (window.isDestroyed() || frame !== event.sender.mainFrame) {
         throw new Error('Runtime graph sender changed during publication')
       }
-      // Only the authoritative window's accepted graph may publish its project catalog.
-      if (
-        graph.projectSectionCatalog &&
-        publishMobileProjectSections(graph.projectSectionCatalog)
-      ) {
-        // Why: phones re-read on main's reposChanged before this publish landed (#37067); every client version handles reposChanged.
-        runtime.notifyReposChangedForRemoteClients()
-      }
       return result
     }
   )
@@ -105,8 +94,7 @@ export function registerRuntimeHandlers(runtime: OrcaRuntimeService): void {
     // Match status.get's capped name wait; later reads pick up a lookup that is still running.
     await Promise.all([
       runtime.machineNameReady(),
-      warmGitBashAvailabilityWithin(MACHINE_NAME_PUBLISH_WAIT_MS),
-      ensureBundledMobileWebBundleCheckedAsync()
+      warmGitBashAvailabilityWithin(MACHINE_NAME_PUBLISH_WAIT_MS)
     ])
     return runtime.getStatus()
   })

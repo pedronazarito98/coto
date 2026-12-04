@@ -24,7 +24,7 @@
 <h3 align="center"><a href="https://coto.app/download"><ins>Download Coto</ins></a> &nbsp;·&nbsp; <a href="https://coto.app/bots"><ins>Explore bots →</ins></a></h3>
 
 <p align="center">
-  <img src="docs/assets/readme-hero.jpg" alt="Coto desktop app with a coordinator agent running worker agents in parallel workspaces, and the Coto mobile app in the corner" width="960" />
+  <img src="docs/assets/readme-hero.jpg" alt="Coto desktop app with a coordinator agent running worker agents in parallel workspaces" width="960" />
 </p>
 
 ## Features
@@ -84,20 +84,6 @@ Pair a Remote Coto Server, work on any SSH host, or give a worktree its own clou
 </td>
 <td width="50%">
   <a href="https://coto.app/docs/ways-to-run"><picture><source srcset="docs/assets/readme-features/remote.webp" type="image/webp"><img src="docs/assets/readme-features/remote.poster.jpg" alt="Choosing which machine a new worktree runs on, from this computer to an SSH host or a per-workspace environment" width="100%" /></picture></a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="middle">
-
-### Mobile App
-
-Pair Coto with the mobile app to get pinged when an agent needs you, reply in chat, and keep work moving on any of your machines when you are away from your desk.
-
-[iOS App Store](https://coto.app/ios) · [Google Play](https://coto.app/android) · [Android APK](https://coto.app/download/android) · [Docs →](https://coto.app/docs/mobile)
-
-</td>
-<td width="50%">
-  <a href="https://coto.app/docs/mobile"><picture><source srcset="docs/assets/readme-features/mobile-companion.webp" type="image/webp"><img src="docs/assets/readme-features/mobile-companion.poster.jpg" alt="The Coto mobile app getting a notification that Claude needs input, opening the session, and replying so the agent opens the PR" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -295,13 +281,6 @@ brew install --cask pedronazarito98/coto/coto@rc
 # Arch Linux (AUR) — or coto-git to build from source
 yay -S coto-bin
 ```
-
-### Mobile App — iOS, Android
-
-Pair with your desktop app to monitor and steer your agents from your phone.
-
-- **iOS:** [Download on the App Store](https://coto.app/ios)
-- **Android:** [Google Play](https://coto.app/android) · [Download APK](https://coto.app/download/android) · [Install guide](https://coto.app/docs/android-apk)
 
 ---
 

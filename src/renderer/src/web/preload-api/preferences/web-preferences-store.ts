@@ -71,7 +71,6 @@ export function getStoredSettings(): GlobalSettings {
       stored.pluginAppThemeLight !== migratedStored.pluginAppThemeLight ||
       stored.pluginAppThemeDark !== migratedStored.pluginAppThemeDark ||
       stored.experimentalAppRail !== migratedStored.experimentalAppRail ||
-      stored.showMobileButton !== migratedStored.showMobileButton ||
       stored.nativeChatComposerDetails !== migratedStored.nativeChatComposerDetails ||
       needsChatUiChoiceCarry(stored) ||
       stored.uiLanguagePortugueseMigrationApplied !== true)

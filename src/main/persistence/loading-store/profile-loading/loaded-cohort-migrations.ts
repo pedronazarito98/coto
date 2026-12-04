@@ -165,20 +165,15 @@ export class LoadedCohortMigrationOperations {
     return { ...state, settings: { ...state.settings, experimentalAppRail: false } }
   }
 
-  /** The sidebar Mobile item starts hidden for new profiles; profiles saved before without a choice keep it shown. */
-  keepMobileButtonForExistingProfiles(
-    state: PersistedState,
-    savedProfile: unknown
-  ): PersistedState {
-    if (!isRecord(savedProfile) || isTelemetryOnlyProfile(savedProfile)) {
+  /** Coto has no Mobile page, so a saved choice for its sidebar item is dropped on load. */
+  dropRetiredMobileButton(state: PersistedState): PersistedState {
+    const settings: PersistedState['settings'] & { showMobileButton?: unknown } = state.settings
+    if (!Object.hasOwn(settings, 'showMobileButton')) {
       return state
     }
-    const saved = isRecord(savedProfile.settings) ? savedProfile.settings : undefined
-    if (typeof saved?.showMobileButton === 'boolean') {
-      return state
-    }
+    const { showMobileButton: _retired, ...current } = settings
     this.runtime.loadNeedsSave = true
-    return { ...state, settings: { ...state.settings, showMobileButton: true } }
+    return { ...state, settings: current }
   }
 
   /** Coto chats follow a deleted workspace on new profiles; saved ones keep the older combined switch's choice. */

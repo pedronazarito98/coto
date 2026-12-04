@@ -13,10 +13,7 @@ import type {
   PairingGetEndpointsResult,
   PairingProvisionRelayParams
 } from '../../../../shared/remote-runtime/relay/mobile-relay-credential-contract'
-import type {
-  RelayDeviceBinding,
-  RelayRevokeOutboxItem
-} from '../../mobile-cloud-relay/pairing/relay-revoke-outbox'
+import type { RelayDeviceBinding, RelayRevokeOutboxItem } from './pairing/relay-revoke-outbox'
 
 export const DEFAULT_WS_PORT = 6768
 
