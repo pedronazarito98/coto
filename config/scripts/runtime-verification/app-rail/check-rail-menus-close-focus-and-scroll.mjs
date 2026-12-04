@@ -135,8 +135,7 @@ try {
       showTasksButton: false,
       showAutomationsButton: false,
       showArtifactsButton: false,
-      showSkillsButton: false,
-      showMobileButton: false
+      showSkillsButton: false
     }
     await render('tall', theme, { width: 400, height: 120 }, fewPages)
     await keyboardOpen('customize')

@@ -135,4 +135,3 @@ export type TopLevelView =
   | 'plugins'
   | 'home'
   | 'artifacts'
-  | 'mobile'

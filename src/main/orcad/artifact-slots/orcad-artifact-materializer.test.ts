@@ -19,7 +19,6 @@ import {
   type NodeRuntimeTarget
 } from '../../../shared/node-runtime/node-runtime-pin'
 import {
-  ORCAD_MOBILE_WEB_MANIFEST,
   ORCAD_NODE_RUNTIME_MARKER_FILENAME,
   ORCAD_SERVER_TARGET_FILENAME,
   ORCAD_TEMPLATE_MANIFEST_FILENAME,
@@ -42,7 +41,9 @@ import {
 } from './orcad-artifact-materializer'
 
 const TARGET = 'linux-x64-glibc' as const
-const PAGE_ASSETS = ['out/mobile-web/index.html']
+const SHARED_NODE_MODULE = orcadTemplateCommonFilenames().find((filename) =>
+  filename.startsWith('node_modules/')
+)!
 const fileReads = vi.hoisted(() => ({ count: 0 }))
 
 vi.mock('node:fs', async (importOriginal) => {
@@ -95,9 +96,6 @@ function targetContents(target: NodeRuntimeTarget, filename: string): string {
 }
 
 function commonContents(filename: string): string {
-  if (filename === ORCAD_MOBILE_WEB_MANIFEST) {
-    return JSON.stringify({ assets: [{ path: 'index.html' }] })
-  }
   return filename === 'orcad.js' ? 'orcad-entry' : filename
 }
 
@@ -110,7 +108,7 @@ function createTemplate(target: NodeRuntimeTarget = TARGET): {
   const templateDir = join(root, 'template')
   const cacheRoot = join(root, 'cache')
   const commonSha256: Record<string, string> = {}
-  for (const filename of orcadTemplateCommonFilenames(PAGE_ASSETS)) {
+  for (const filename of orcadTemplateCommonFilenames()) {
     write(join(templateDir, filename), commonContents(filename))
     commonSha256[filename] = sha256(join(templateDir, filename))
   }
@@ -182,18 +180,6 @@ describe('assembleOrcadArtifact', () => {
 
     await expect(assembleOrcadArtifact({ ...fixture, target: TARGET })).rejects.toThrow(
       'node_modules/node-pty/build/Release/pty.node checksum mismatch'
-    )
-  })
-
-  it('refuses a template page asset name that escapes the slot', async () => {
-    const fixture = createTemplate()
-    rewriteManifest(fixture.templateDir, (manifest) => {
-      manifest.commonSha256['out/mobile-web/../../escape.js'] = sha256(
-        join(fixture.templateDir, 'out/mobile-web/index.html')
-      )
-    })
-    await expect(assembleOrcadArtifact({ ...fixture, target: TARGET })).rejects.toThrow(
-      'unsafe page asset: out/mobile-web/../../escape.js'
     )
   })
 
@@ -417,13 +403,10 @@ describe('packaged template lookup', () => {
     const manifestPath = join(templateDir, ORCAD_TEMPLATE_MANIFEST_FILENAME)
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
 
-    const sharedMobileManifest = join(
-      resourcesDir,
-      'app.asar.unpacked',
-      ...ORCAD_MOBILE_WEB_MANIFEST.split('/')
-    )
-    mkdirSync(dirname(sharedMobileManifest), { recursive: true })
-    renameSync(join(templateDir, ...ORCAD_MOBILE_WEB_MANIFEST.split('/')), sharedMobileManifest)
+    const sharedCommon = SHARED_NODE_MODULE
+    const sharedCommonPath = join(resourcesDir, ...sharedCommon.split('/'))
+    mkdirSync(dirname(sharedCommonPath), { recursive: true })
+    renameSync(join(templateDir, ...sharedCommon.split('/')), sharedCommonPath)
 
     const darwinRipgrepRel = 'ripgrep/darwin-arm64/rg'
     const sharedRipgrep = join(resourcesDir, ...darwinRipgrepRel.split('/'))
@@ -434,15 +417,13 @@ describe('packaged template lookup', () => {
     )
 
     manifest.schemaVersion = 5
-    manifest.packagedCommonPaths = {
-      [ORCAD_MOBILE_WEB_MANIFEST]: `app.asar.unpacked/${ORCAD_MOBILE_WEB_MANIFEST}`
-    }
+    manifest.packagedCommonPaths = { [sharedCommon]: sharedCommon }
     manifest.targets[darwinTarget].packagedRipgrep = true
     writeFileSync(manifestPath, JSON.stringify(manifest))
 
     const artifact = await materializeOrcadArtifact(darwinTarget)
-    expect(readFileSync(join(artifact, ...ORCAD_MOBILE_WEB_MANIFEST.split('/')), 'utf8')).toBe(
-      readFileSync(sharedMobileManifest, 'utf8')
+    expect(readFileSync(join(artifact, ...sharedCommon.split('/')), 'utf8')).toBe(
+      readFileSync(sharedCommonPath, 'utf8')
     )
     expect(readFileSync(join(artifact, ...darwinRipgrepRel.split('/')), 'utf8')).toBe(
       readFileSync(sharedRipgrep, 'utf8')
@@ -455,7 +436,7 @@ describe('packaged template lookup', () => {
     const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
     manifest.schemaVersion = 5
     manifest.packagedCommonPaths = {
-      [ORCAD_MOBILE_WEB_MANIFEST]: 'app.asar.unpacked/out/mobile-web/../../secret'
+      [SHARED_NODE_MODULE]: 'app.asar.unpacked/out/cli/../../secret'
     }
     writeFileSync(manifestPath, JSON.stringify(manifest))
 

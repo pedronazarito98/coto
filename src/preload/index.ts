@@ -94,10 +94,10 @@ import { grokAccountsApi } from './api/agent-accounts/grok-accounts-bridge'
 import { cursorAccountsApi } from './api/agent-accounts/cursor-accounts-bridge'
 import { sshApi } from './api/ssh/ssh-bridge'
 import { plainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
-import { legacyRelayBridgeApi } from './api/mobile/legacy-relay-bridge-api'
+import { legacyRelayBridgeApi } from './api/legacy-relay-bridge-api'
 import { automationsApi } from './api/automations/automations-bridge'
 import { e2eApi } from './api/diagnostics/e2e-bridge'
-import { mobileApi } from './api/mobile/mobile-bridge'
+import { runtimePairingApi } from './api/runtime-pairing/runtime-pairing-bridge'
 import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 import { speechApi } from './api/speech/speech-bridge'
 
@@ -214,7 +214,7 @@ const api = {
   legacyRelayBridge: legacyRelayBridgeApi,
   automations: automationsApi,
   e2e: e2eApi,
-  mobile: mobileApi,
+  runtimePairing: runtimePairingApi,
   agentStatus: agentStatusApi,
   speech: speechApi
 } satisfies PreloadApi

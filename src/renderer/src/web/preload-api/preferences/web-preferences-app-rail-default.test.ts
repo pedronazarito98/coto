@@ -25,29 +25,29 @@ describe('web app rail default cohort', () => {
     window.localStorage.clear()
   })
 
-  it('starts App rail and the sidebar Mobile item off for a new browser and keeps them off when other settings save', () => {
+  it('starts App rail and composer details off for a new browser and keeps them off when other settings save', () => {
     const fresh = getStoredSettings()
     expect(fresh.experimentalAppRail).toBe(false)
-    expect(fresh.showMobileButton).toBe(false)
+    expect(fresh.nativeChatComposerDetails).toBe(false)
 
     writeStoredSettings({ ...fresh, theme: 'dark' })
     const reloaded = getStoredSettings()
     expect(reloaded.experimentalAppRail).toBe(false)
-    expect(reloaded.showMobileButton).toBe(false)
+    expect(reloaded.nativeChatComposerDetails).toBe(false)
   })
 
-  it('keeps the sidebar Mobile item shown for an existing browser without a saved choice', () => {
+  it('keeps composer details shown for an existing browser without a saved choice', () => {
     window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ theme: 'dark' }))
-    expect(getStoredSettings().showMobileButton).toBe(true)
+    expect(getStoredSettings().nativeChatComposerDetails).toBe(true)
     expect(JSON.parse(window.localStorage.getItem(SETTINGS_STORAGE_KEY) ?? '{}')).toMatchObject({
-      showMobileButton: true
+      nativeChatComposerDetails: true
     })
 
     window.localStorage.setItem(
       SETTINGS_STORAGE_KEY,
-      JSON.stringify({ theme: 'dark', showMobileButton: false })
+      JSON.stringify({ theme: 'dark', nativeChatComposerDetails: false })
     )
-    expect(getStoredSettings().showMobileButton).toBe(false)
+    expect(getStoredSettings().nativeChatComposerDetails).toBe(false)
   })
 
   it('stays off for an existing browser without a saved choice and keeps explicit opt-in', () => {
@@ -67,33 +67,33 @@ describe('web app rail default cohort', () => {
   it('treats earlier Coto state without saved settings as an existing browser', () => {
     window.localStorage.setItem(UI_STORAGE_KEY, JSON.stringify({ sidebarWidth: 280 }))
     const settings = getStoredSettings()
-    expect(settings.showMobileButton).toBe(true)
+    expect(settings.nativeChatComposerDetails).toBe(true)
     expect(settings.experimentalAppRail).toBe(false)
     expect(window.localStorage.getItem(WEB_DEFAULTS_COHORT_STORAGE_KEY)).toBe('existing')
   })
 
   it('treats malformed saved settings as an existing browser', () => {
     window.localStorage.setItem(SETTINGS_STORAGE_KEY, 'not json')
-    expect(getStoredSettings().showMobileButton).toBe(true)
+    expect(getStoredSettings().nativeChatComposerDetails).toBe(true)
   })
 
   it('keeps a fresh browser new after first-run writes to other Coto state', () => {
-    expect(getStoredSettings().showMobileButton).toBe(false)
+    expect(getStoredSettings().nativeChatComposerDetails).toBe(false)
     expect(window.localStorage.getItem(WEB_DEFAULTS_COHORT_STORAGE_KEY)).toBe('new')
     window.localStorage.setItem(UI_STORAGE_KEY, JSON.stringify({ sidebarWidth: 280 }))
-    expect(getStoredSettings().showMobileButton).toBe(false)
+    expect(getStoredSettings().nativeChatComposerDetails).toBe(false)
   })
 
   it('still reads a fresh browser as new when the cohort write is denied', () => {
     denyStorageWrites(() => true)
-    expect(getStoredSettings().showMobileButton).toBe(false)
+    expect(getStoredSettings().nativeChatComposerDetails).toBe(false)
     expect(window.localStorage.getItem(WEB_DEFAULTS_COHORT_STORAGE_KEY)).toBeNull()
   })
 
   it('keeps an existing browser shown when every write is denied', () => {
     window.localStorage.setItem(SETTINGS_STORAGE_KEY, JSON.stringify({ theme: 'dark' }))
     denyStorageWrites(() => true)
-    expect(getStoredSettings().showMobileButton).toBe(true)
+    expect(getStoredSettings().nativeChatComposerDetails).toBe(true)
     expect(window.localStorage.getItem(WEB_DEFAULTS_COHORT_STORAGE_KEY)).toBeNull()
   })
 

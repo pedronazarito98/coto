@@ -98,8 +98,6 @@ export function updateAgentHookSettingsInProfileState(
       artifactSharingEnabled: _artifactSharingEnabled,
       floatingTerminalEnabled: _floatingTerminalEnabled,
       floatingTerminalDefaultedForAllUsers: _floatingTerminalDefaulted,
-      // A missing choice must stay missing so the loader keeps an existing profile's Mobile item shown.
-      showMobileButton: _showMobileButton,
       ...settingsDefaults
     } = defaults.settings
     // Every commit bumps the revision, so revision 0 is a never-written profile; the

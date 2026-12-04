@@ -5,8 +5,6 @@ import { connect as netConnect, isIP, type Socket } from 'node:net'
 import { afterEach, describe, expect, it } from 'vitest'
 import { WebSocketServer, type WebSocket } from 'ws'
 import { createConnectorWakeSocket } from '../../../main/connector-cloud/connector-wake-socket'
-import { createRelayControlSocket } from '../../../main/runtime/mobile-cloud-relay/control-channel/relay-control-socket-factory'
-import { CloudRelayTransport } from '../../../main/runtime/rpc/transports/relay-transport'
 import type { PairedRuntimeConnection } from '../../remote-runtime/pairing/paired-runtime-connection'
 import { sendRemoteRuntimeRequestOnSocket } from '../../remote-runtime/requests/remote-runtime-request-socket'
 import { openRemoteRuntimeWebSocket } from '../../remote-runtime/requests/remote-runtime-request-websocket'
@@ -413,7 +411,14 @@ describe('env-proxy-websocket-agent', () => {
     expect((await waitForError(spoofedWs)).message).toMatch(/IP:|altnames|cert/i)
   })
 
-  it('routes Relay control, Relay data, and Connector wake sockets through HTTP_PROXY while bypassing loopback', async () => {
+  function waitForWakeSocketOpen(ws: ReturnType<typeof createConnectorWakeSocket>): Promise<void> {
+    return new Promise<void>((resolve, reject) => {
+      ws.on('open', () => resolve())
+      ws.on('error', reject)
+    })
+  }
+
+  it('routes Connector wake sockets through HTTP_PROXY while bypassing loopback', async () => {
     const wsServer = await startWsEchoServer()
     cleanups.push(wsServer.close)
     const proxy = await startConnectProxy({ forwardPort: wsServer.port })
@@ -421,47 +426,21 @@ describe('env-proxy-websocket-agent', () => {
 
     withProcessProxyEnv({ HTTP_PROXY: `http://127.0.0.1:${proxy.port}` })
 
-    const controlWs = createRelayControlSocket('ws://relay.test:8080/v1/host/control', 'jwt-123')
-    cleanups.push(async () => controlWs.terminate())
-    expect(await waitForOpenAndEcho(controlWs, 'control-ping')).toBe('control-ping')
-    expect(wsServer.requests[0]?.headers.authorization).toBe('Bearer jwt-123')
-
-    const transport = new CloudRelayTransport({
-      cellUrl: 'http://relay.test:8080',
-      relayHostId: 'host-1',
-      generation: 1
-    })
-    cleanups.push(() => transport.stop())
-    await transport.openConnection({
-      connId: 'conn-1',
-      connTicket: 'ticket-1',
-      kind: 'invite',
-      relayDeviceId: 'dev-1',
-      attachDeadlineMs: 5_000
-    })
-
     const wakeWs = createConnectorWakeSocket('ws://connector.test:8080/wake', {
       authorization: 'Bearer wake-tok'
     })
     cleanups.push(async () => wakeWs.terminate())
-    await new Promise<void>((resolve, reject) => {
-      wakeWs.on('open', () => resolve())
-      wakeWs.on('error', reject)
+    await waitForWakeSocketOpen(wakeWs)
+    expect(wsServer.requests[0]?.headers.authorization).toBe('Bearer wake-tok')
+    expect(proxy.connects.map((entry) => entry.url)).toEqual(['connector.test:8080'])
+
+    const loopbackWs = createConnectorWakeSocket(`ws://127.0.0.1:${wsServer.port}/wake`, {
+      authorization: 'Bearer wake-loopback'
     })
-
-    expect(proxy.connects.map((entry) => entry.url)).toEqual([
-      'relay.test:8080',
-      'relay.test:8080',
-      'connector.test:8080'
-    ])
-
-    const loopbackWs = createRelayControlSocket(
-      `ws://127.0.0.1:${wsServer.port}/v1/host/control`,
-      'jwt-loopback'
-    )
     cleanups.push(async () => loopbackWs.terminate())
-    expect(await waitForOpenAndEcho(loopbackWs, 'direct-ping')).toBe('direct-ping')
-    expect(proxy.connects).toHaveLength(3)
+    await waitForWakeSocketOpen(loopbackWs)
+    expect(wsServer.requests).toHaveLength(2)
+    expect(proxy.connects).toHaveLength(1)
   })
 
   it('fails fast on 407 proxy rejection without leaking credentials and closes the proxy socket', async () => {

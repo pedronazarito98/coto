@@ -1324,7 +1324,7 @@ jobs:
           echo "Windows artifact/signing steps are disabled on reruns (attempt $GITHUB_RUN_ATTEMPT)."
           echo "Existing signed release assets must be reused; dispatch a fresh release only when a rebuild is required." >> "$GITHUB_STEP_SUMMARY"
 
-      # Restore composite actions from workflow commit: uses:./ resolves checked-out tag, which may predate mobile/dependency actions.
+      # Restore composite actions from workflow commit: uses:./ resolves checked-out tag, which may predate newer actions.
       - name: Restore draft-publish scripts from the workflow ref
         # Restore current workflow helper scripts when old cut tags still publish live and lack re-draft support.
         shell: bash
@@ -1342,7 +1342,7 @@ jobs:
           PLATFORM: ${{ matrix.platform }}
         run: |
           set -euo pipefail
-          required=(.github/actions/install-mobile-dependencies/action.yml)
+          required=()
           always_restore=()
           if [[ "$PLATFORM" == win* ]]; then
             required+=(.github/actions/prepare-native-runtime/action.yml)
@@ -1408,7 +1408,6 @@ jobs:
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml
-            mobile/pnpm-lock.yaml
 
       # Override non-executable pnpm node-gyp only on Linux (run 25081763129); runner.os keeps future Linux entries covered.
       - name: Use external node-gyp to avoid pnpm's bundled copy (Linux only)
@@ -1482,10 +1481,6 @@ jobs:
         with:
           native-runtime: electron
           node-version: ${{ steps.setup-node.outputs.node-version }}
-
-      # Build required out/mobile-web only when shared release JavaScript is not restored.
-      - uses: ./.github/actions/install-mobile-dependencies
-        if: needs.release-javascript.outputs.supported != 'true'
 
       # Derive literal stable/rc telemetry identity from strict tag shape; refuse unclassified builds rather than ship silent null identity (#1385 follow-up).
       - name: Classify release tag for telemetry build identity
@@ -1900,7 +1895,6 @@ jobs:
           cache: pnpm
           cache-dependency-path: |
             pnpm-lock.yaml
-            mobile/pnpm-lock.yaml
 
       - name: Resolve electron-builder download versions
         if: steps.rerun-gate.outputs.run_signing == 'true'

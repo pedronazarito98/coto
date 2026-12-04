@@ -266,7 +266,7 @@ export class LoadedStateParsingOperations {
     const migrated = {
       ...this.cohorts.carryChatUiChoices(
         this.cohorts.seedDeleteOrcaChatsWithWorkspace(
-          this.cohorts.keepMobileButtonForExistingProfiles(
+          this.cohorts.dropRetiredMobileButton(
             this.cohorts.keepAppRailOffForExistingProfiles(
               this.cohorts.seedWorktreeCardStyle(
                 this.cohorts.keepResumeOnRestartOffForExistingProfiles(
@@ -280,8 +280,7 @@ export class LoadedStateParsingOperations {
                 rawSavedProfile
               ),
               rawSavedProfile
-            ),
-            rawSavedProfile
+            )
           ),
           rawSavedProfile
         ),
