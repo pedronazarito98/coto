@@ -73,6 +73,7 @@ const FILESYSTEM_GIT_REMOTE_CHANNELS = [
   'git:upstreamStatus',
   'git:fetch',
   'git:syncFork',
+  'git:autoPullDefaultBranch',
   'git:push',
   'git:pull',
   'git:fastForward',

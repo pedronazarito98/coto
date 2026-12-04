@@ -22,6 +22,7 @@ type RuntimeGitCommandName =
   | 'getRuntimeGitUpstreamStatus'
   | 'fetchRuntimeGit'
   | 'syncRuntimeGitForkDefaultBranch'
+  | 'autoPullRuntimeGitDefaultBranch'
   | 'syncRuntimeLocalBaseBranch'
   | 'undoRuntimeLocalBaseBranchSync'
   | 'readRuntimeLocalBaseBranchSyncStatus'
@@ -89,6 +90,7 @@ export function installRuntimeGitCommandSurface(
       commands.readRuntimeLocalBaseBranchSyncStatus.bind(commands),
     pullRuntimeGit: commands.pullRuntimeGit.bind(commands),
     fastForwardRuntimeGit: commands.fastForwardRuntimeGit.bind(commands),
+    autoPullRuntimeGitDefaultBranch: commands.autoPullRuntimeGitDefaultBranch.bind(commands),
     rebaseRuntimeGitFromBase: commands.rebaseRuntimeGitFromBase.bind(commands),
     pushRuntimeGit: commands.pushRuntimeGit.bind(commands),
     getRuntimeGitBranchDiff: commands.getRuntimeGitBranchDiff.bind(commands),

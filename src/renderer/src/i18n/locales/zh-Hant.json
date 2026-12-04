@@ -9687,7 +9687,9 @@
           "prAutoRefreshDescription": "Coto 向 GitHub 檢查 PR 與 CI 變更的頻率。",
           "prAutoRefreshHintOff": "在你推送或按一下「重新整理」時更新。",
           "prAutoRefreshUnsupportedHost": "請更新 {{host}} 上的 Coto 才能變更此設定",
-          "prAutoRefreshUnknownHost": "所選伺服器"
+          "prAutoRefreshUnknownHost": "所選伺服器",
+          "autoPullDefaultBranch": "自動拉取預設分支",
+          "autoPullDefaultBranchDescription": "從上游以快轉（fast-forward）方式更新預設分支上的簽出，絕不進行 merge 或 rebase。Coto 會略過有本機變更、未追蹤檔案、本機提交、進行中的操作、編輯器未儲存變更或正在執行的代理的簽出。每個專案都可以覆寫此設定。"
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "在本機上啟用粗體顯示異常的擷取手勢：{{samplingShortcut}} 啟動密集取樣；{{captureShortcut}} 將窗格診斷資料擷取至磁碟。",
@@ -15088,6 +15090,33 @@
           "shownPluginCount_one": "顯示 {{count}} 個符合的外掛，包括此外掛",
           "shownPluginCount_other": "顯示 {{count}} 個符合的外掛，包括此外掛",
           "samePublisher": "更多列為 {{value0}} 的外掛"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "自動拉取預設分支",
+          "pulledSingular": "已從 {{upstream}} 將 {{branch}} 快轉 1 個提交。",
+          "pulledPlural": "已從 {{upstream}} 將 {{branch}} 快轉 {{count}} 個提交。",
+          "upToDate": "{{branch}} 已與 {{upstream}} 同步。",
+          "failed": "失敗：{{message}}",
+          "notGit": "不是 Git 存放庫",
+          "detached": "HEAD 處於分離狀態",
+          "noDefault": "預設分支不明",
+          "otherBranch": "不在預設分支上",
+          "noUpstream": "沒有上游",
+          "inProgress": "有進行中的 merge、rebase 或 cherry-pick",
+          "dirty": "有未提交的變更或未追蹤的檔案",
+          "ahead": "有不在上游的本機提交",
+          "agent": "其中有代理正在執行",
+          "unsavedEditor": "編輯器中開啟的檔案有未儲存的變更",
+          "ignoredInTheWay": "會覆寫本機被忽略的檔案",
+          "unsupportedHost": "此專案的主機執行的是較舊的 Coto",
+          "skipped": "已略過：{{reason}}。",
+          "lastRun": "上次執行：{{text}}",
+          "inheritOn": "預設跟隨 Git 設定（已開啟）。",
+          "inheritOff": "預設跟隨 Git 設定（已關閉）。",
+          "on": "開啟",
+          "off": "關閉",
+          "description": "從上游以快轉（fast-forward）方式更新預設分支上的簽出。若有本機變更、未追蹤檔案、本機提交、進行中的操作、編輯器未儲存變更或正在執行的代理，Coto 會略過。",
+          "inherit": "預設"
         }
       },
       "right": {

@@ -33,7 +33,7 @@ import { RepositoryIconPicker } from './identity/RepositoryIconPicker'
 import { getRepositoryPaneSearchMetadata } from './repository-search'
 import { RepositoryHostSetupsSection } from './hosts/RepositoryHostSetupsSection'
 import { RepoSettingsDraftInput } from './RepositorySettingsDraftInput'
-import { RepositoryForkSyncSection } from './source-control/RepositoryForkSyncSection'
+import { RepositoryBranchSyncSections } from './source-control/RepositoryBranchSyncSections'
 import { RepositoryAgentTrustSection } from './RepositoryAgentTrustSection'
 import { RepositoryBrowserProfileSection } from './RepositoryBrowserProfileSection'
 import type { RepositoryPaneRepoUpdate } from './repository-pane-repo-update'
@@ -333,7 +333,7 @@ export function RepositoryPane({
               searchEntries={projectRuntimeEntries}
             />
 
-            <RepositoryForkSyncSection
+            <RepositoryBranchSyncSections
               repo={repo}
               updateRepo={updateSelectedRepo}
               forceVisible={forceFullPaneForRepoMatch}

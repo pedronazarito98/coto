@@ -1,3 +1,7 @@
+import type {
+  DefaultBranchAutoPullRequest,
+  DefaultBranchAutoPullResult
+} from '../../../../shared/git/remotes/default-branch-auto-pull'
 import type { GitCommitAction } from '../../../../shared/git/commands/git-commit-action'
 import type {
   GitForkSyncExpectedUpstream,
@@ -140,6 +144,16 @@ export class RuntimeGitSyncCommands {
       target.worktree.path,
       expectedUpstream
     )
+  }
+
+  async autoPullRuntimeGitDefaultBranch(
+    worktreeSelector: string,
+    request: DefaultBranchAutoPullRequest
+  ): Promise<DefaultBranchAutoPullResult> {
+    const target = await this.host.resolveRuntimeGitTarget(worktreeSelector)
+    // Background work no user asked for: never start a stopped WSL distro.
+    await assertRuntimeReadWslDistroRunning(target, localGitOptionsForTarget(target).wslDistro)
+    return requireRuntimeGitProvider(target).autoPullDefaultBranch(target.worktree.path, request)
   }
 
   /** Ref-only: runs Git on this host for the created workspace's repo, never in a checkout. */

@@ -9848,7 +9848,9 @@
           "prAutoRefreshDescription": "Wie oft Coto GitHub auf Änderungen an Pull Requests und CI prüft.",
           "prAutoRefreshHintOff": "Aktualisiert, wenn du pushst oder auf „Aktualisieren“ klickst.",
           "prAutoRefreshUnsupportedHost": "Aktualisiere Coto auf {{host}}, um dies zu ändern",
-          "prAutoRefreshUnknownHost": "dem ausgewählten Server"
+          "prAutoRefreshUnknownHost": "dem ausgewählten Server",
+          "autoPullDefaultBranch": "Standard-Branch automatisch pullen",
+          "autoPullDefaultBranchDescription": "Checkouts auf dem Standard-Branch per Fast-Forward von ihrem Upstream aktualisieren, nie per Merge oder Rebase. Coto überspringt einen Checkout mit lokalen Änderungen, nicht verfolgten Dateien, lokalen Commits, einem laufenden Vorgang, ungespeicherten Editor-Änderungen oder einem laufenden Agenten. Jedes Projekt kann dies überschreiben."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "Aktiviert die Erfassungsaktionen für den Fettschriftfehler auf diesem Rechner: {{samplingShortcut}} startet eine Messserie; {{captureShortcut}} speichert Diagnosedaten des Bereichs auf dem Datenträger.",
@@ -15252,6 +15254,33 @@
           "shownPluginCount_one": "{{count}} passendes Plugin angezeigt, einschließlich dieses Plugins",
           "shownPluginCount_other": "{{count}} passende Plugins angezeigt, einschließlich dieses Plugins",
           "samePublisher": "Weitere unter {{value0}} aufgeführte Plugins"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "Standard-Branch automatisch pullen",
+          "pulledSingular": "{{branch}} um 1 Commit von {{upstream}} vorgespult.",
+          "pulledPlural": "{{branch}} um {{count}} Commits von {{upstream}} vorgespult.",
+          "upToDate": "{{branch}} ist auf dem Stand von {{upstream}}.",
+          "failed": "Fehlgeschlagen: {{message}}",
+          "notGit": "kein Git-Repository",
+          "detached": "HEAD ist losgelöst",
+          "noDefault": "Standard-Branch ist unbekannt",
+          "otherBranch": "nicht auf dem Standard-Branch",
+          "noUpstream": "kein Upstream",
+          "inProgress": "ein Merge, Rebase oder Cherry-Pick läuft",
+          "dirty": "nicht committete Änderungen oder nicht verfolgte Dateien",
+          "ahead": "lokale Commits, die nicht im Upstream sind",
+          "agent": "darin läuft ein Agent",
+          "unsavedEditor": "eine im Editor geöffnete Datei hat ungespeicherte Änderungen",
+          "ignoredInTheWay": "eine lokal ignorierte Datei würde überschrieben",
+          "unsupportedHost": "der Host dieses Projekts nutzt ein älteres Coto",
+          "skipped": "Übersprungen: {{reason}}.",
+          "lastRun": "Letzter Lauf: {{text}}",
+          "inheritOn": "Standard folgt der Git-Einstellung, die aktiviert ist.",
+          "inheritOff": "Standard folgt der Git-Einstellung, die deaktiviert ist.",
+          "on": "An",
+          "off": "Aus",
+          "description": "Den Checkout auf dem Standard-Branch per Fast-Forward von seinem Upstream aktualisieren. Coto überspringt ihn bei lokalen Änderungen, nicht verfolgten Dateien, lokalen Commits, einem laufenden Vorgang, ungespeicherten Editor-Änderungen oder einem laufenden Agenten.",
+          "inherit": "Standard"
         }
       },
       "right": {
