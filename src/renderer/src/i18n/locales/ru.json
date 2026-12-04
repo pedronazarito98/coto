@@ -22448,7 +22448,16 @@
         "loadingBotChats": "Загрузка чатов: {{name}}…",
         "noMatchingChats": "Подходящих чатов нет",
         "noOtherChats": "Других чатов нет",
-        "retryChats": "Повторить"
+        "retryChats": "Повторить",
+        "pullRequests": "Пул-реквесты",
+        "issues": "Задачи",
+        "issuePillLabel": "Задача: {{name}}",
+        "pullRequestPillLabel": "Пул-реквест: {{name}}",
+        "loadingWorkItems": "Загрузка пул-реквестов и задач…",
+        "workItemsLoadFailed": "Не удалось загрузить пул-реквесты и задачи",
+        "noWorkItems": "Нет подходящих пул-реквестов или задач",
+        "workItemThisBranch": "Эта ветка",
+        "workItemsCount": "Результатов: {{count}}"
       },
       "tool": {
         "exitCode": "код {{value0}}",

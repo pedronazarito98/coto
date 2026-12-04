@@ -2,8 +2,11 @@ import type { ComposerAutocomplete } from '../../../../../../shared/native-chat/
 import type { NativeChatPickerItem } from '../../../../../../shared/native-chat/input/composer/native-chat-picker-items'
 import { NativeChatMentionMenu, NativeChatPickerMenu } from './NativeChatAutocompleteMenus'
 import type { NativeChatMentionFiles } from './use-native-chat-mention-files'
+import { useContext } from 'react'
+import { NativeChatWorkItemMenuContext } from './use-native-chat-composer-work-items'
+import { NativeChatWorkItemMenu } from './NativeChatWorkItemMenu'
 
-/** The open `/` or `@` list above a composer. */
+/** The open `/`, `@` or `#` list above a composer. */
 export function NativeChatComposerMenus({
   autocomplete,
   mention,
@@ -23,6 +26,21 @@ export function NativeChatComposerMenus({
   onChooseMention: (path: string) => void
   onHoverMention?: (index: number) => void
 }): React.JSX.Element | null {
+  const workItemMenu = useContext(NativeChatWorkItemMenuContext)
+  if (
+    workItemMenu &&
+    autocomplete.mode === 'mention' &&
+    autocomplete.triggerKey === workItemMenu.triggerKey
+  ) {
+    return (
+      <NativeChatWorkItemMenu
+        menu={workItemMenu}
+        activeIndex={activeIndex}
+        listboxId={listboxId}
+        onChoose={onChooseMention}
+      />
+    )
+  }
   if (autocomplete.mode === 'slash') {
     return (
       <NativeChatPickerMenu

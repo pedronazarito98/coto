@@ -21163,7 +21163,16 @@
         "loadingBotChats": "Cargando los chats de {{name}}…",
         "noMatchingChats": "No hay chats coincidentes",
         "noOtherChats": "No hay otros chats",
-        "retryChats": "Reintentar"
+        "retryChats": "Reintentar",
+        "pullRequests": "Pull requests",
+        "issues": "Issues",
+        "issuePillLabel": "Issue: {{name}}",
+        "pullRequestPillLabel": "Pull request: {{name}}",
+        "loadingWorkItems": "Cargando pull requests e issues…",
+        "workItemsLoadFailed": "No se pudieron cargar los pull requests ni los issues",
+        "noWorkItems": "Ningún pull request ni issue coincide",
+        "workItemThisBranch": "Esta rama",
+        "workItemsCount": "{{count}} resultados"
       },
       "tool": {
         "result": "Resultado",

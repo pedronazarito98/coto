@@ -21552,7 +21552,16 @@
         "loadingBotChats": "正在載入 {{name}} 的聊天…",
         "noMatchingChats": "沒有符合的聊天",
         "noOtherChats": "沒有其他聊天",
-        "retryChats": "重試"
+        "retryChats": "重試",
+        "pullRequests": "PR",
+        "issues": "議題",
+        "issuePillLabel": "議題：{{name}}",
+        "pullRequestPillLabel": "PR：{{name}}",
+        "loadingWorkItems": "正在載入 PR 和議題…",
+        "workItemsLoadFailed": "無法載入 PR 和議題",
+        "noWorkItems": "沒有符合的 PR 或議題",
+        "workItemThisBranch": "此分支",
+        "workItemsCount": "{{count}} 個結果"
       },
       "tool": {
         "exitCode": "結束碼 {{value0}}",

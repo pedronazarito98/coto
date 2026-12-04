@@ -21810,7 +21810,16 @@
         "loadingBotChats": "Chats von {{name}} werden geladen…",
         "noMatchingChats": "Keine passenden Chats",
         "noOtherChats": "Keine anderen Chats",
-        "retryChats": "Erneut versuchen"
+        "retryChats": "Erneut versuchen",
+        "pullRequests": "Pull Requests",
+        "issues": "Issues",
+        "issuePillLabel": "Issue: {{name}}",
+        "pullRequestPillLabel": "Pull Request: {{name}}",
+        "loadingWorkItems": "Pull Requests und Issues werden geladen…",
+        "workItemsLoadFailed": "Pull Requests und Issues konnten nicht geladen werden",
+        "noWorkItems": "Keine passenden Pull Requests oder Issues",
+        "workItemThisBranch": "Dieser Branch",
+        "workItemsCount": "{{count}} Ergebnisse"
       },
       "tool": {
         "exitCode": "Rückgabecode {{value0}}",
