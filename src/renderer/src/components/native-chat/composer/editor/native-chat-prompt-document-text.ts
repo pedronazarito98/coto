@@ -11,12 +11,15 @@ import {
   botMentionToken,
   splitBotMentions
 } from '../../../../../../shared/bots/bot-mention-context'
+import { splitWorkItemReferences } from '../../../../../../shared/native-chat/input/composer/native-chat-work-item-reference'
 
 export const IMAGE_REFERENCE_NODE = 'nativeChatImageReference'
 export const FILE_REFERENCE_NODE = 'nativeChatFileReference'
 /** A bot, or one of its chats, picked under `@`: a pill that reads as its `[Bot: <name>](bot:<id>)`
  *  or `(bot-chat:<id>/<chatId>)` token. */
 export const BOT_MENTION_NODE = 'nativeChatBotMention'
+/** A PR or issue picked under `#`: a pill whose text is its `[PR #12: Title](url)` token. */
+export const WORK_ITEM_REFERENCE_NODE = 'nativeChatWorkItemReference'
 
 export function promptLeafString(
   type: string | undefined,
@@ -41,23 +44,33 @@ export function promptLeafString(
   return type === 'hardBreak' ? '\n' : (text ?? String(attrs?.token ?? ''))
 }
 
-// A bot token in typed-over, pasted or restored text is the same mention picking puts there.
-function botMentionContent(text: string): JSONContent[] {
-  return splitBotMentions(text).map((part) =>
+function workItemContent(text: string): JSONContent[] {
+  return splitWorkItemReferences(text).map((part) =>
     typeof part === 'string'
       ? { type: 'text', text: part }
+      : { type: WORK_ITEM_REFERENCE_NODE, attrs: { token: part.token } }
+  )
+}
+
+// A bot token in typed-over, pasted or restored text is the same mention picking puts there.
+function botMentionContent(text: string): JSONContent[] {
+  return splitBotMentions(text).flatMap((part): JSONContent[] =>
+    typeof part === 'string'
+      ? workItemContent(part)
       : part.client
         ? // The editor has no pill for a paired computer's bot yet, so its token stays as typed.
-          { type: 'text', text: botClientMentionToken(part, part.client) }
-        : {
-            type: BOT_MENTION_NODE,
-            attrs: {
-              id: part.id,
-              name: part.name,
-              chatId: part.chatId ?? '',
-              server: part.server ?? ''
+          [{ type: 'text', text: botClientMentionToken(part, part.client) }]
+        : [
+            {
+              type: BOT_MENTION_NODE,
+              attrs: {
+                id: part.id,
+                name: part.name,
+                chatId: part.chatId ?? '',
+                server: part.server ?? ''
+              }
             }
-          }
+          ]
   )
 }
 
@@ -77,7 +90,7 @@ export function restorePromptBotMentions(document: JSONContent): JSONContent {
         return [node]
       }
       const parts = botMentionContent(node.text)
-      if (!parts.some((part) => part.type === BOT_MENTION_NODE)) {
+      if (!parts.some((part) => part.type !== 'text')) {
         return [node]
       }
       upgraded = true

@@ -21998,7 +21998,16 @@
         "modelAndEffortValue": "{{model}} · {{effort}}",
         "modelAndEffort": "Model and effort",
         "modelsLoading": "Loading models…",
-        "signInForModels": "Sign in to see the models you can use."
+        "signInForModels": "Sign in to see the models you can use.",
+        "pullRequests": "Pull requests",
+        "issues": "Issues",
+        "issuePillLabel": "Issue: {{name}}",
+        "pullRequestPillLabel": "Pull request: {{name}}",
+        "loadingWorkItems": "Loading pull requests and issues...",
+        "workItemsLoadFailed": "Couldn't load pull requests and issues",
+        "noWorkItems": "No matching pull requests or issues",
+        "workItemThisBranch": "This branch",
+        "workItemsCount": "{{count}} results"
       },
       "tool": {
         "exitCode": "exit {{value0}}",

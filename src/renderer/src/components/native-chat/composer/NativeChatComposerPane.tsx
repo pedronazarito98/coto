@@ -9,7 +9,7 @@ import { useNativeChatDraft } from '../drafts/use-native-chat-draft'
 import { useNativeChatDraftEvents } from './editor/use-native-chat-draft-events'
 import { useNativeChatComposerRecall } from '../drafts/use-native-chat-composer-recall'
 import { useNativeChatLaunchDraftAdoption } from '../drafts/use-native-chat-launch-draft-adoption'
-import { useNativeChatComposerMentions } from '../native-chat-composer-room'
+import { useNativeChatComposerPaneMentions } from './pickers/use-native-chat-composer-work-items'
 import { useNativeChatRoomSend } from '../native-chat-room-send'
 import { NativeChatComposerRoomProvider } from '../NativeChatComposerRoomProvider'
 import { NativeChatComposerDetails } from './controls/NativeChatComposerDetails'
@@ -130,13 +130,14 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       editor: { textareaRef, setDraft, setCaret, setActiveSuggestion },
       setNotice
     })
-    const { classifySend, clearSkillOrigin, completeItem, dismiss, handleDraftOrCaretChange } =
-      picker
-    const mentions = useNativeChatComposerMentions(room, draft, picker, {
+    const { classifySend, clearSkillOrigin, completeItem, handleDraftOrCaretChange } = picker
+    const mentions = useNativeChatComposerPaneMentions(room, draft, picker, {
       terminalTabId,
       structuredWorktreeId: structuredTransport?.worktreeId,
       caret,
-      notices
+      notices,
+      disabled,
+      setActiveSuggestion
     })
     const { autocomplete } = mentions
 
@@ -337,7 +338,7 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
       dispatchPickerCommand: editSession
         ? chooseEditItem
         : goalMode.interceptPick(orcaCommands.interceptPick(dispatchPickerCommand)),
-      dismissPicker: dismiss,
+      dismissPicker: mentions.dismiss,
       interrupt: editSession?.cancel ?? (escapeStops ? interrupt : undefined),
       send,
       hasAttachments: imageAttachments.length > 0,

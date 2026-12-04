@@ -22616,7 +22616,16 @@
         "botChats": "Chats",
         "botChatsCount": "Chats de {{name}}, {{chatCount}}",
         "changeChat": "Trocar chat",
-        "chooseChat": "Escolher chat"
+        "chooseChat": "Escolher chat",
+        "pullRequests": "Pull requests",
+        "issues": "Issues",
+        "issuePillLabel": "Issue: {{name}}",
+        "pullRequestPillLabel": "Pull request: {{name}}",
+        "loadingWorkItems": "Carregando pull requests e issues...",
+        "workItemsLoadFailed": "Não foi possível carregar pull requests e issues",
+        "noWorkItems": "Nenhum pull request ou issue correspondente",
+        "workItemThisBranch": "Esta branch",
+        "workItemsCount": "{{count}} resultados"
       },
       "tool": {
         "exitCode": "saída {{value0}}",
