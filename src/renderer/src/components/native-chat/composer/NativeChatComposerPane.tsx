@@ -74,10 +74,8 @@ export const NativeChatComposerPane = forwardRef<ComposerHandle, C.NativeChatCom
   ): React.JSX.Element {
     // Own drafts and attachments by pane/conversation so reconnect PTY replacement and UI mode changes cannot discard unsent input.
     const imeEnterGesture = useImeEnterGestureOwnership()
-    const { draft, setDraft, flushDraftAppends } = useNativeChatDraft(
-      draftScopeKey,
-      imeEnterGesture.isComposing
-    )
+    const { isComposing } = imeEnterGesture
+    const { draft, setDraft, flushDraftAppends } = useNativeChatDraft(draftScopeKey, isComposing)
     const caretState = useNativeChatComposerCaret(draftScopeKey, draft.length)
     const { caret, setCaret, activeSuggestion, setActiveSuggestion } = caretState
     useNativeChatLaunchDraftAdoption({
