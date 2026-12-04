@@ -7,6 +7,10 @@ import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-t
 import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
 import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
 import { TRIAGE_DRAFT_PROMPT } from '../../../../shared/triage/triage-playbook'
+import {
+  triagePermissionChoice,
+  withoutAgentPermissionArgs
+} from '../../../../shared/triage/triage-agent-permission'
 import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
 
 function notifyTriageFailure(description?: string): void {
@@ -42,10 +46,14 @@ export async function launchTriageAgent(agent: TuiAgent): Promise<void> {
       sidebarRevealBehavior: 'auto',
       executionHostId: LOCAL_EXECUTION_HOST_ID
     })
+    // For this launch only: the saved permission (even full access) yields to the agent's asking mode.
+    const savedArgs = useAppStore.getState().settings?.agentDefaultArgs?.[agent]
     launchAgentInNewTabWithOutcome({
       requestId: createNonSecureContextUuid(),
       agent,
       worktreeId: worktree.id,
+      sessionOptions: { permissionMode: triagePermissionChoice(agent) },
+      ...(savedArgs?.trim() ? { agentArgs: withoutAgentPermissionArgs(agent, savedArgs) } : {}),
       prompt: TRIAGE_DRAFT_PROMPT,
       promptDelivery: 'draft',
       launchSource: 'command_palette'

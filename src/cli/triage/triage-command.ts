@@ -5,6 +5,8 @@ import { spawnProcess } from '@orca/process-host'
 import { prepareTriageFolder } from '../../main/triage/triage-folder'
 import { readOrcaCliVersion } from '../cli-version'
 import { RuntimeClientError } from '../runtime/connection/types'
+import { tokenizeStartupCommand } from '../../shared/agent-launch/startup/tui-agent-startup-shell'
+import { triagePermissionArgs } from '../../shared/triage/triage-agent-permission'
 
 const TRIAGE_AGENTS = ['claude', 'codex'] as const
 type TriageAgent = (typeof TRIAGE_AGENTS)[number]
@@ -66,6 +68,12 @@ function cotoUserDataCandidates(): string[] {
   return candidates.filter((candidate): candidate is string => !!candidate && existsSync(candidate))
 }
 
+/** Explicit asking-mode flags, so an agent config that auto-approves cannot apply here. */
+function triageAgentArgs(agent: TriageAgent): string[] {
+  const parsed = tokenizeStartupCommand(triagePermissionArgs(agent), 'posix')
+  return parsed.ok ? parsed.tokens : []
+}
+
 export async function runTriageCommand(argv: readonly string[]): Promise<void> {
   const options = parseTriageArguments(argv)
   // Coto's data folder, found without the app running.
@@ -86,7 +94,7 @@ export async function runTriageCommand(argv: readonly string[]): Promise<void> {
   })
   const child = spawnProcess({
     program: options.agent,
-    args: options.model ? ['--model', options.model] : [],
+    args: [...triageAgentArgs(options.agent), ...(options.model ? ['--model', options.model] : [])],
     cwd: folderPath,
     stdio: 'inherit',
     timeoutMs: null
