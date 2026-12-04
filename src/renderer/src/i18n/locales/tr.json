@@ -21770,7 +21770,16 @@
         "modelAndEffortValue": "{{model}} · {{effort}}",
         "modelAndEffort": "Model ve akıl yürütme düzeyi",
         "modelsLoading": "Modeller yükleniyor…",
-        "signInForModels": "Kullanabileceğiniz modelleri görmek için oturum açın."
+        "signInForModels": "Kullanabileceğiniz modelleri görmek için oturum açın.",
+        "pullRequests": "Pull request'ler",
+        "issues": "Sorunlar",
+        "issuePillLabel": "Sorun: {{name}}",
+        "pullRequestPillLabel": "Pull request: {{name}}",
+        "loadingWorkItems": "Pull request'ler ve sorunlar yükleniyor…",
+        "workItemsLoadFailed": "Pull request'ler ve sorunlar yüklenemedi",
+        "noWorkItems": "Eşleşen pull request veya sorun yok",
+        "workItemThisBranch": "Bu dal",
+        "workItemsCount": "{{count}} sonuç"
       },
       "tool": {
         "exitCode": "çıkış {{value0}}",

@@ -20711,7 +20711,16 @@
         "loadingBotChats": "{{name}} のチャットを読み込み中…",
         "noMatchingChats": "一致するチャットがありません",
         "noOtherChats": "ほかのチャットはありません",
-        "retryChats": "再試行"
+        "retryChats": "再試行",
+        "pullRequests": "PR",
+        "issues": "Issue",
+        "issuePillLabel": "Issue: {{name}}",
+        "pullRequestPillLabel": "PR: {{name}}",
+        "loadingWorkItems": "PR と Issue を読み込み中…",
+        "workItemsLoadFailed": "PR と Issue を読み込めませんでした",
+        "noWorkItems": "一致する PR や Issue はありません",
+        "workItemThisBranch": "このブランチ",
+        "workItemsCount": "{{count}} 件の結果"
       },
       "tool": {
         "result": "結果",

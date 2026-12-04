@@ -20927,7 +20927,16 @@
         "loadingBotChats": "{{name}}의 채팅 불러오는 중…",
         "noMatchingChats": "일치하는 채팅 없음",
         "noOtherChats": "다른 채팅 없음",
-        "retryChats": "다시 시도"
+        "retryChats": "다시 시도",
+        "pullRequests": "PR",
+        "issues": "이슈",
+        "issuePillLabel": "이슈: {{name}}",
+        "pullRequestPillLabel": "PR: {{name}}",
+        "loadingWorkItems": "PR 및 이슈 로드 중…",
+        "workItemsLoadFailed": "PR 및 이슈를 로드할 수 없습니다",
+        "noWorkItems": "일치하는 PR 또는 이슈가 없습니다",
+        "workItemThisBranch": "이 브랜치",
+        "workItemsCount": "결과 {{count}}개"
       },
       "tool": {
         "result": "결과",

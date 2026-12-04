@@ -21491,7 +21491,16 @@
         "loadingBotChats": "Chargement des chats du bot {{name}}…",
         "noMatchingChats": "Aucun chat correspondant",
         "noOtherChats": "Aucun autre chat",
-        "retryChats": "Réessayer"
+        "retryChats": "Réessayer",
+        "pullRequests": "Pull requests",
+        "issues": "Issues",
+        "issuePillLabel": "Issue : {{name}}",
+        "pullRequestPillLabel": "Pull request : {{name}}",
+        "loadingWorkItems": "Chargement des pull requests et des issues…",
+        "workItemsLoadFailed": "Impossible de charger les pull requests et les issues",
+        "noWorkItems": "Aucune pull request ni issue correspondante",
+        "workItemThisBranch": "Cette branche",
+        "workItemsCount": "{{count}} résultats"
       },
       "tool": {
         "result": "Résultat",
