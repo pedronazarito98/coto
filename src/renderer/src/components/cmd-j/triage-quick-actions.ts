@@ -54,11 +54,19 @@ export function useTriageQuickActions(): CmdJQuickAction[] {
   const ensureNativeDetectedAgents = useAppStore((state) => state.ensureNativeDetectedAgents)
   const detectedAgentIds = useAppStore(readNativeDetectedAgents)
   const disabledAgents = useAppStore((state) => state.settings?.disabledTuiAgents)
-  // Settings changes clear the inventory; probe again whenever it is empty.
+  // Settings changes clear the inventory; probe again after the palette paints, never in its opening commit.
   useEffect(() => {
-    if (detectedAgentIds === null) {
-      void ensureNativeDetectedAgents().catch(() => {})
+    if (detectedAgentIds !== null) {
+      return
     }
+    const timer = setTimeout(() => {
+      try {
+        void ensureNativeDetectedAgents().catch(() => {})
+      } catch {
+        // No preflight bridge (web client, tests): the entries stay hidden.
+      }
+    }, 0)
+    return () => clearTimeout(timer)
   }, [detectedAgentIds, ensureNativeDetectedAgents])
   return useMemo(
     () =>
