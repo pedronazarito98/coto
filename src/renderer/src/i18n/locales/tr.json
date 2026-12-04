@@ -9851,7 +9851,9 @@
           "prAutoRefreshDescription": "Coto’nın pull request ve CI değişiklikleri için GitHub’ı ne sıklıkta denetlediği.",
           "prAutoRefreshHintOff": "Değişiklik gönderdiğinizde veya Yenile’ye tıkladığınızda günceller.",
           "prAutoRefreshUnsupportedHost": "Bu ayarı değiştirmek için {{host}} üzerindeki Coto’yı güncelleyin",
-          "prAutoRefreshUnknownHost": "seçili sunucu"
+          "prAutoRefreshUnknownHost": "seçili sunucu",
+          "autoPullDefaultBranch": "Varsayılan dalı otomatik çek",
+          "autoPullDefaultBranchDescription": "Varsayılan daldaki checkoutları upstreamden ileri sarar (fast-forward); asla merge veya rebase yapmaz. Coto; yerel değişiklik, izlenmeyen dosya, yerel commit, süren bir işlem, düzenleyicide kaydedilmemiş değişiklik veya çalışan bir ajan olan checkoutu atlar. Her proje bunu geçersiz kılabilir."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "Bu makinede bold-glitch yakalama hareketlerini etkinleştirir: {{samplingShortcut}} bir örnekleme patlaması başlatır; {{captureShortcut}} bölme kanıtını diske kaydeder.",
@@ -15252,6 +15254,33 @@
             "optional": "içindeki yer tutuculardan biri boşsa bu bölüm gösterilmez",
             "namedUsagePools": "adlandırılmış kullanım havuzları, örn. Antigravity ve Cursor plan havuzları"
           }
+        },
+        "RepositoryAutoPullSection": {
+          "title": "Varsayılan dalı otomatik çek",
+          "pulledSingular": "{{branch}}, {{upstream}} üzerinden 1 commit ileri sarıldı.",
+          "pulledPlural": "{{branch}}, {{upstream}} üzerinden {{count}} commit ileri sarıldı.",
+          "upToDate": "{{branch}}, {{upstream}} ile güncel.",
+          "failed": "Başarısız: {{message}}",
+          "notGit": "bir Git deposu değil",
+          "detached": "HEAD ayrık durumda",
+          "noDefault": "varsayılan dal bilinmiyor",
+          "otherBranch": "varsayılan dalda değil",
+          "noUpstream": "upstream yok",
+          "inProgress": "bir merge, rebase veya cherry-pick sürüyor",
+          "dirty": "commit edilmemiş değişiklikler veya izlenmeyen dosyalar",
+          "ahead": "upstreamde olmayan yerel commitler",
+          "agent": "içinde bir ajan çalışıyor",
+          "unsavedEditor": "düzenleyicide açık bir dosyada kaydedilmemiş değişiklikler var",
+          "ignoredInTheWay": "yerel olarak yok sayılan bir dosyanın üzerine yazılırdı",
+          "unsupportedHost": "bu projenin ana makinesi daha eski bir Coto çalıştırıyor",
+          "skipped": "Atlandı: {{reason}}.",
+          "lastRun": "Son çalışma: {{text}}",
+          "inheritOn": "Varsayılan, açık olan Git ayarını izler.",
+          "inheritOff": "Varsayılan, kapalı olan Git ayarını izler.",
+          "on": "Açık",
+          "off": "Kapalı",
+          "description": "Varsayılan daldaki checkoutu upstreamden ileri sarar (fast-forward). Coto; yerel değişiklik, izlenmeyen dosya, yerel commit, süren bir işlem, düzenleyicide kaydedilmemiş değişiklik veya çalışan bir ajan varsa onu atlar.",
+          "inherit": "Varsayılan"
         }
       },
       "right": {

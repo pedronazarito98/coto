@@ -26,7 +26,7 @@ export function getAutoPullDefaultBranchTitle(t: Translate = translate): string 
 export function getAutoPullDefaultBranchDescription(t: Translate = translate): string {
   return t(
     'auto.components.settings.GitPane.autoPullDefaultBranchDescription',
-    'Fast-forward checkouts on the default branch from their upstream (fast-forward only). Coto skips a checkout with local changes, untracked files, local commits, an operation in progress, or a running agent. Each project can override this.'
+    'Fast-forward checkouts on the default branch from their upstream, never merging or rebasing. Coto skips a checkout with local changes, untracked files, local commits, an operation in progress, unsaved editor changes, or a running agent. Each project can override this.'
   )
 }
 

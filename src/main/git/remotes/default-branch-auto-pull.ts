@@ -1,5 +1,6 @@
 import {
   defaultBranchNameFromBaseRef,
+  isOverwriteRefusal,
   type DefaultBranchAutoPullRequest,
   type DefaultBranchAutoPullResult
 } from '../../../shared/git/remotes/default-branch-auto-pull'
@@ -39,6 +40,9 @@ export async function autoPullDefaultBranch(
       return eligible
     }
     const { branch, upstream, remote } = eligible
+    if (request.blockedBy) {
+      return { status: 'skipped', reason: request.blockedBy, branch }
+    }
     if (request.fetch && remote !== '.') {
       await gitExecFileAsync(['fetch', remote], {
         ...gitOptionsForWorktree(worktreePath, options),
@@ -70,10 +74,18 @@ export async function autoPullDefaultBranch(
     if (branch.includes('=')) {
       return { status: 'failed', message: 'Branch name cannot be fast-forwarded safely' }
     }
-    await fastForwardCheckout(worktreePath, branch, targetOid, options)
+    try {
+      await fastForwardCheckout(worktreePath, branch, targetOid, options)
+    } catch (error) {
+      // --no-overwrite-ignore makes Git refuse rather than clobber a local ignored file.
+      if (isOverwriteRefusal(errorMessage(error))) {
+        return { status: 'skipped', reason: 'ignored_files_in_the_way', branch }
+      }
+      throw error
+    }
     return { status: 'pulled', branch, upstream, commits: counts.behind }
   } catch (error) {
-    return { status: 'failed', message: error instanceof Error ? error.message : String(error) }
+    return { status: 'failed', message: errorMessage(error) }
   }
 }
 
@@ -152,4 +164,11 @@ async function fastForwardCheckout(
       ),
     lifetime.waitForWriters
   )
+}
+
+function errorMessage(error: unknown): string {
+  if (error && typeof error === 'object' && 'stderr' in error && typeof error.stderr === 'string') {
+    return `${error instanceof Error ? error.message : ''}\n${error.stderr}`.trim()
+  }
+  return error instanceof Error ? error.message : String(error)
 }

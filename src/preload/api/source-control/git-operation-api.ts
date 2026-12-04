@@ -1,4 +1,7 @@
-import type { DefaultBranchAutoPullResult } from '../../../shared/git/remotes/default-branch-auto-pull'
+import type {
+  DefaultBranchAutoPullClientBlocker,
+  DefaultBranchAutoPullResult
+} from '../../../shared/git/remotes/default-branch-auto-pull'
 import type {
   GitCommitAction,
   GitCommitActionResult
@@ -53,6 +56,7 @@ export type GitOperationApi = {
     worktreePath: string
     connectionId?: string
     fetch: boolean
+    blockedBy?: DefaultBranchAutoPullClientBlocker
   }) => Promise<DefaultBranchAutoPullResult>
   push: (args: {
     worktreePath: string

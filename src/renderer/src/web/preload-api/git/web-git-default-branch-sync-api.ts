@@ -16,11 +16,15 @@ export function createWebGitDefaultBranchSyncApi(): Pick<
         60_000
       )
     },
-    autoPullDefaultBranch: async ({ worktreePath, fetch }) => {
+    autoPullDefaultBranch: async ({ worktreePath, fetch, blockedBy }) => {
       const worktree = await resolveRuntimeWorktreeByPath(worktreePath)
       return callRuntimeResult(
         'git.autoPullDefaultBranch',
-        { worktree: toRuntimeWorktreeSelector(worktree.id), fetch },
+        {
+          worktree: toRuntimeWorktreeSelector(worktree.id),
+          fetch,
+          ...(blockedBy ? { blockedBy } : {})
+        },
         90_000
       )
     }

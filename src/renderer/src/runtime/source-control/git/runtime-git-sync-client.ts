@@ -146,13 +146,13 @@ export async function autoPullRuntimeGitDefaultBranch(
     return window.api.git.autoPullDefaultBranch({
       worktreePath: resolveLocalWorktreePath(context),
       connectionId: context.connectionId,
-      fetch: request.fetch
+      ...request
     })
   }
   return callRuntimeRpc<DefaultBranchAutoPullResult>(
     target,
     'git.autoPullDefaultBranch',
-    { worktree: toRuntimeWorktreeSelector(context.worktreeId), fetch: request.fetch },
+    { worktree: toRuntimeWorktreeSelector(context.worktreeId), ...request },
     { timeoutMs: 90_000, background: true }
   )
 }

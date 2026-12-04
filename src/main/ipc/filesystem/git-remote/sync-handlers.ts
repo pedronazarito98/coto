@@ -6,7 +6,11 @@ import type { GitUpstreamStatus } from '../../../../shared/git/status/git-status
 import { gitFetch } from '../../../git/remotes/remote'
 import { gitSyncForkDefaultBranch } from '../../../git/remotes/fork-sync'
 import { autoPullDefaultBranch } from '../../../git/remotes/default-branch-auto-pull'
-import type { DefaultBranchAutoPullResult } from '../../../../shared/git/remotes/default-branch-auto-pull'
+import {
+  isDefaultBranchAutoPullClientBlocker as isClientBlocker,
+  type DefaultBranchAutoPullClientBlocker,
+  type DefaultBranchAutoPullResult
+} from '../../../../shared/git/remotes/default-branch-auto-pull'
 import { getUpstreamStatus } from '../../../git/source-control/upstream/upstream'
 import { validateGitPushTarget } from '../../../git/remotes/push-target-validation'
 import { resolveRegisteredWorktreePath } from '../../worktrees/removal/registered-worktree-roots-cache'
@@ -123,7 +127,12 @@ export function registerGitRemoteSyncHandlers(
     'git:autoPullDefaultBranch',
     async (
       _event,
-      args: { worktreePath: string; connectionId?: string; fetch: boolean }
+      args: {
+        worktreePath: string
+        connectionId?: string
+        fetch: boolean
+        blockedBy?: DefaultBranchAutoPullClientBlocker
+      }
     ): Promise<DefaultBranchAutoPullResult> => {
       requireReachableGitRoute(getConnectionExecutionHostId(args.connectionId))
       // Background work no user asked for: never boot a stopped WSL distro (E9).
@@ -137,7 +146,10 @@ export function registerGitRemoteSyncHandlers(
       await assertWslUncPathRunning(worktreePath, gitOptions.wslDistro)
       return autoPullDefaultBranch(
         worktreePath,
-        { fetch: args.fetch === true },
+        {
+          fetch: args.fetch === true,
+          ...(isClientBlocker(args.blockedBy) ? { blockedBy: args.blockedBy } : {})
+        },
         { ...gitOptions, admissionTier: 'background' }
       )
     }

@@ -150,7 +150,8 @@ export const GitTargetedRemote = lazyZodSchema(() =>
 
 export const GitAutoPullDefaultBranch = lazyZodSchema(() =>
   WorktreeSelector.extend({
-    fetch: z.boolean()
+    fetch: z.boolean(),
+    blockedBy: z.enum(['agent_running', 'unsaved_editor_changes']).optional()
   })
 )
 

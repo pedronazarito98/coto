@@ -18,11 +18,17 @@ type RepositoryAutoPullSectionProps = {
 function describeResult(result: DefaultBranchAutoPullResult, t: Translate): string {
   switch (result.status) {
     case 'pulled':
-      return t(
-        'auto.components.settings.RepositoryAutoPullSection.pulled',
-        'Fast-forwarded {{branch}} by {{count}} commit(s) from {{upstream}}.',
-        { branch: result.branch, count: result.commits, upstream: result.upstream }
-      )
+      return result.commits === 1
+        ? t(
+            'auto.components.settings.RepositoryAutoPullSection.pulledSingular',
+            'Fast-forwarded {{branch}} by 1 commit from {{upstream}}.',
+            { branch: result.branch, upstream: result.upstream }
+          )
+        : t(
+            'auto.components.settings.RepositoryAutoPullSection.pulledPlural',
+            'Fast-forwarded {{branch}} by {{count}} commits from {{upstream}}.',
+            { branch: result.branch, count: result.commits, upstream: result.upstream }
+          )
     case 'up_to_date':
       return t(
         'auto.components.settings.RepositoryAutoPullSection.upToDate',
@@ -70,6 +76,18 @@ function describeResult(result: DefaultBranchAutoPullResult, t: Translate): stri
         agent_running: t(
           'auto.components.settings.RepositoryAutoPullSection.agent',
           'an agent is running in it'
+        ),
+        unsaved_editor_changes: t(
+          'auto.components.settings.RepositoryAutoPullSection.unsavedEditor',
+          'a file open in the editor has unsaved changes'
+        ),
+        ignored_files_in_the_way: t(
+          'auto.components.settings.RepositoryAutoPullSection.ignoredInTheWay',
+          'a local ignored file would be overwritten'
+        ),
+        unsupported_host: t(
+          'auto.components.settings.RepositoryAutoPullSection.unsupportedHost',
+          "this project's host runs an older Coto"
         )
       }
       return t(
@@ -102,7 +120,7 @@ export function RepositoryAutoPullSection({
   )
   const description = t(
     'auto.components.settings.RepositoryAutoPullSection.description',
-    'Fast-forward the checkout on the default branch from its upstream. Coto skips it if it has local changes, untracked files, local commits, an operation in progress, or a running agent.'
+    'Fast-forward the checkout on the default branch from its upstream. Coto skips it if it has local changes, untracked files, local commits, an operation in progress, unsaved editor changes, or a running agent.'
   )
   return (
     <SearchableSetting
@@ -129,6 +147,19 @@ export function RepositoryAutoPullSection({
       <div className="min-w-0 space-y-1">
         <div className="text-sm font-semibold">{title}</div>
         <p className="text-xs text-muted-foreground">{description}</p>
+        {mode === 'inherit' ? (
+          <p className="text-xs text-muted-foreground">
+            {globalDefault
+              ? t(
+                  'auto.components.settings.RepositoryAutoPullSection.inheritOn',
+                  'Default follows the Git setting, which is on.'
+                )
+              : t(
+                  'auto.components.settings.RepositoryAutoPullSection.inheritOff',
+                  'Default follows the Git setting, which is off.'
+                )}
+          </p>
+        ) : null}
         {record ? (
           <p className="text-xs text-muted-foreground">
             {t('auto.components.settings.RepositoryAutoPullSection.lastRun', 'Last run: {{text}}', {
@@ -151,9 +182,7 @@ export function RepositoryAutoPullSection({
         options={[
           {
             value: 'inherit',
-            label: globalDefault
-              ? t('auto.components.settings.RepositoryAutoPullSection.inheritOn', 'Default (on)')
-              : t('auto.components.settings.RepositoryAutoPullSection.inheritOff', 'Default (off)')
+            label: t('auto.components.settings.RepositoryAutoPullSection.inherit', 'Default')
           },
           { value: 'on', label: t('auto.components.settings.RepositoryAutoPullSection.on', 'On') },
           {

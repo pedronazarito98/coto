@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterEach, describe, expect, it } from 'vitest'
@@ -101,6 +101,40 @@ describe('autoPullDefaultBranch', () => {
     expect(result).toMatchObject({ status: 'skipped', reason })
     expect(fixture.head()).toBe(before)
     expect(fixture.run('status', '--porcelain', '--untracked-files=all')).toBe(status)
+  })
+
+  it('never overwrites a local ignored file that upstream starts tracking', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'coto-auto-pull-ignored-'))
+    roots.push(root)
+    const run = (cwd: string, ...args: string[]) =>
+      execFileSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@t', ...args], {
+        cwd,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe']
+      })
+    const remote = join(root, 'remote.git')
+    const seed = join(root, 'seed')
+    const repo = join(root, 'repo')
+    execFileSync('git', ['init', '-q', '--bare', '-b', 'main', remote])
+    execFileSync('git', ['init', '-q', '-b', 'main', seed])
+    writeFileSync(join(seed, '.gitignore'), '.env\n')
+    run(seed, 'add', '.gitignore')
+    run(seed, 'commit', '-qm', 'ignore env')
+    run(seed, 'remote', 'add', 'origin', remote)
+    run(seed, 'push', '-q', 'origin', 'main')
+    execFileSync('git', ['clone', '-q', remote, repo])
+    writeFileSync(join(repo, '.env'), 'LOCAL_SECRET=1\n')
+    writeFileSync(join(seed, '.env'), 'UPSTREAM=1\n')
+    run(seed, 'add', '-f', '.env')
+    run(seed, 'commit', '-qm', 'track env')
+    run(seed, 'push', '-q', 'origin', 'main')
+    const before = run(repo, 'rev-parse', 'HEAD')
+
+    const result = await autoPullDefaultBranch(repo, { fetch: true })
+
+    expect(result).toMatchObject({ status: 'skipped', reason: 'ignored_files_in_the_way' })
+    expect(readFileSync(join(repo, '.env'), 'utf8')).toBe('LOCAL_SECRET=1\n')
+    expect(run(repo, 'rev-parse', 'HEAD')).toBe(before)
   })
 
   it('ignores a folder that is not a Git repository', async () => {

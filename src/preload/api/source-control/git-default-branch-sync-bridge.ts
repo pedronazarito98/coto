@@ -1,5 +1,8 @@
 import { ipcRenderer } from 'electron'
-import type { DefaultBranchAutoPullResult } from '../../../shared/git/remotes/default-branch-auto-pull'
+import type {
+  DefaultBranchAutoPullClientBlocker,
+  DefaultBranchAutoPullResult
+} from '../../../shared/git/remotes/default-branch-auto-pull'
 import type {
   GitForkSyncExpectedUpstream,
   GitForkSyncResult
@@ -15,5 +18,6 @@ export const gitDefaultBranchSyncApi = {
     worktreePath: string
     connectionId?: string
     fetch: boolean
+    blockedBy?: DefaultBranchAutoPullClientBlocker
   }): Promise<DefaultBranchAutoPullResult> => ipcRenderer.invoke('git:autoPullDefaultBranch', args)
 }

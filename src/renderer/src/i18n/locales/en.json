@@ -10036,7 +10036,7 @@
           "prAutoRefreshUnsupportedHost": "Update Coto on {{host}} to change this",
           "prAutoRefreshUnknownHost": "the selected server",
           "autoPullDefaultBranch": "Automatically pull default branch",
-          "autoPullDefaultBranchDescription": "Fast-forward checkouts on the default branch from their upstream (fast-forward only). Coto skips a checkout with local changes, untracked files, local commits, an operation in progress, or a running agent. Each project can override this."
+          "autoPullDefaultBranchDescription": "Fast-forward checkouts on the default branch from their upstream, never merging or rebasing. Coto skips a checkout with local changes, untracked files, local commits, an operation in progress, unsaved editor changes, or a running agent. Each project can override this."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "Arms the bold-glitch capture gestures on this machine: {{samplingShortcut}} starts a sampling burst; {{captureShortcut}} captures pane evidence to disk.",
@@ -15471,7 +15471,8 @@
           "unknownHost": "Unknown host"
         },
         "RepositoryAutoPullSection": {
-          "pulled": "Fast-forwarded {{branch}} by {{count}} commit(s) from {{upstream}}.",
+          "pulledSingular": "Fast-forwarded {{branch}} by 1 commit from {{upstream}}.",
+          "pulledPlural": "Fast-forwarded {{branch}} by {{count}} commits from {{upstream}}.",
           "upToDate": "{{branch}} is up to date with {{upstream}}.",
           "failed": "Failed: {{message}}",
           "notGit": "not a Git repository",
@@ -15485,12 +15486,16 @@
           "agent": "an agent is running in it",
           "skipped": "Skipped: {{reason}}.",
           "title": "Automatically pull default branch",
-          "description": "Fast-forward the checkout on the default branch from its upstream. Coto skips it if it has local changes, untracked files, local commits, an operation in progress, or a running agent.",
+          "description": "Fast-forward the checkout on the default branch from its upstream. Coto skips it if it has local changes, untracked files, local commits, an operation in progress, unsaved editor changes, or a running agent.",
           "lastRun": "Last run: {{text}}",
-          "inheritOn": "Default (on)",
-          "inheritOff": "Default (off)",
+          "inheritOn": "Default follows the Git setting, which is on.",
+          "inheritOff": "Default follows the Git setting, which is off.",
           "on": "On",
-          "off": "Off"
+          "off": "Off",
+          "unsavedEditor": "a file open in the editor has unsaved changes",
+          "ignoredInTheWay": "a local ignored file would be overwritten",
+          "unsupportedHost": "this project's host runs an older Coto",
+          "inherit": "Default"
         }
       },
       "right": {

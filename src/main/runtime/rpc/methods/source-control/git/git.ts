@@ -165,7 +165,10 @@ export const GIT_METHODS = [
     permission: 'workspace',
     params: GitAutoPullDefaultBranch,
     handler: async (params, { runtime }) =>
-      runtime.autoPullRuntimeGitDefaultBranch(params.worktree, { fetch: params.fetch })
+      runtime.autoPullRuntimeGitDefaultBranch(params.worktree, {
+        fetch: params.fetch,
+        ...(params.blockedBy ? { blockedBy: params.blockedBy } : {})
+      })
   }),
   defineMethod({
     name: 'git.pull',
