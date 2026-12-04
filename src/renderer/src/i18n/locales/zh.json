@@ -8912,7 +8912,9 @@
           "prAutoRefreshDescription": "Coto 检查 GitHub 上拉取请求和 CI 变化的频率",
           "prAutoRefreshHintOff": "在你推送或点击“刷新”时更新",
           "prAutoRefreshUnsupportedHost": "请更新 {{host}} 上的 Coto 以更改此设置",
-          "prAutoRefreshUnknownHost": "所选服务器"
+          "prAutoRefreshUnknownHost": "所选服务器",
+          "autoPullDefaultBranch": "自动拉取默认分支",
+          "autoPullDefaultBranchDescription": "从上游以快进（fast-forward）方式更新默认分支上的检出，绝不进行 merge 或 rebase。Coto 会跳过存在本地更改、未跟踪文件、本地提交、进行中的操作、编辑器未保存更改或正在运行的代理的检出。每个项目都可以覆盖此设置。"
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "在本机启用粗体故障捕获手势：{{samplingShortcut}} 开始采样突发，{{captureShortcut}} 将窗格证据捕获到磁盘",
@@ -14374,6 +14376,33 @@
           "cancel": "取消",
           "confirm": "移除",
           "unknownHost": "未知主机"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "自动拉取默认分支",
+          "pulledSingular": "已从 {{upstream}} 将 {{branch}} 快进 1 个提交。",
+          "pulledPlural": "已从 {{upstream}} 将 {{branch}} 快进 {{count}} 个提交。",
+          "upToDate": "{{branch}} 已与 {{upstream}} 同步。",
+          "failed": "失败：{{message}}",
+          "notGit": "不是 Git 仓库",
+          "detached": "HEAD 处于分离状态",
+          "noDefault": "默认分支未知",
+          "otherBranch": "不在默认分支上",
+          "noUpstream": "没有上游",
+          "inProgress": "有进行中的 merge、rebase 或 cherry-pick",
+          "dirty": "有未提交的更改或未跟踪的文件",
+          "ahead": "有不在上游的本地提交",
+          "agent": "其中有代理正在运行",
+          "unsavedEditor": "编辑器中打开的文件有未保存的更改",
+          "ignoredInTheWay": "会覆盖本地被忽略的文件",
+          "unsupportedHost": "此项目的主机运行的是较旧的 Coto",
+          "skipped": "已跳过：{{reason}}。",
+          "lastRun": "上次运行：{{text}}",
+          "inheritOn": "默认跟随 Git 设置（已开启）。",
+          "inheritOff": "默认跟随 Git 设置（已关闭）。",
+          "on": "开启",
+          "off": "关闭",
+          "description": "从上游以快进（fast-forward）方式更新默认分支上的检出。如果存在本地更改、未跟踪文件、本地提交、进行中的操作、编辑器未保存更改或正在运行的代理，Coto 会跳过。",
+          "inherit": "默认"
         }
       },
       "right": {
@@ -18255,6 +18284,17 @@
             "description": "{{value0}} 插件命令",
             "keyword": "插件命令",
             "newFileDescription": "在当前工作区中创建未命名的 {{value0}} 文件"
+          },
+          "triage": {
+            "title": "用 {{agent}} 排查问题",
+            "description": "让你的代理通过日志、崩溃报告和源代码排查 Coto 问题。",
+            "failed": "无法开始问题排查",
+            "commandAutoApproves": "你自定义的 {{agent}} 命令关闭了审批。请在设置中移除该参数后再用此代理排查。",
+            "verbs": {
+              "triage": "排查",
+              "reportBug": "报告错误",
+              "issue": "问题"
+            }
           }
         }
       },
@@ -22091,7 +22131,15 @@
       "htmlView": "HTML 视图",
       "htmlViewCode": "代码",
       "htmlViewPreview": "预览",
-      "htmlViewPreviewWaiting": "此代码块完成后即可预览"
+      "htmlViewPreviewWaiting": "此代码块完成后即可预览",
+      "promptStash": {
+        "title": "已暂存的提示词",
+        "delete": "删除暂存的提示词",
+        "attachmentsOnly": "仅附件",
+        "unavailable": "部分暂存的附件已不可用。请在发送前重新附加。",
+        "full": "你已有 {{count}} 条暂存的提示词。请删除一条后再暂存。",
+        "failed": "无法暂存此提示词。"
+      }
     },
     "tab": {
       "bar": {
@@ -26417,7 +26465,8 @@
       "5468defe61": "折叠/展开所有项目",
       "botItemPrevious": "上一个事项",
       "botItemNext": "下一个事项",
-      "pageSearch": "在此页面中搜索"
+      "pageSearch": "在此页面中搜索",
+      "chatStashPrompt": "暂存或恢复提示词"
     },
     "group": {
       "global": "全局",

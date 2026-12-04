@@ -16,7 +16,7 @@ export function readMetadata(userDataPath: string): RuntimeMetadata {
     if (!metadata || !findTransport(metadata, 'unix', 'named-pipe') || !metadata.authToken) {
       throw new RuntimeClientError(
         'runtime_unavailable',
-        `Orca runtime metadata is incomplete at ${metadataPath}`
+        `Coto runtime metadata is incomplete at ${metadataPath}`
       )
     }
     return metadata
@@ -79,24 +79,27 @@ export function getDefaultUserDataPath(
   return getPlatformUserDataPath(platform, homeDir)
 }
 
+// Electron names userData after package.json `name` (lowercase on every platform); `orca` belongs to Orca.app.
+const APP_USER_DATA_DIR_NAME = 'coto'
+
 /** The packaged app's own default profile, ignoring any CLI override. */
 export function getPlatformUserDataPath(
   platform: NodeJS.Platform = process.platform,
   homeDir = homedir()
 ): string {
   if (platform === 'darwin') {
-    return join(homeDir, 'Library', 'Application Support', 'orca')
+    return join(homeDir, 'Library', 'Application Support', APP_USER_DATA_DIR_NAME)
   }
   if (platform === 'win32') {
     const appData = process.env.APPDATA
     if (!appData) {
       throw new RuntimeClientError(
         'runtime_unavailable',
-        'APPDATA is not set, so the Orca runtime metadata path cannot be resolved.'
+        'APPDATA is not set, so the Coto runtime metadata path cannot be resolved.'
       )
     }
-    return join(appData, 'orca')
+    return join(appData, APP_USER_DATA_DIR_NAME)
   }
   // Match Electron’s packaged userData path.
-  return join(process.env.XDG_CONFIG_HOME || join(homeDir, '.config'), 'orca')
+  return join(process.env.XDG_CONFIG_HOME || join(homeDir, '.config'), APP_USER_DATA_DIR_NAME)
 }

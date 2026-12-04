@@ -122,6 +122,7 @@ export class RepoUpdatePersistenceOperations {
       projectGroupOrder?: number | null
       externalWorktreeVisibility?: Repo['externalWorktreeVisibility'] | null
       agentWorktreeVisibility?: Repo['agentWorktreeVisibility'] | null
+      autoPullDefaultBranch?: boolean | null
       sourceControlAi?: Repo['sourceControlAi'] | null
       workspaceCleanupPolicy?: Repo['workspaceCleanupPolicy'] | null
       externalWorktreeDiscoverySuppressedAt?: Repo['externalWorktreeDiscoverySuppressedAt'] | null
@@ -219,6 +220,12 @@ export class RepoUpdatePersistenceOperations {
       delete repo.externalWorktreeVisibility
       repo.externalWorktreeVisibilityLegacy = false
       delete sanitizedUpdates.externalWorktreeVisibility
+    }
+    if ('autoPullDefaultBranch' in sanitizedUpdates) {
+      if (typeof sanitizedUpdates.autoPullDefaultBranch !== 'boolean') {
+        delete repo.autoPullDefaultBranch
+        delete sanitizedUpdates.autoPullDefaultBranch
+      }
     }
     if (
       'agentWorktreeVisibility' in sanitizedUpdates &&

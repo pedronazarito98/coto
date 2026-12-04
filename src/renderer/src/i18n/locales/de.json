@@ -9848,7 +9848,9 @@
           "prAutoRefreshDescription": "Wie oft Coto GitHub auf Änderungen an Pull Requests und CI prüft.",
           "prAutoRefreshHintOff": "Aktualisiert, wenn du pushst oder auf „Aktualisieren“ klickst.",
           "prAutoRefreshUnsupportedHost": "Aktualisiere Coto auf {{host}}, um dies zu ändern",
-          "prAutoRefreshUnknownHost": "dem ausgewählten Server"
+          "prAutoRefreshUnknownHost": "dem ausgewählten Server",
+          "autoPullDefaultBranch": "Standard-Branch automatisch pullen",
+          "autoPullDefaultBranchDescription": "Checkouts auf dem Standard-Branch per Fast-Forward von ihrem Upstream aktualisieren, nie per Merge oder Rebase. Coto überspringt einen Checkout mit lokalen Änderungen, nicht verfolgten Dateien, lokalen Commits, einem laufenden Vorgang, ungespeicherten Editor-Änderungen oder einem laufenden Agenten. Jedes Projekt kann dies überschreiben."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "Aktiviert die Erfassungsaktionen für den Fettschriftfehler auf diesem Rechner: {{samplingShortcut}} startet eine Messserie; {{captureShortcut}} speichert Diagnosedaten des Bereichs auf dem Datenträger.",
@@ -15252,6 +15254,33 @@
           "shownPluginCount_one": "{{count}} passendes Plugin angezeigt, einschließlich dieses Plugins",
           "shownPluginCount_other": "{{count}} passende Plugins angezeigt, einschließlich dieses Plugins",
           "samePublisher": "Weitere unter {{value0}} aufgeführte Plugins"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "Standard-Branch automatisch pullen",
+          "pulledSingular": "{{branch}} um 1 Commit von {{upstream}} vorgespult.",
+          "pulledPlural": "{{branch}} um {{count}} Commits von {{upstream}} vorgespult.",
+          "upToDate": "{{branch}} ist auf dem Stand von {{upstream}}.",
+          "failed": "Fehlgeschlagen: {{message}}",
+          "notGit": "kein Git-Repository",
+          "detached": "HEAD ist losgelöst",
+          "noDefault": "Standard-Branch ist unbekannt",
+          "otherBranch": "nicht auf dem Standard-Branch",
+          "noUpstream": "kein Upstream",
+          "inProgress": "ein Merge, Rebase oder Cherry-Pick läuft",
+          "dirty": "nicht committete Änderungen oder nicht verfolgte Dateien",
+          "ahead": "lokale Commits, die nicht im Upstream sind",
+          "agent": "darin läuft ein Agent",
+          "unsavedEditor": "eine im Editor geöffnete Datei hat ungespeicherte Änderungen",
+          "ignoredInTheWay": "eine lokal ignorierte Datei würde überschrieben",
+          "unsupportedHost": "der Host dieses Projekts nutzt ein älteres Coto",
+          "skipped": "Übersprungen: {{reason}}.",
+          "lastRun": "Letzter Lauf: {{text}}",
+          "inheritOn": "Standard folgt der Git-Einstellung, die aktiviert ist.",
+          "inheritOff": "Standard folgt der Git-Einstellung, die deaktiviert ist.",
+          "on": "An",
+          "off": "Aus",
+          "description": "Den Checkout auf dem Standard-Branch per Fast-Forward von seinem Upstream aktualisieren. Coto überspringt ihn bei lokalen Änderungen, nicht verfolgten Dateien, lokalen Commits, einem laufenden Vorgang, ungespeicherten Editor-Änderungen oder einem laufenden Agenten.",
+          "inherit": "Standard"
         }
       },
       "right": {
@@ -19180,6 +19209,17 @@
             "description": "Befehl des Plugins {{value0}}",
             "keyword": "Plugin-Befehl",
             "newFileDescription": "Eine unbenannte {{value0}}-Datei im aktiven Arbeitsbereich erstellen."
+          },
+          "triage": {
+            "title": "Problem mit {{agent}} untersuchen",
+            "description": "Lass deinen Agenten ein Coto-Problem anhand von Logs, Absturzberichten und Quellcode untersuchen.",
+            "failed": "Problemanalyse konnte nicht gestartet werden",
+            "commandAutoApproves": "Dein benutzerdefinierter {{agent}}-Befehl schaltet Freigaben ab. Entferne diese Option in den Einstellungen, um mit diesem Agenten zu analysieren.",
+            "verbs": {
+              "triage": "analysieren",
+              "reportBug": "Fehler melden",
+              "issue": "Problem"
+            }
           }
         }
       },
@@ -23225,6 +23265,14 @@
           "session": "Sitzung"
         },
         "stillFailing": "Nach dem erneuten Verbinden weiterhin fehlerhaft."
+      },
+      "promptStash": {
+        "title": "Zurückgelegte Prompts",
+        "delete": "Zurückgelegten Prompt löschen",
+        "attachmentsOnly": "Nur Anhänge",
+        "unavailable": "Einige zurückgelegte Anhänge sind nicht mehr verfügbar. Hänge sie vor dem Senden erneut an.",
+        "full": "Du hast {{count}} zurückgelegte Prompts. Lösche einen, um einen weiteren zurückzulegen.",
+        "failed": "Dieser Prompt konnte nicht zurückgelegt werden."
       }
     },
     "tab": {
@@ -26920,7 +26968,8 @@
       "botItemBack": "Zurück zu den Elementen",
       "botItemPrevious": "Vorheriges Element",
       "botItemNext": "Nächstes Element",
-      "pageSearch": "Diese Seite durchsuchen"
+      "pageSearch": "Diese Seite durchsuchen",
+      "chatStashPrompt": "Prompt zurücklegen oder wiederherstellen"
     },
     "group": {
       "global": "Global",

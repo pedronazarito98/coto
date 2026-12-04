@@ -2,6 +2,8 @@ import type { EditorGet, EditorSet } from '../types/editor-set-get'
 import type { EditorSlice } from '../types/editor-slice'
 import { gitOperationExecutionHostId, resolveGitOperationTarget } from './git-operation-target'
 import { toast } from 'sonner'
+import { getRepoIdFromWorktreeId } from '../../../../../../shared/worktree/id'
+import { scheduleDefaultBranchAutoPull } from '../../../repos/default-branch-auto-pull'
 import { translate } from '@/i18n/i18n'
 import type { RebaseFromBaseResult } from '../../../../../../shared/git/status/git-status-types'
 import {
@@ -148,6 +150,14 @@ export function createGitRemoteSync(
       } finally {
         endRemoteOperation()
       }
+      const repoId = getRepoIdFromWorktreeId(worktreeId)
+      scheduleDefaultBranchAutoPull(
+        get,
+        get().repos.filter(
+          (repo) => repo.id === repoId && (repo.connectionId ?? undefined) === connectionId
+        ),
+        { fetch: false }
+      )
       void get().fetchUpstreamStatus(worktreeId, worktreePath, connectionId, pushTarget, {
         runtimeTarget
       })

@@ -1,3 +1,4 @@
+import { autoPullDefaultBranch } from '../../git/remotes/default-branch-auto-pull'
 import { createBranch } from '../../git/worktrees/checkout/create-branch'
 import { applyCommit, recoverSequencer } from '../../git/worktrees/checkout/commit-actions'
 import { gitSyncForkDefaultBranch } from '../../git/remotes/fork-sync'
@@ -156,6 +157,8 @@ export function createLocalGitProvider(options: LocalGitProviderOptions = {}): L
     fetchRemote: (worktreePath, pushTarget) => gitFetch(worktreePath, pushTarget, interactive),
     syncForkDefaultBranch: (worktreePath, expectedUpstream) =>
       gitSyncForkDefaultBranch(worktreePath, expectedUpstream, interactive),
+    autoPullDefaultBranch: (worktreePath, request) =>
+      autoPullDefaultBranch(worktreePath, request, { ...base, admissionTier: 'background' }),
     getCommitDiff: (worktreePath, args) => getCommitDiff(worktreePath, args, interactive),
     listWorktrees: (repoPath, listOptions) =>
       listWorktrees(repoPath, listOptions?.signal ? { ...base, signal: listOptions.signal } : base),

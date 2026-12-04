@@ -9630,7 +9630,9 @@
           "prAutoRefreshDescription": "À quelle fréquence Coto interroge GitHub pour les changements de pull requests et de CI.",
           "prAutoRefreshHintOff": "Mise à jour lorsque vous poussez ou cliquez sur Actualiser.",
           "prAutoRefreshUnsupportedHost": "Mettez à jour Coto sur {{host}} pour modifier ce réglage",
-          "prAutoRefreshUnknownHost": "le serveur sélectionné"
+          "prAutoRefreshUnknownHost": "le serveur sélectionné",
+          "autoPullDefaultBranch": "Mettre à jour automatiquement la branche par défaut",
+          "autoPullDefaultBranchDescription": "Avance rapidement (fast-forward) les checkouts sur la branche par défaut depuis leur upstream, sans jamais faire de merge ni de rebase. Coto ignore un checkout avec des modifications locales, des fichiers non suivis, des commits locaux, une opération en cours, des modifications non enregistrées dans l’éditeur ou un agent en cours d’exécution. Chaque projet peut remplacer ce réglage."
         },
         "InputPane": {
           "db15068196": "Activé par défaut sur Linux et macOS. Linux utilise le presse-papiers de sélection du système ; les autres plateformes utilisent un tampon privé.",
@@ -15047,6 +15049,33 @@
           "shownPluginCount_other": "{{count}} plugins correspondants affichés, dont celui-ci",
           "samePublisher": "Autres éléments répertoriés sous {{value0}}",
           "shownPluginCount_many": "{{count}} plugins correspondants affichés, dont celui-ci"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "Mettre à jour automatiquement la branche par défaut",
+          "pulledSingular": "{{branch}} avancée de 1 commit depuis {{upstream}}.",
+          "pulledPlural": "{{branch}} avancée de {{count}} commits depuis {{upstream}}.",
+          "upToDate": "{{branch}} est à jour avec {{upstream}}.",
+          "failed": "Échec : {{message}}",
+          "notGit": "pas un dépôt Git",
+          "detached": "HEAD est détaché",
+          "noDefault": "la branche par défaut est inconnue",
+          "otherBranch": "pas sur la branche par défaut",
+          "noUpstream": "pas d’upstream",
+          "inProgress": "un merge, rebase ou cherry-pick est en cours",
+          "dirty": "modifications non commitées ou fichiers non suivis",
+          "ahead": "commits locaux absents de l’upstream",
+          "agent": "un agent s’y exécute",
+          "unsavedEditor": "un fichier ouvert dans l’éditeur a des modifications non enregistrées",
+          "ignoredInTheWay": "un fichier local ignoré serait écrasé",
+          "unsupportedHost": "l’hôte de ce projet exécute un Coto plus ancien",
+          "skipped": "Ignoré : {{reason}}.",
+          "lastRun": "Dernière exécution : {{text}}",
+          "inheritOn": "Par défaut suit le réglage Git, qui est activé.",
+          "inheritOff": "Par défaut suit le réglage Git, qui est désactivé.",
+          "on": "Activé",
+          "off": "Désactivé",
+          "description": "Avance rapidement (fast-forward) le checkout sur la branche par défaut depuis son upstream. Coto l’ignore s’il a des modifications locales, des fichiers non suivis, des commits locaux, une opération en cours, des modifications non enregistrées dans l’éditeur ou un agent en cours d’exécution.",
+          "inherit": "Par défaut"
         }
       },
       "right": {
@@ -19043,6 +19072,17 @@
             "description": "commande du plugin {{value0}}",
             "keyword": "commande de plugin",
             "newFileDescription": "Créer un fichier {{value0}} sans titre dans l’espace de travail actif."
+          },
+          "triage": {
+            "title": "Analyser un problème avec {{agent}}",
+            "description": "Laissez votre agent examiner un problème de Coto à partir de ses journaux, rapports de plantage et code source.",
+            "failed": "Impossible de lancer l'analyse du problème",
+            "commandAutoApproves": "Votre commande {{agent}} personnalisée désactive les validations. Retirez cette option dans les Réglages pour analyser avec cet agent.",
+            "verbs": {
+              "triage": "analyser",
+              "reportBug": "signaler un bug",
+              "issue": "problème"
+            }
           }
         }
       },
@@ -23068,6 +23108,14 @@
           "session": "Session"
         },
         "stillFailing": "Échoue toujours après la reconnexion."
+      },
+      "promptStash": {
+        "title": "Prompts mis de côté",
+        "delete": "Supprimer le prompt mis de côté",
+        "attachmentsOnly": "Pièces jointes uniquement",
+        "unavailable": "Certaines pièces jointes mises de côté ne sont plus disponibles. Joignez-les à nouveau avant l’envoi.",
+        "full": "Vous avez {{count}} prompts mis de côté. Supprimez-en un pour en mettre un autre de côté.",
+        "failed": "Impossible de mettre ce prompt de côté."
       }
     },
     "tab": {
@@ -27128,7 +27176,8 @@
       "botItemBack": "Retour aux éléments",
       "botItemPrevious": "Élément précédent",
       "botItemNext": "Élément suivant",
-      "pageSearch": "Rechercher dans cette page"
+      "pageSearch": "Rechercher dans cette page",
+      "chatStashPrompt": "Mettre de côté ou restaurer le prompt"
     },
     "group": {
       "global": "Global",

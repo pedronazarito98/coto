@@ -10034,7 +10034,9 @@
           "prAutoRefreshDescription": "How often Coto checks GitHub for pull request and CI changes.",
           "prAutoRefreshHintOff": "Updates when you push or click Refresh.",
           "prAutoRefreshUnsupportedHost": "Update Coto on {{host}} to change this",
-          "prAutoRefreshUnknownHost": "the selected server"
+          "prAutoRefreshUnknownHost": "the selected server",
+          "autoPullDefaultBranch": "Automatically pull default branch",
+          "autoPullDefaultBranchDescription": "Fast-forward checkouts on the default branch from their upstream, never merging or rebasing. Coto skips a checkout with local changes, untracked files, local commits, an operation in progress, unsaved editor changes, or a running agent. Each project can override this."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "Arms the bold-glitch capture gestures on this machine: {{samplingShortcut}} starts a sampling burst; {{captureShortcut}} captures pane evidence to disk.",
@@ -15467,6 +15469,33 @@
           "cancel": "Cancel",
           "confirm": "Remove",
           "unknownHost": "Unknown host"
+        },
+        "RepositoryAutoPullSection": {
+          "pulledSingular": "Fast-forwarded {{branch}} by 1 commit from {{upstream}}.",
+          "pulledPlural": "Fast-forwarded {{branch}} by {{count}} commits from {{upstream}}.",
+          "upToDate": "{{branch}} is up to date with {{upstream}}.",
+          "failed": "Failed: {{message}}",
+          "notGit": "not a Git repository",
+          "detached": "HEAD is detached",
+          "noDefault": "default branch is unknown",
+          "otherBranch": "not on the default branch",
+          "noUpstream": "no upstream",
+          "inProgress": "a merge, rebase or cherry-pick is in progress",
+          "dirty": "uncommitted changes or untracked files",
+          "ahead": "local commits not on upstream",
+          "agent": "an agent is running in it",
+          "skipped": "Skipped: {{reason}}.",
+          "title": "Automatically pull default branch",
+          "description": "Fast-forward the checkout on the default branch from its upstream. Coto skips it if it has local changes, untracked files, local commits, an operation in progress, unsaved editor changes, or a running agent.",
+          "lastRun": "Last run: {{text}}",
+          "inheritOn": "Default follows the Git setting, which is on.",
+          "inheritOff": "Default follows the Git setting, which is off.",
+          "on": "On",
+          "off": "Off",
+          "unsavedEditor": "a file open in the editor has unsaved changes",
+          "ignoredInTheWay": "a local ignored file would be overwritten",
+          "unsupportedHost": "this project's host runs an older Coto",
+          "inherit": "Default"
         }
       },
       "right": {
@@ -19403,6 +19432,17 @@
             "description": "{{value0}} plugin command",
             "keyword": "plugin command",
             "newFileDescription": "Create an untitled {{value0}} file in the active workspace."
+          },
+          "triage": {
+            "title": "Triage an Issue with {{agent}}",
+            "description": "Let your agent investigate a Coto problem using its logs, crash reports and source.",
+            "failed": "Could not start issue triage",
+            "commandAutoApproves": "Your custom {{agent}} command turns off approvals. Remove that flag in Settings to triage with this agent.",
+            "verbs": {
+              "triage": "triage",
+              "reportBug": "report bug",
+              "issue": "issue"
+            }
           }
         }
       },
@@ -22189,6 +22229,14 @@
       "jumpToLatest": "Jump to latest",
       "newRowsAnnouncement": "New messages arrived while you were away",
       "newRowsMarker": "New",
+      "promptStash": {
+        "title": "Stashed prompts",
+        "delete": "Delete stashed prompt",
+        "attachmentsOnly": "Attachments only",
+        "unavailable": "Some stashed attachments are no longer available. Attach them again before sending.",
+        "full": "You have {{count}} stashed prompts. Delete one to stash another.",
+        "failed": "Couldn't stash this prompt."
+      },
       "find": {
         "label": "Find in chat",
         "noResults": "No results",
@@ -27180,6 +27228,7 @@
       "terminalEqualizePaneSizes": "Equalize pane sizes",
       "terminalExpandPane": "Expand / collapse pane",
       "chatFind": "Find in chat",
+      "chatStashPrompt": "Stash or restore prompt",
       "terminalToggleNativeChat": "Switch between Chat UI and terminal",
       "terminalClosePane": "Close active pane",
       "terminalCopySessionId": "Copy Session ID",

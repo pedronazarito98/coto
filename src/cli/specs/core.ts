@@ -43,6 +43,18 @@ export const CORE_COMMAND_SPECS: CommandSpec[] = [
     ],
     examples: ['orca claude-teams', 'orca claude-teams --resume <session-id>']
   },
+  {
+    path: ['triage'],
+    argumentMode: 'passthrough',
+    summary: 'Start your coding agent with a playbook for investigating a Coto problem',
+    usage: 'coto triage [--agent claude|codex] [--model <id>]',
+    allowedFlags: [...GLOBAL_FLAGS, 'agent', 'model'],
+    notes: [
+      'Works without the Coto app running. Opens the agent in a triage folder under Coto app data whose AGENTS.md/CLAUDE.md tell it where logs, crash reports and settings live, which version is installed and how to read the matching source.',
+      'Nothing is sent automatically: describe the problem in the agent. It asks before applying fixes and only drafts issue text for you to post.'
+    ],
+    examples: ['coto triage', 'coto triage --agent codex --model gpt-5-codex']
+  },
   ...REPO_COMMAND_SPECS,
   {
     path: ['worktree', 'list'],

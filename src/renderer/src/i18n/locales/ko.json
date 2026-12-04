@@ -9021,7 +9021,9 @@
           "prAutoRefreshDescription": "Coto가 GitHub에서 PR과 CI 변경 사항을 확인하는 빈도입니다.",
           "prAutoRefreshHintOff": "푸시하거나 새로고침을 클릭할 때 업데이트됩니다.",
           "prAutoRefreshUnsupportedHost": "이 설정을 바꾸려면 {{host}}의 Coto를 업데이트하세요",
-          "prAutoRefreshUnknownHost": "선택한 서버"
+          "prAutoRefreshUnknownHost": "선택한 서버",
+          "autoPullDefaultBranch": "기본 브랜치 자동 pull",
+          "autoPullDefaultBranchDescription": "기본 브랜치의 체크아웃을 upstream에서 fast-forward합니다. merge나 rebase는 하지 않습니다. 로컬 변경, 추적되지 않는 파일, 로컬 커밋, 진행 중인 작업, 편집기의 저장되지 않은 변경, 실행 중인 에이전트가 있는 체크아웃은 건너뜁니다. 프로젝트별로 재정의할 수 있습니다."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "이 컴퓨터에서 굵게 표시 결함 캡처 제스처를 활성화합니다. {{samplingShortcut}}하면 샘플링 버스트가 시작되고, {{captureShortcut}}하면 창 증거를 디스크에 캡처합니다.",
@@ -14477,6 +14479,33 @@
           "shownPluginCount_one": "이 플러그인을 포함해 일치하는 플러그인 {{count}}개 표시 중",
           "shownPluginCount_other": "이 플러그인을 포함해 일치하는 플러그인 {{count}}개 표시 중",
           "samePublisher": "{{value0}}(으)로 등록된 다른 플러그인"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "기본 브랜치 자동 pull",
+          "pulledSingular": "{{upstream}}에서 {{branch}}을(를) 커밋 1개만큼 fast-forward했습니다.",
+          "pulledPlural": "{{upstream}}에서 {{branch}}을(를) 커밋 {{count}}개만큼 fast-forward했습니다.",
+          "upToDate": "{{branch}}이(가) {{upstream}}과(와) 최신 상태입니다.",
+          "failed": "실패: {{message}}",
+          "notGit": "Git 저장소가 아닙니다",
+          "detached": "HEAD가 분리되어 있습니다",
+          "noDefault": "기본 브랜치를 알 수 없습니다",
+          "otherBranch": "기본 브랜치가 아닙니다",
+          "noUpstream": "upstream이 없습니다",
+          "inProgress": "merge, rebase 또는 cherry-pick이 진행 중입니다",
+          "dirty": "커밋되지 않은 변경 또는 추적되지 않는 파일",
+          "ahead": "upstream에 없는 로컬 커밋",
+          "agent": "에이전트가 실행 중입니다",
+          "unsavedEditor": "편집기에서 열린 파일에 저장되지 않은 변경이 있습니다",
+          "ignoredInTheWay": "무시된 로컬 파일이 덮어쓰여집니다",
+          "unsupportedHost": "이 프로젝트의 호스트가 이전 버전의 Coto를 실행 중입니다",
+          "skipped": "건너뜀: {{reason}}.",
+          "lastRun": "마지막 실행: {{text}}",
+          "inheritOn": "기본값은 Git 설정(켜짐)을 따릅니다.",
+          "inheritOff": "기본값은 Git 설정(꺼짐)을 따릅니다.",
+          "on": "켜짐",
+          "off": "꺼짐",
+          "description": "기본 브랜치의 체크아웃을 upstream에서 fast-forward합니다. 로컬 변경, 추적되지 않는 파일, 로컬 커밋, 진행 중인 작업, 편집기의 저장되지 않은 변경, 실행 중인 에이전트가 있으면 건너뜁니다.",
+          "inherit": "기본값"
         }
       },
       "right": {
@@ -18405,6 +18434,17 @@
             "description": "{{value0}} 플러그인 명령",
             "keyword": "플러그인 명령",
             "newFileDescription": "활성 워크스페이스에 제목 없는 {{value0}} 파일을 만듭니다."
+          },
+          "triage": {
+            "title": "{{agent}}(으)로 문제 분류",
+            "description": "로그, 충돌 보고서, 소스 코드를 사용해 에이전트가 Coto 문제를 조사하게 합니다.",
+            "failed": "문제 분류를 시작할 수 없습니다",
+            "commandAutoApproves": "{{agent}} 사용자 지정 명령이 승인을 끕니다. 이 에이전트로 분류하려면 설정에서 해당 플래그를 제거하세요.",
+            "verbs": {
+              "triage": "분류",
+              "reportBug": "버그 신고",
+              "issue": "문제"
+            }
           }
         }
       },
@@ -22452,6 +22492,14 @@
           "session": "세션"
         },
         "stillFailing": "다시 연결한 후에도 실패합니다."
+      },
+      "promptStash": {
+        "title": "보관한 프롬프트",
+        "delete": "보관한 프롬프트 삭제",
+        "attachmentsOnly": "첨부 파일만",
+        "unavailable": "보관한 첨부 파일 일부를 더 이상 사용할 수 없습니다. 보내기 전에 다시 첨부하세요.",
+        "full": "보관한 프롬프트가 {{count}}개 있습니다. 새로 보관하려면 하나를 삭제하세요.",
+        "failed": "이 프롬프트를 보관하지 못했습니다."
       }
     },
     "tab": {
@@ -26665,7 +26713,8 @@
       "botItemBack": "항목으로 돌아가기",
       "botItemPrevious": "이전 항목",
       "botItemNext": "다음 항목",
-      "pageSearch": "이 페이지 검색"
+      "pageSearch": "이 페이지 검색",
+      "chatStashPrompt": "프롬프트 보관 또는 복원"
     },
     "group": {
       "global": "글로벌",

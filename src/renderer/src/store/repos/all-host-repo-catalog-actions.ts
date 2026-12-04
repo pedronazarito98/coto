@@ -34,6 +34,7 @@ import {
 import { getRuntimeTargetHostId } from '../../runtime/rpc/targets/runtime-client-target'
 import { mergeFetchedHostProjectCatalog } from '../../../../shared/project/catalog/project-compatibility-host-merge'
 import { scheduleSafeAutoForkSync } from './safe-auto-fork-sync'
+import { scheduleDefaultBranchAutoPull } from './default-branch-auto-pull'
 import { noteLiveRepoCatalogApplied } from './saved-host-catalog-rows'
 import {
   withWslMovedRepoIds,
@@ -115,6 +116,7 @@ export function createAllHostRepoCatalogActions(
         noteLiveRepoCatalogApplied(get, catalog.hostId)
         // Why: keep the safe-auto fork sync (as fetchRepos does) so cold-start, which now routes here, still updates safe-auto forks.
         scheduleSafeAutoForkSync(hostRepos)
+        scheduleDefaultBranchAutoPull(get, hostRepos, { fetch: true })
         if (options?.onHostLoaded) {
           const onHostLoaded = options.onHostLoaded
           hostRefreshes.push(

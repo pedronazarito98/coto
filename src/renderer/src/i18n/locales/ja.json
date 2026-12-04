@@ -8939,7 +8939,9 @@
           "prAutoRefreshDescription": "Coto が PR と CI の変更を GitHub で確認する頻度です。",
           "prAutoRefreshHintOff": "プッシュしたときか、「更新」をクリックしたときに更新します。",
           "prAutoRefreshUnsupportedHost": "これを変更するには {{host}} の Coto を更新してください",
-          "prAutoRefreshUnknownHost": "選択したサーバー"
+          "prAutoRefreshUnknownHost": "選択したサーバー",
+          "autoPullDefaultBranch": "デフォルトブランチを自動で pull",
+          "autoPullDefaultBranchDescription": "デフォルトブランチのチェックアウトを upstream から fast-forward します。merge や rebase は行いません。ローカルの変更、未追跡ファイル、ローカルコミット、進行中の操作、エディタの未保存の変更、実行中の Agent があるチェックアウトはスキップします。プロジェクトごとに上書きできます。"
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "このマシンで太字グリッチのキャプチャジェスチャーを有効にします。{{samplingShortcut}} でサンプリングバーストを開始し、{{captureShortcut}} でペインの証拠をディスクに保存します。",
@@ -14352,6 +14354,33 @@
           "shownPluginCount_one": "これを含む {{count}} 件の一致するプラグインを表示",
           "shownPluginCount_other": "これを含む {{count}} 件の一致するプラグインを表示",
           "samePublisher": "{{value0}} として掲載された他のプラグイン"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "デフォルトブランチを自動で pull",
+          "pulledSingular": "{{upstream}} から {{branch}} を 1 コミット fast-forward しました。",
+          "pulledPlural": "{{upstream}} から {{branch}} を {{count}} コミット fast-forward しました。",
+          "upToDate": "{{branch}} は {{upstream}} と同期しています。",
+          "failed": "失敗: {{message}}",
+          "notGit": "Git リポジトリではありません",
+          "detached": "HEAD がデタッチされています",
+          "noDefault": "デフォルトブランチが不明です",
+          "otherBranch": "デフォルトブランチ上にありません",
+          "noUpstream": "upstream がありません",
+          "inProgress": "merge、rebase、または cherry-pick が進行中です",
+          "dirty": "コミットされていない変更または未追跡ファイルがあります",
+          "ahead": "upstream にないローカルコミットがあります",
+          "agent": "Agent が実行中です",
+          "unsavedEditor": "エディタで開いているファイルに未保存の変更があります",
+          "ignoredInTheWay": "ローカルの無視ファイルが上書きされます",
+          "unsupportedHost": "このプロジェクトのホストは古い Coto を実行しています",
+          "skipped": "スキップ: {{reason}}。",
+          "lastRun": "前回の実行: {{text}}",
+          "inheritOn": "デフォルトは Git 設定（オン）に従います。",
+          "inheritOff": "デフォルトは Git 設定（オフ）に従います。",
+          "on": "オン",
+          "off": "オフ",
+          "description": "デフォルトブランチのチェックアウトを upstream から fast-forward します。ローカルの変更、未追跡ファイル、ローカルコミット、進行中の操作、エディタの未保存の変更、実行中の Agent がある場合はスキップします。",
+          "inherit": "デフォルト"
         }
       },
       "right": {
@@ -18233,6 +18262,17 @@
             "description": "{{value0}} プラグインのコマンド",
             "keyword": "プラグインのコマンド",
             "newFileDescription": "アクティブなワークスペースに無題の {{value0}} ファイルを作成します。"
+          },
+          "triage": {
+            "title": "{{agent}} で問題をトリアージ",
+            "description": "ログ、クラッシュレポート、ソースコードを使って Coto の問題を Agent に調査させます。",
+            "failed": "問題のトリアージを開始できませんでした",
+            "commandAutoApproves": "{{agent}} のカスタムコマンドは承認をオフにします。この Agent でトリアージするには、設定でそのフラグを削除してください。",
+            "verbs": {
+              "triage": "トリアージ",
+              "reportBug": "バグ報告",
+              "issue": "問題"
+            }
           }
         }
       },
@@ -22177,6 +22217,14 @@
           "session": "セッション"
         },
         "stillFailing": "再接続後も失敗しています。"
+      },
+      "promptStash": {
+        "title": "退避したプロンプト",
+        "delete": "退避したプロンプトを削除",
+        "attachmentsOnly": "添付ファイルのみ",
+        "unavailable": "退避した添付ファイルの一部が利用できなくなっています。送信前にもう一度添付してください。",
+        "full": "退避したプロンプトが {{count}} 件あります。新しく退避するには 1 件削除してください。",
+        "failed": "このプロンプトを退避できませんでした。"
       }
     },
     "tab": {
@@ -26323,7 +26371,8 @@
       "botItemBack": "アイテムに戻る",
       "botItemPrevious": "前の項目",
       "botItemNext": "次の項目",
-      "pageSearch": "このページを検索"
+      "pageSearch": "このページを検索",
+      "chatStashPrompt": "プロンプトを退避または復元"
     },
     "group": {
       "global": "グローバル",

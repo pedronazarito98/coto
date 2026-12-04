@@ -9215,7 +9215,9 @@
           "prAutoRefreshDescription": "Con qué frecuencia Coto consulta GitHub para ver cambios en pull requests y CI.",
           "prAutoRefreshHintOff": "Se actualiza cuando haces push o pulsas Actualizar.",
           "prAutoRefreshUnsupportedHost": "Actualiza Coto en {{host}} para cambiar esto",
-          "prAutoRefreshUnknownHost": "el servidor seleccionado"
+          "prAutoRefreshUnknownHost": "el servidor seleccionado",
+          "autoPullDefaultBranch": "Actualizar automáticamente la rama predeterminada",
+          "autoPullDefaultBranchDescription": "Avanza (fast-forward) los checkouts en la rama predeterminada desde su upstream, sin hacer nunca merge ni rebase. Coto omite un checkout con cambios locales, archivos sin seguimiento, commits locales, una operación en curso, cambios sin guardar en el editor o un agente en ejecución. Cada proyecto puede anular esta opción."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "Activa los gestos de captura del fallo de negrita en esta máquina: {{samplingShortcut}} inicia una ráfaga de muestreo; {{captureShortcut}} captura evidencia del panel en disco.",
@@ -14675,6 +14677,33 @@
           "shownPluginCount_other": "{{count}} complementos coincidentes mostrados, incluido este",
           "samePublisher": "Más elementos incluidos como {{value0}}",
           "shownPluginCount_many": "{{count}} complementos coincidentes mostrados, incluido este"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "Actualizar automáticamente la rama predeterminada",
+          "pulledSingular": "Fast-forward de {{branch}} en 1 commit desde {{upstream}}.",
+          "pulledPlural": "Fast-forward de {{branch}} en {{count}} commits desde {{upstream}}.",
+          "upToDate": "{{branch}} está al día con {{upstream}}.",
+          "failed": "Error: {{message}}",
+          "notGit": "no es un repositorio Git",
+          "detached": "HEAD está desacoplado",
+          "noDefault": "la rama predeterminada es desconocida",
+          "otherBranch": "no está en la rama predeterminada",
+          "noUpstream": "sin upstream",
+          "inProgress": "hay un merge, rebase o cherry-pick en curso",
+          "dirty": "cambios sin confirmar o archivos sin seguimiento",
+          "ahead": "commits locales que no están en el upstream",
+          "agent": "hay un agente ejecutándose en él",
+          "unsavedEditor": "un archivo abierto en el editor tiene cambios sin guardar",
+          "ignoredInTheWay": "se sobrescribiría un archivo ignorado local",
+          "unsupportedHost": "el host de este proyecto ejecuta un Coto más antiguo",
+          "skipped": "Omitido: {{reason}}.",
+          "lastRun": "Última ejecución: {{text}}",
+          "inheritOn": "El valor predeterminado sigue la configuración de Git, que está activada.",
+          "inheritOff": "El valor predeterminado sigue la configuración de Git, que está desactivada.",
+          "on": "Activado",
+          "off": "Desactivado",
+          "description": "Avanza (fast-forward) el checkout en la rama predeterminada desde su upstream. Coto lo omite si tiene cambios locales, archivos sin seguimiento, commits locales, una operación en curso, cambios sin guardar en el editor o un agente en ejecución.",
+          "inherit": "Predeterminado"
         }
       },
       "right": {
@@ -18671,6 +18700,17 @@
             "description": "Comando del plugin {{value0}}",
             "keyword": "comando del plugin",
             "newFileDescription": "Crea un archivo {{value0}} sin título en el espacio de trabajo activo."
+          },
+          "triage": {
+            "title": "Analizar un problema con {{agent}}",
+            "description": "Deja que tu agente investigue un problema de Coto usando sus registros, informes de fallos y código fuente.",
+            "failed": "No se pudo iniciar el análisis del problema",
+            "commandAutoApproves": "Tu comando personalizado de {{agent}} desactiva las aprobaciones. Quita esa opción en Ajustes para analizar con este agente.",
+            "verbs": {
+              "triage": "analizar",
+              "reportBug": "informar error",
+              "issue": "problema"
+            }
           }
         }
       },
@@ -22700,6 +22740,14 @@
           "session": "Sesión"
         },
         "stillFailing": "Sigue fallando tras reconectar."
+      },
+      "promptStash": {
+        "title": "Prompts guardados",
+        "delete": "Eliminar prompt guardado",
+        "attachmentsOnly": "Solo adjuntos",
+        "unavailable": "Algunos adjuntos guardados ya no están disponibles. Vuelve a adjuntarlos antes de enviar.",
+        "full": "Tienes {{count}} prompts guardados. Elimina uno para guardar otro.",
+        "failed": "No se pudo guardar este prompt."
       }
     },
     "tab": {
@@ -27138,7 +27186,8 @@
       "botItemBack": "Volver a los elementos",
       "botItemPrevious": "Elemento anterior",
       "botItemNext": "Elemento siguiente",
-      "pageSearch": "Buscar en esta página"
+      "pageSearch": "Buscar en esta página",
+      "chatStashPrompt": "Guardar o restaurar prompt"
     },
     "group": {
       "global": "Global",

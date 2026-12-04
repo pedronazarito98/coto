@@ -1,4 +1,8 @@
 import type {
+  DefaultBranchAutoPullClientBlocker,
+  DefaultBranchAutoPullResult
+} from '../../../shared/git/remotes/default-branch-auto-pull'
+import type {
   GitCommitAction,
   GitCommitActionResult
 } from '../../../shared/git/commands/git-commit-action'
@@ -48,6 +52,12 @@ export type GitOperationApi = {
     connectionId?: string
     expectedUpstream: GitForkSyncExpectedUpstream
   }) => Promise<GitForkSyncResult>
+  autoPullDefaultBranch: (args: {
+    worktreePath: string
+    connectionId?: string
+    fetch: boolean
+    blockedBy?: DefaultBranchAutoPullClientBlocker
+  }) => Promise<DefaultBranchAutoPullResult>
   push: (args: {
     worktreePath: string
     publish?: boolean

@@ -7852,7 +7852,9 @@
           "prAutoRefreshDescription": "Com que frequência o Coto consulta o GitHub em busca de mudanças em pull requests e CI.",
           "prAutoRefreshHintOff": "Atualiza quando você faz push ou clica em Atualizar.",
           "prAutoRefreshUnsupportedHost": "Atualize o Coto em {{host}} para alterar isto",
-          "prAutoRefreshUnknownHost": "o servidor selecionado"
+          "prAutoRefreshUnknownHost": "o servidor selecionado",
+          "autoPullDefaultBranch": "Atualizar a branch padrão automaticamente",
+          "autoPullDefaultBranchDescription": "Avança (fast-forward) os checkouts na branch padrão a partir do upstream, sem nunca fazer merge ou rebase. O Coto pula um checkout com alterações locais, arquivos não rastreados, commits locais, uma operação em andamento, alterações não salvas no editor ou um agente em execução. Cada projeto pode sobrescrever esta opção."
         },
         "integrations": {
           "search": {
@@ -11612,6 +11614,33 @@
           "cancel": "Cancelar",
           "confirm": "Remover",
           "unknownHost": "Host desconhecido"
+        },
+        "RepositoryAutoPullSection": {
+          "title": "Atualizar a branch padrão automaticamente",
+          "pulledSingular": "Fast-forward de {{branch}} em 1 commit a partir de {{upstream}}.",
+          "pulledPlural": "Fast-forward de {{branch}} em {{count}} commits a partir de {{upstream}}.",
+          "upToDate": "{{branch}} está atualizada com {{upstream}}.",
+          "failed": "Falhou: {{message}}",
+          "notGit": "não é um repositório Git",
+          "detached": "HEAD está destacado",
+          "noDefault": "a branch padrão é desconhecida",
+          "otherBranch": "não está na branch padrão",
+          "noUpstream": "sem upstream",
+          "inProgress": "há um merge, rebase ou cherry-pick em andamento",
+          "dirty": "alterações não commitadas ou arquivos não rastreados",
+          "ahead": "commits locais que não estão no upstream",
+          "agent": "um agente está em execução nele",
+          "unsavedEditor": "um arquivo aberto no editor tem alterações não salvas",
+          "ignoredInTheWay": "um arquivo ignorado local seria sobrescrito",
+          "unsupportedHost": "o host deste projeto roda um Coto mais antigo",
+          "skipped": "Pulado: {{reason}}.",
+          "lastRun": "Última execução: {{text}}",
+          "inheritOn": "O padrão segue a configuração do Git, que está ativada.",
+          "inheritOff": "O padrão segue a configuração do Git, que está desativada.",
+          "on": "Ativado",
+          "off": "Desativado",
+          "description": "Avança (fast-forward) o checkout na branch padrão a partir do upstream. O Coto pula o checkout se ele tiver alterações locais, arquivos não rastreados, commits locais, uma operação em andamento, alterações não salvas no editor ou um agente em execução.",
+          "inherit": "Padrão"
         }
       },
       "right": {
@@ -20536,6 +20565,17 @@
             "description": "Comando de plugin {{value0}}",
             "keyword": "comando de plugin",
             "newFileDescription": "Cria um arquivo {{value0}} sem título no espaço de trabalho ativo."
+          },
+          "triage": {
+            "title": "Fazer triagem de um problema com {{agent}}",
+            "description": "Deixe seu agente investigar um problema do Coto usando logs, relatórios de falha e código-fonte.",
+            "failed": "Não foi possível iniciar a triagem",
+            "commandAutoApproves": "Seu comando personalizado do {{agent}} desativa as aprovações. Remova essa flag nas Configurações para fazer a triagem com este agente.",
+            "verbs": {
+              "triage": "triagem",
+              "reportBug": "reportar bug",
+              "issue": "problema"
+            }
           }
         }
       },
@@ -23256,6 +23296,14 @@
       },
       "newRowsAnnouncement": "Novas mensagens chegaram enquanto você estava ausente",
       "newRowsMarker": "Novas",
+      "promptStash": {
+        "title": "Prompts guardados",
+        "delete": "Excluir prompt guardado",
+        "attachmentsOnly": "Só anexos",
+        "unavailable": "Alguns anexos guardados não estão mais disponíveis. Anexe-os de novo antes de enviar.",
+        "full": "Você tem {{count}} prompts guardados. Exclua um para guardar outro.",
+        "failed": "Não foi possível guardar este prompt."
+      },
       "find": {
         "label": "Localizar no chat",
         "noResults": "Nenhum resultado",
@@ -27080,6 +27128,7 @@
       "terminalEqualizePaneSizes": "Igualar o tamanho dos painéis",
       "terminalExpandPane": "Expandir / recolher painel",
       "chatFind": "Localizar no chat",
+      "chatStashPrompt": "Guardar ou restaurar prompt",
       "terminalToggleNativeChat": "Alternar entre a interface de chat e o terminal",
       "terminalClosePane": "Fechar painel ativo",
       "terminalCopySessionId": "Copiar ID da Sessão",

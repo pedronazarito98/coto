@@ -28,6 +28,12 @@ import {
   KEEP_LOCAL_MAIN_UP_TO_DATE_KEYWORDS,
   KeepLocalMainUpToDateSetting
 } from './KeepLocalMainUpToDateSetting'
+import {
+  AUTO_PULL_DEFAULT_BRANCH_KEYWORDS,
+  AutoPullDefaultBranchSetting,
+  getAutoPullDefaultBranchDescription,
+  getAutoPullDefaultBranchTitle
+} from './AutoPullDefaultBranchSetting'
 import { useTranslate } from '@/i18n/use-translate'
 import { SettingsRow, SettingsSegmentedControl } from '../form-controls/SettingsFormControls'
 
@@ -173,6 +179,17 @@ export function GitPane({
       <KeepLocalMainUpToDateSetting
         key={`refresh-base-ref:${runtimeTargetEnvironmentId(hostScope.target) ?? 'local'}`}
         hostScope={hostScope}
+        settings={settings}
+        updateSettings={updateSettings}
+      />
+    ) : null,
+    matchesSettingsSearch(searchQuery, {
+      title: getAutoPullDefaultBranchTitle(t),
+      description: getAutoPullDefaultBranchDescription(t),
+      keywords: AUTO_PULL_DEFAULT_BRANCH_KEYWORDS
+    }) ? (
+      <AutoPullDefaultBranchSetting
+        key="auto-pull-default-branch"
         settings={settings}
         updateSettings={updateSettings}
       />

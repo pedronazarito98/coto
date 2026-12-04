@@ -66,6 +66,11 @@ export function startCrashpadCapture(options: CrashpadCaptureOptions = {}): bool
   return true
 }
 
+/** Where Crashpad writes dumps for this run; null before capture starts. */
+export function getCrashpadDumpDirectory(): string | null {
+  return crashpadDumpDirectory
+}
+
 function resolveDumpDirectory(): string | null {
   try {
     return app.getPath('crashDumps')
