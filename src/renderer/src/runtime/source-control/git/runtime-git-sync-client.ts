@@ -1,4 +1,8 @@
 import type {
+  DefaultBranchAutoPullRequest,
+  DefaultBranchAutoPullResult
+} from '../../../../../shared/git/remotes/default-branch-auto-pull'
+import type {
   GitForkSyncExpectedUpstream,
   GitForkSyncResult
 } from '../../../../../shared/git/remotes/git-fork-sync'
@@ -130,6 +134,26 @@ export async function syncRuntimeGitForkDefaultBranch(
     'git.forkSync',
     { worktree: toRuntimeWorktreeSelector(context.worktreeId), expectedUpstream },
     { timeoutMs: 60_000 }
+  )
+}
+
+export async function autoPullRuntimeGitDefaultBranch(
+  context: RuntimeGitContext,
+  request: DefaultBranchAutoPullRequest
+): Promise<DefaultBranchAutoPullResult> {
+  const target = context.target
+  if (target.kind === 'local' || !context.worktreeId) {
+    return window.api.git.autoPullDefaultBranch({
+      worktreePath: resolveLocalWorktreePath(context),
+      connectionId: context.connectionId,
+      fetch: request.fetch
+    })
+  }
+  return callRuntimeRpc<DefaultBranchAutoPullResult>(
+    target,
+    'git.autoPullDefaultBranch',
+    { worktree: toRuntimeWorktreeSelector(context.worktreeId), fetch: request.fetch },
+    { timeoutMs: 90_000, background: true }
   )
 }
 

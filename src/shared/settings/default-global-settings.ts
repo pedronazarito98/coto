@@ -181,6 +181,7 @@ export function buildDefaultSettings(args: {
     sourceControlViewMode: 'list',
     sourceControlGroupOrder: DEFAULT_SOURCE_CONTROL_GROUP_ORDER,
     sourceControlCompareAgainstUpstream: false,
+    autoPullDefaultBranch: false,
     prAutoRefresh: 'default',
     showTitlebarAppName: true,
     linuxTilingWindowMode: false,

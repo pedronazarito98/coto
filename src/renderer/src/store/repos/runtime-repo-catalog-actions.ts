@@ -25,6 +25,7 @@ import {
 import { getRuntimeTargetHostId } from '../../runtime/rpc/targets/runtime-client-target'
 import { mergeFetchedHostProjectCatalog } from '../../../../shared/project/catalog/project-compatibility-host-merge'
 import { scheduleSafeAutoForkSync } from './safe-auto-fork-sync'
+import { scheduleDefaultBranchAutoPull } from './default-branch-auto-pull'
 import { noteLiveRepoCatalogApplied } from './saved-host-catalog-rows'
 import {
   withWslMovedRepoIds,
@@ -145,6 +146,7 @@ export function createRuntimeRepoCatalogActions(
         })
         noteLiveRepoCatalogApplied(get, targetHostId)
         scheduleSafeAutoForkSync(finalizedHostRepos)
+        scheduleDefaultBranchAutoPull(get, finalizedHostRepos, { fetch: true })
         return finalizedHostRepos
       } catch (err) {
         console.error(`Failed to fetch repos for runtime environment ${environmentId}:`, err)

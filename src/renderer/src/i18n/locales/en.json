@@ -10034,7 +10034,9 @@
           "prAutoRefreshDescription": "How often Coto checks GitHub for pull request and CI changes.",
           "prAutoRefreshHintOff": "Updates when you push or click Refresh.",
           "prAutoRefreshUnsupportedHost": "Update Coto on {{host}} to change this",
-          "prAutoRefreshUnknownHost": "the selected server"
+          "prAutoRefreshUnknownHost": "the selected server",
+          "autoPullDefaultBranch": "Automatically pull default branch",
+          "autoPullDefaultBranchDescription": "Fast-forward checkouts on the default branch from their upstream (fast-forward only). Coto skips a checkout with local changes, untracked files, local commits, an operation in progress, or a running agent. Each project can override this."
         },
         "HiddenExperimentalGroup": {
           "7c4e18d2f6": "Arms the bold-glitch capture gestures on this machine: {{samplingShortcut}} starts a sampling burst; {{captureShortcut}} captures pane evidence to disk.",
@@ -15467,6 +15469,28 @@
           "cancel": "Cancel",
           "confirm": "Remove",
           "unknownHost": "Unknown host"
+        },
+        "RepositoryAutoPullSection": {
+          "pulled": "Fast-forwarded {{branch}} by {{count}} commit(s) from {{upstream}}.",
+          "upToDate": "{{branch}} is up to date with {{upstream}}.",
+          "failed": "Failed: {{message}}",
+          "notGit": "not a Git repository",
+          "detached": "HEAD is detached",
+          "noDefault": "default branch is unknown",
+          "otherBranch": "not on the default branch",
+          "noUpstream": "no upstream",
+          "inProgress": "a merge, rebase or cherry-pick is in progress",
+          "dirty": "uncommitted changes or untracked files",
+          "ahead": "local commits not on upstream",
+          "agent": "an agent is running in it",
+          "skipped": "Skipped: {{reason}}.",
+          "title": "Automatically pull default branch",
+          "description": "Fast-forward the checkout on the default branch from its upstream. Coto skips it if it has local changes, untracked files, local commits, an operation in progress, or a running agent.",
+          "lastRun": "Last run: {{text}}",
+          "inheritOn": "Default (on)",
+          "inheritOff": "Default (off)",
+          "on": "On",
+          "off": "Off"
         }
       },
       "right": {

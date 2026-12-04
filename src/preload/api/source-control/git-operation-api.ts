@@ -1,3 +1,4 @@
+import type { DefaultBranchAutoPullResult } from '../../../shared/git/remotes/default-branch-auto-pull'
 import type {
   GitCommitAction,
   GitCommitActionResult
@@ -48,6 +49,11 @@ export type GitOperationApi = {
     connectionId?: string
     expectedUpstream: GitForkSyncExpectedUpstream
   }) => Promise<GitForkSyncResult>
+  autoPullDefaultBranch: (args: {
+    worktreePath: string
+    connectionId?: string
+    fetch: boolean
+  }) => Promise<DefaultBranchAutoPullResult>
   push: (args: {
     worktreePath: string
     publish?: boolean

@@ -18,6 +18,7 @@ import {
   GitFilePath,
   GitResolveConflict,
   GitForkSync,
+  GitAutoPullDefaultBranch,
   GitHistory,
   GitRefs,
   GitPush,
@@ -158,6 +159,13 @@ export const GIT_METHODS = [
     params: GitForkSync,
     handler: async (params, { runtime }) =>
       runtime.syncRuntimeGitForkDefaultBranch(params.worktree, params.expectedUpstream)
+  }),
+  defineMethod({
+    name: 'git.autoPullDefaultBranch',
+    permission: 'workspace',
+    params: GitAutoPullDefaultBranch,
+    handler: async (params, { runtime }) =>
+      runtime.autoPullRuntimeGitDefaultBranch(params.worktree, { fetch: params.fetch })
   }),
   defineMethod({
     name: 'git.pull',

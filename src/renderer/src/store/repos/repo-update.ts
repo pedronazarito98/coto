@@ -207,6 +207,7 @@ export function createRepoUpdateActions(
                 ghAccount,
                 externalWorktreeVisibility,
                 agentWorktreeVisibility,
+                autoPullDefaultBranch,
                 workspaceCleanupPolicy,
                 browserProfileId,
                 ...updatesWithoutClearSentinels
@@ -232,6 +233,12 @@ export function createRepoUpdateActions(
                 mergedRepo = repoWithoutAgentVisibility
               } else if (agentWorktreeVisibility !== undefined) {
                 mergedRepo = { ...mergedRepo, agentWorktreeVisibility }
+              }
+              if (autoPullDefaultBranch === null) {
+                const { autoPullDefaultBranch: _autoPull, ...repoWithoutAutoPull } = mergedRepo
+                mergedRepo = repoWithoutAutoPull
+              } else if (autoPullDefaultBranch !== undefined) {
+                mergedRepo = { ...mergedRepo, autoPullDefaultBranch }
               }
               if (externalWorktreeDiscoverySuppressedAt === null) {
                 const {

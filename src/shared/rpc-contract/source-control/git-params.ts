@@ -148,6 +148,12 @@ export const GitTargetedRemote = lazyZodSchema(() =>
   })
 )
 
+export const GitAutoPullDefaultBranch = lazyZodSchema(() =>
+  WorktreeSelector.extend({
+    fetch: z.boolean()
+  })
+)
+
 export const GitForkSync = lazyZodSchema(() =>
   WorktreeSelector.extend({
     expectedUpstream: z.object({

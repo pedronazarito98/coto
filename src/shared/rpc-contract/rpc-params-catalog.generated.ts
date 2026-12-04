@@ -903,6 +903,7 @@ import {
   WorktreeSelector as WorktreeSelectorOfGitCoreParams
 } from './source-control/git-core-params'
 import {
+  GitAutoPullDefaultBranch,
   GitBulkPaths,
   GitBulkStage,
   GitCheckout,
@@ -1712,6 +1713,7 @@ export const RPC_PARAMS_BY_METHOD = {
   'git.abortMerge': GitAbortOperation,
   'git.abortRebase': GitAbortOperation,
   'git.atRiskLocalFiles': WorktreeSelectorOfGitCoreParams,
+  'git.autoPullDefaultBranch': GitAutoPullDefaultBranch,
   'git.blame': GitBlame,
   'git.branchCompare': GitBranchCompare,
   'git.branchDiff': GitBranchDiff,

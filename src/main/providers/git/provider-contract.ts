@@ -1,4 +1,8 @@
 import type {
+  DefaultBranchAutoPullRequest,
+  DefaultBranchAutoPullResult
+} from '../../../shared/git/remotes/default-branch-auto-pull'
+import type {
   GitCommitAction,
   GitCommitActionResult
 } from '../../../shared/git/commands/git-commit-action'
@@ -128,6 +132,10 @@ export type IGitProvider = {
     worktreePath: string,
     expectedUpstream: GitForkSyncExpectedUpstream
   ): Promise<GitForkSyncResult>
+  autoPullDefaultBranch(
+    worktreePath: string,
+    request: DefaultBranchAutoPullRequest
+  ): Promise<DefaultBranchAutoPullResult>
   getBranchDiff(
     worktreePath: string,
     baseRef: string,

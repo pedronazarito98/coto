@@ -37,6 +37,7 @@ import {
 } from '../../../../shared/project/catalog/project-compatibility-merge'
 import { mergeFetchedHostProjectCatalog } from '../../../../shared/project/catalog/project-compatibility-host-merge'
 import { scheduleSafeAutoForkSync } from './safe-auto-fork-sync'
+import { scheduleDefaultBranchAutoPull } from './default-branch-auto-pull'
 import {
   withWslMovedRepoIds,
   withWslMovedSetupScriptDismissals
@@ -174,6 +175,7 @@ export function createRepoCatalogActions(
           }
         })
         scheduleSafeAutoForkSync(finalizedHostRepos)
+        scheduleDefaultBranchAutoPull(get, finalizedHostRepos, { fetch: true })
       } catch (err) {
         localCatalogOutcome = { status: 'rejected', reason: err }
         console.error('Failed to fetch repos:', err)

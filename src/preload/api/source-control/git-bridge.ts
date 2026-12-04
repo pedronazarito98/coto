@@ -1,13 +1,10 @@
+import { gitDefaultBranchSyncApi } from './git-default-branch-sync-bridge'
 import type { GitBlameResult } from '../../../shared/git/blame/git-blame-types'
 import type {
   GitCommitAction,
   GitCommitActionResult
 } from '../../../shared/git/commands/git-commit-action'
 import { ipcRenderer } from 'electron'
-import type {
-  GitForkSyncExpectedUpstream,
-  GitForkSyncResult
-} from '../../../shared/git/remotes/git-fork-sync'
 import type {
   GitAbortOperationRequest,
   ContinueRebaseAction,
@@ -124,11 +121,7 @@ export const gitApi = {
     connectionId?: string
     pushTarget?: GitPushTarget
   }): Promise<void> => ipcRenderer.invoke('git:fetch', args),
-  syncFork: (args: {
-    worktreePath: string
-    connectionId?: string
-    expectedUpstream: GitForkSyncExpectedUpstream
-  }): Promise<GitForkSyncResult> => ipcRenderer.invoke('git:syncFork', args),
+  ...gitDefaultBranchSyncApi,
   push: (args: {
     worktreePath: string
     worktreeId?: string
