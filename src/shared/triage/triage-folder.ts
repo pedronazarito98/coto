@@ -4,7 +4,7 @@ import {
   buildTriagePlaybook,
   TRIAGE_PLAYBOOK_FILE_NAMES,
   type TriagePlaybookInput
-} from '../../shared/triage/triage-playbook'
+} from './triage-playbook'
 
 export const TRIAGE_FOLDER_NAME = 'triage'
 

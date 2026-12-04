@@ -12,7 +12,7 @@ export function registerTriageFolderHandler(): void {
       { getCrashpadDumpDirectory },
       { getCanonicalUserDataPath }
     ] = await Promise.all([
-      import('./triage-folder'),
+      import('../../shared/triage/triage-folder'),
       import('../observability/logs-directory'),
       import('../crash-reporting/capture/crashpad-capture'),
       import('../persistence/loading-store/user-data-path')
