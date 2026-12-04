@@ -68,10 +68,19 @@ export function splitWorkItemReferences(
   return parts
 }
 
-/** The open `#query` before the caret: `#` at the start or after whitespace, so `C#` stays text. */
+/** The open `#query` before the caret: `#` at the start or after whitespace, so `C#` stays text.
+ *  A bare `#` leading its line waits for the next character: it is usually a heading or comment. */
 export function matchWorkItemTrigger(before: string): { start: number; query: string } | null {
   const match = /(?:^|\s)#([^\s#]*)$/.exec(before)
-  return match ? { start: before.length - match[1].length - 1, query: match[1] } : null
+  if (!match) {
+    return null
+  }
+  const start = before.length - match[1].length - 1
+  const lineStart = before.lastIndexOf('\n', start - 1) + 1
+  if (match[1] === '' && before.slice(lineStart, start).trim() === '') {
+    return null
+  }
+  return { start, query: match[1] }
 }
 
 /** Digits match a number by prefix (exact first); words must all be in the title. Order is kept. */

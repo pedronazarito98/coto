@@ -37,7 +37,11 @@ describe('work-item reference token', () => {
 
   it('opens only on a # that starts a word', () => {
     expect(matchWorkItemTrigger('look at #12')).toEqual({ start: 8, query: '12' })
-    expect(matchWorkItemTrigger('#')).toEqual({ start: 0, query: '' })
+    expect(matchWorkItemTrigger('see #')).toEqual({ start: 4, query: '' })
+    expect(matchWorkItemTrigger('#1')).toEqual({ start: 0, query: '1' })
+    // A line-leading bare `#` is a heading or comment until a character follows it.
+    expect(matchWorkItemTrigger('#')).toBeNull()
+    expect(matchWorkItemTrigger('text\n  #')).toBeNull()
     expect(matchWorkItemTrigger('in C#')).toBeNull()
     expect(matchWorkItemTrigger('# heading')).toBeNull()
   })
