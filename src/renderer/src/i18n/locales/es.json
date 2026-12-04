@@ -22691,6 +22691,14 @@
           "session": "Sesión"
         },
         "stillFailing": "Sigue fallando tras reconectar."
+      },
+      "promptStash": {
+        "title": "Prompts guardados",
+        "delete": "Eliminar prompt guardado",
+        "attachmentsOnly": "Solo adjuntos",
+        "unavailable": "Algunos adjuntos guardados ya no están disponibles. Vuelve a adjuntarlos antes de enviar.",
+        "full": "Tienes {{count}} prompts guardados. Elimina uno para guardar otro.",
+        "failed": "No se pudo guardar este prompt."
       }
     },
     "tab": {
@@ -27129,7 +27137,8 @@
       "botItemBack": "Volver a los elementos",
       "botItemPrevious": "Elemento anterior",
       "botItemNext": "Elemento siguiente",
-      "pageSearch": "Buscar en esta página"
+      "pageSearch": "Buscar en esta página",
+      "chatStashPrompt": "Guardar o restaurar prompt"
     },
     "group": {
       "global": "Global",

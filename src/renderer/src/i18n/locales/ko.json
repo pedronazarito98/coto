@@ -22443,6 +22443,14 @@
           "session": "세션"
         },
         "stillFailing": "다시 연결한 후에도 실패합니다."
+      },
+      "promptStash": {
+        "title": "보관한 프롬프트",
+        "delete": "보관한 프롬프트 삭제",
+        "attachmentsOnly": "첨부 파일만",
+        "unavailable": "보관한 첨부 파일 일부를 더 이상 사용할 수 없습니다. 보내기 전에 다시 첨부하세요.",
+        "full": "보관한 프롬프트가 {{count}}개 있습니다. 새로 보관하려면 하나를 삭제하세요.",
+        "failed": "이 프롬프트를 보관하지 못했습니다."
       }
     },
     "tab": {
@@ -26656,7 +26664,8 @@
       "botItemBack": "항목으로 돌아가기",
       "botItemPrevious": "이전 항목",
       "botItemNext": "다음 항목",
-      "pageSearch": "이 페이지 검색"
+      "pageSearch": "이 페이지 검색",
+      "chatStashPrompt": "프롬프트 보관 또는 복원"
     },
     "group": {
       "global": "글로벌",

@@ -29,6 +29,10 @@ import {
   type UseNativeChatComposerKeyDownArgs
 } from '../editor/use-native-chat-composer-keydown'
 
+function warnStashFailure(error: unknown): void {
+  console.warn('[native-chat-prompt-stash] stash failed', error)
+}
+
 /** The stash chord stashes a non-empty draft, or restores into an empty one (a menu when several wait). */
 export function useNativeChatPromptStash(
   draftScopeKey: string,
@@ -112,7 +116,7 @@ export function useNativeChatPromptStash(
       busy.current = true
       void run()
         .catch((error: unknown) => {
-          console.warn('[native-chat-prompt-stash] stash failed', error)
+          warnStashFailure(error)
           setNotice(
             translate('components.native-chat.promptStash.failed', "Couldn't stash this prompt.")
           )
@@ -131,12 +135,12 @@ export function useNativeChatPromptStash(
         entries={entries}
         now={openedAt}
         onOpenChange={setMenuOpen}
-        onRestore={(id) => void restore(id)}
+        onRestore={(id) => void restore(id).catch(warnStashFailure)}
         onDelete={(id) => {
           if (entries.length === 1) {
             setMenuOpen(false)
           }
-          void deleteNativeChatPromptStash(id)
+          void deleteNativeChatPromptStash(id).catch(warnStashFailure)
         }}
         onCloseAutoFocus={(event) => {
           event.preventDefault()

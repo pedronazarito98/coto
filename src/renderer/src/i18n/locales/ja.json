@@ -22168,6 +22168,14 @@
           "session": "セッション"
         },
         "stillFailing": "再接続後も失敗しています。"
+      },
+      "promptStash": {
+        "title": "退避したプロンプト",
+        "delete": "退避したプロンプトを削除",
+        "attachmentsOnly": "添付ファイルのみ",
+        "unavailable": "退避した添付ファイルの一部が利用できなくなっています。送信前にもう一度添付してください。",
+        "full": "退避したプロンプトが {{count}} 件あります。新しく退避するには 1 件削除してください。",
+        "failed": "このプロンプトを退避できませんでした。"
       }
     },
     "tab": {
@@ -26314,7 +26322,8 @@
       "botItemBack": "アイテムに戻る",
       "botItemPrevious": "前の項目",
       "botItemNext": "次の項目",
-      "pageSearch": "このページを検索"
+      "pageSearch": "このページを検索",
+      "chatStashPrompt": "プロンプトを退避または復元"
     },
     "group": {
       "global": "グローバル",

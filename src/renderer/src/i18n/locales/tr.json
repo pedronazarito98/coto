@@ -23216,6 +23216,14 @@
       "explicitChatWslRunAsHost": "{{distro}} dağıtımını ana bilgisayar olarak çalıştır",
       "signIn": {
         "title": "Sohbete başlamak için {{agent}} oturumunuzu açın"
+      },
+      "promptStash": {
+        "title": "Kenara konan istemler",
+        "delete": "Kenara konan istemi sil",
+        "attachmentsOnly": "Yalnızca ekler",
+        "unavailable": "Kenara konan eklerin bazıları artık kullanılamıyor. Göndermeden önce yeniden ekleyin.",
+        "full": "{{count}} kenara konan isteminiz var. Yenisini kenara koymak için birini silin.",
+        "failed": "Bu istem kenara konamadı."
       }
     },
     "tab": {
@@ -26743,7 +26751,8 @@
       "tabNewBrowserSplitRight": "Sağdaki yeni bölmede tarayıcı sekmesi aç",
       "5468defe61": "Tüm projeleri daralt veya genişlet",
       "botItemBack": "Öğelere dön",
-      "pageSearch": "Bu sayfada ara"
+      "pageSearch": "Bu sayfada ara",
+      "chatStashPrompt": "İstemi kenara koy veya geri yükle"
     },
     "group": {
       "global": "Genel",

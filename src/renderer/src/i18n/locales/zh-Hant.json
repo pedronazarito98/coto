@@ -22913,6 +22913,14 @@
           "session": "工作階段"
         },
         "stillFailing": "重新連線後仍然失敗。"
+      },
+      "promptStash": {
+        "title": "已暫存的提示詞",
+        "delete": "刪除暫存的提示詞",
+        "attachmentsOnly": "僅附件",
+        "unavailable": "部分暫存的附件已無法使用。請在傳送前重新附加。",
+        "full": "你已有 {{count}} 則暫存的提示詞。請刪除一則後再暫存。",
+        "failed": "無法暫存此提示詞。"
       }
     },
     "tab": {
@@ -26389,7 +26397,8 @@
       "botItemBack": "返回項目",
       "botItemPrevious": "上一個項目",
       "botItemNext": "下一個項目",
-      "pageSearch": "搜尋此頁面"
+      "pageSearch": "搜尋此頁面",
+      "chatStashPrompt": "暫存或還原提示詞"
     },
     "group": {
       "global": "全域",
