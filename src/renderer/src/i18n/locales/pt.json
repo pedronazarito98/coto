@@ -23247,6 +23247,14 @@
       },
       "newRowsAnnouncement": "Novas mensagens chegaram enquanto você estava ausente",
       "newRowsMarker": "Novas",
+      "promptStash": {
+        "title": "Prompts guardados",
+        "delete": "Excluir prompt guardado",
+        "attachmentsOnly": "Só anexos",
+        "unavailable": "Alguns anexos guardados não estão mais disponíveis. Anexe-os de novo antes de enviar.",
+        "full": "Você tem {{count}} prompts guardados. Exclua um para guardar outro.",
+        "failed": "Não foi possível guardar este prompt."
+      },
       "find": {
         "label": "Localizar no chat",
         "noResults": "Nenhum resultado",
@@ -27071,6 +27079,7 @@
       "terminalEqualizePaneSizes": "Igualar o tamanho dos painéis",
       "terminalExpandPane": "Expandir / recolher painel",
       "chatFind": "Localizar no chat",
+      "chatStashPrompt": "Guardar ou restaurar prompt",
       "terminalToggleNativeChat": "Alternar entre a interface de chat e o terminal",
       "terminalClosePane": "Fechar painel ativo",
       "terminalCopySessionId": "Copiar ID da Sessão",
