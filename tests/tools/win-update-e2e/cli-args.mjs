@@ -13,8 +13,8 @@ Usage:
   node tests/tools/win-update-e2e/run.mjs --from-release <tag> --to-release <tag> --expect <profile>
 
 Installer source (version N, then N+1) — path or release tag on each side:
-  --from <path>            Local orca-windows-setup.exe for the base version (N)
-  --to <path>              Local orca-windows-setup.exe for the update (N+1)
+  --from <path>            Local coto-windows-setup.exe for the base version (N)
+  --to <path>              Local coto-windows-setup.exe for the update (N+1)
   --from-release <tag>     Download N's setup asset via gh (e.g. v1.4.124-rc.9)
   --to-release <tag>       Download N+1's setup asset via gh
 
@@ -38,12 +38,12 @@ Options:
                            shared per-user registry keys + shortcuts at teardown
                            so no registration is left pointing at the test
                            directory. See README "Isolated install mode".
-  --allow-existing-install Proceed even if an Orca install already exists. The
+  --allow-existing-install Proceed even if a Coto install already exists. The
                            run overwrites it with the --from/--to versions and
                            leaves the --to version installed (your prior build
                            is NOT restored). Without this flag the harness
                            refuses to run when an install exists, to protect a
-                           developer's real Orca. Clean machines (CI/VM) never
+                           developer's real Coto. Clean machines (CI/VM) never
                            need it. In --install-dir mode it only allows
                            overwriting a prior harness install in that dir.
   --keep-install           Skip teardown/uninstall (leaves the app installed)
@@ -84,11 +84,11 @@ export function parseArgs(argv) {
   return { ...opts, errors }
 }
 
-/** Default per-user oneClick install location: %LOCALAPPDATA%\Programs\Orca. */
+/** Default per-user oneClick install location: %LOCALAPPDATA%\Programs\Coto. */
 function defaultInstallDir() {
   const localAppData =
     process.env.LOCALAPPDATA ?? path.join(process.env.USERPROFILE ?? '', 'AppData', 'Local')
-  return path.join(localAppData, 'Programs', 'Orca')
+  return path.join(localAppData, 'Programs', 'Coto')
 }
 
 /** True if `child` is equal to, inside, or an ancestor of `parent` (case-insensitive). */
@@ -109,7 +109,7 @@ function pathsOverlap(a, b) {
 
 /** A prior harness install directory carries both the app exe and its uninstaller. */
 function looksLikeHarnessInstall(dir) {
-  return existsSync(path.join(dir, 'Orca.exe')) && existsSync(path.join(dir, 'Uninstall Orca.exe'))
+  return existsSync(path.join(dir, 'Coto.exe')) && existsSync(path.join(dir, 'Uninstall Coto.exe'))
 }
 
 // Isolated /D must be last/unquoted, spaces-free, disjoint from the real install and not an unrelated nonempty directory.
@@ -147,7 +147,7 @@ export function validateInstallDir(installDir) {
     if (entries.length > 0 && !looksLikeHarnessInstall(installDir)) {
       errors.push(
         `--install-dir "${installDir}" is a non-empty directory that does not look like a ` +
-          `prior harness install (no Orca.exe + "Uninstall Orca.exe"). Refusing to overwrite ` +
+          `prior harness install (no Coto.exe + "Uninstall Coto.exe"). Refusing to overwrite ` +
           `unrelated files. Point at an empty or non-existent directory.`
       )
     }
