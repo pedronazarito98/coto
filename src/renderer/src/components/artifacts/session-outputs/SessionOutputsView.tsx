@@ -112,7 +112,7 @@ export function SessionOutputsView({ nav }: { nav: React.ReactNode }): React.JSX
             {items.length === 0
               ? t(
                   'auto.components.artifacts.SessionOutputs.empty',
-                  'Images, Markdown docs, HTML pages and claude.ai artifacts your Claude Code sessions create will show up here.'
+                  'Images, Markdown docs, HTML pages and claude.ai artifacts that Claude Code sessions on this computer create will show up here. Sessions on SSH or remote hosts are not included yet.'
                 )
               : t(
                   'auto.components.artifacts.SessionOutputs.noMatch',

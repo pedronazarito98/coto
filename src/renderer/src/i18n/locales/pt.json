@@ -19889,7 +19889,7 @@
           "images": "Imagens",
           "docs": "Docs",
           "claudeArtifacts": "Claude.ai",
-          "empty": "Imagens, docs Markdown, páginas HTML e artefatos do claude.ai criados pelas suas sessões do Claude Code aparecem aqui.",
+          "empty": "Imagens, docs Markdown, páginas HTML e artefatos do claude.ai criados por sessões do Claude Code neste computador aparecem aqui. Sessões em hosts SSH ou remotos ainda não entram.",
           "noMatch": "Nada corresponde a este filtro.",
           "html": "HTML"
         }

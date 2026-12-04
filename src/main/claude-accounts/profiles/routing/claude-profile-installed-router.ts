@@ -47,11 +47,17 @@ export function withClaudeProfileTerminalEnv<Env extends Record<string, string> 
 
 /** The user's CLAUDE_CONFIG_DIR from the login shell, folders Orca saw Claude use, and account homes. */
 export function claudeProfileHistoryDirs(surface: 'projects' | 'transcripts'): string[] {
+  const dirs = claudeProfileHistoryCandidateDirs(surface).filter(isDirectory)
+  return dirs.filter((dir, index) => dirs.indexOf(dir) === index)
+}
+
+/** The same folders without checking they exist, for callers that read them asynchronously. */
+export function claudeProfileHistoryCandidateDirs(surface: 'projects' | 'transcripts'): string[] {
   const homes = [
     installed?.userConfigDir(),
     ...(installedObserved?.list() ?? []),
     ...(installed?.accountHomes() ?? [])
   ].filter((home): home is string => Boolean(home))
-  const dirs = homes.map((home) => join(home, surface)).filter(isDirectory)
+  const dirs = homes.map((home) => join(home, surface))
   return dirs.filter((dir, index) => dirs.indexOf(dir) === index)
 }

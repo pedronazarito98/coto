@@ -3,13 +3,16 @@ import { readdir, readFile, stat } from 'node:fs/promises'
 import { homedir } from 'node:os'
 import { basename, join } from 'node:path'
 import { createInterface } from 'node:readline'
-import { claudeProfileHistoryDirs } from '../claude-accounts/profiles/routing/claude-profile-installed-router'
+import { claudeProfileHistoryCandidateDirs } from '../claude-accounts/profiles/routing/claude-profile-installed-router'
 import {
   sessionOutputKindForPath,
   type SessionOutputItem,
   type SessionOutputPreview
 } from '../../shared/session-outputs/session-output-types'
-import { collectClaudeTranscriptOutputs } from './claude-transcript-session-outputs'
+import {
+  collectClaudeTranscriptOutputs,
+  mayHoldSessionOutput
+} from './claude-transcript-session-outputs'
 
 const MAX_TRANSCRIPTS = 400
 const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000
@@ -19,11 +22,22 @@ const MAX_TEXT_BYTES = 2 * 1024 * 1024
 /** Only paths the last scan returned may be read back; the renderer never names arbitrary files. */
 let readablePaths = new Set<string>()
 
-async function listTranscripts(): Promise<{ path: string; mtimeMs: number }[]> {
+type TranscriptFile = { path: string; mtimeMs: number; size: number }
+
+/** Parsed outputs per transcript; reused while the file's mtime and size are unchanged. */
+const transcriptCache = new Map<
+  string,
+  { mtimeMs: number; size: number; items: SessionOutputItem[] }
+>()
+
+async function listTranscripts(): Promise<TranscriptFile[]> {
   const roots = [
-    ...new Set([join(homedir(), '.claude', 'projects'), ...claudeProfileHistoryDirs('projects')])
+    ...new Set([
+      join(homedir(), '.claude', 'projects'),
+      ...claudeProfileHistoryCandidateDirs('projects')
+    ])
   ]
-  const found: { path: string; mtimeMs: number }[] = []
+  const found: TranscriptFile[] = []
   const cutoff = Date.now() - MAX_AGE_MS
   for (const root of roots) {
     const projects = await readdir(root, { withFileTypes: true }).catch(() => [])
@@ -40,7 +54,7 @@ async function listTranscripts(): Promise<{ path: string; mtimeMs: number }[]> {
         const path = join(dir, file)
         const info = await stat(path).catch(() => null)
         if (info?.isFile() && info.mtimeMs >= cutoff) {
-          found.push({ path, mtimeMs: info.mtimeMs })
+          found.push({ path, mtimeMs: info.mtimeMs, size: info.size })
         }
       }
     }
@@ -48,13 +62,38 @@ async function listTranscripts(): Promise<{ path: string; mtimeMs: number }[]> {
   return found.sort((a, b) => b.mtimeMs - a.mtimeMs).slice(0, MAX_TRANSCRIPTS)
 }
 
-async function readTranscriptLines(path: string): Promise<string[]> {
+/** Streams the file and keeps only lines that can name an output, so a large transcript never sits in memory whole. */
+async function readCandidateLines(path: string): Promise<string[]> {
   const lines: string[] = []
   const reader = createInterface({ input: createReadStream(path, 'utf8'), crlfDelay: Infinity })
   for await (const line of reader) {
-    lines.push(line)
+    if (mayHoldSessionOutput(line)) {
+      lines.push(line)
+    }
   }
   return lines
+}
+
+async function transcriptOutputs(transcript: TranscriptFile): Promise<SessionOutputItem[]> {
+  const cached = transcriptCache.get(transcript.path)
+  if (cached && cached.mtimeMs === transcript.mtimeMs && cached.size === transcript.size) {
+    return cached.items
+  }
+  const lines = await readCandidateLines(transcript.path).catch(() => null)
+  if (!lines) {
+    return []
+  }
+  const { items } = collectClaudeTranscriptOutputs(
+    lines,
+    basename(transcript.path, '.jsonl'),
+    transcript.mtimeMs
+  )
+  transcriptCache.set(transcript.path, {
+    mtimeMs: transcript.mtimeMs,
+    size: transcript.size,
+    items
+  })
+  return items
 }
 
 async function fileExists(path: string): Promise<boolean> {
@@ -63,17 +102,15 @@ async function fileExists(path: string): Promise<boolean> {
 
 export async function scanSessionOutputs(): Promise<SessionOutputItem[]> {
   const byId = new Map<string, SessionOutputItem>()
-  for (const transcript of await listTranscripts()) {
-    const lines = await readTranscriptLines(transcript.path).catch(() => null)
-    if (!lines) {
-      continue
+  const transcripts = await listTranscripts()
+  const listed = new Set(transcripts.map((transcript) => transcript.path))
+  for (const path of transcriptCache.keys()) {
+    if (!listed.has(path)) {
+      transcriptCache.delete(path)
     }
-    const { items } = collectClaudeTranscriptOutputs(
-      lines,
-      basename(transcript.path, '.jsonl'),
-      transcript.mtimeMs
-    )
-    for (const item of items) {
+  }
+  for (const transcript of transcripts) {
+    for (const item of await transcriptOutputs(transcript)) {
       const previous = byId.get(item.id)
       if (!previous || previous.writtenAt < item.writtenAt) {
         byId.set(item.id, item)

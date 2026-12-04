@@ -20913,7 +20913,7 @@
           "images": "Images",
           "docs": "Docs",
           "claudeArtifacts": "Claude.ai",
-          "empty": "Images, Markdown docs, HTML pages and claude.ai artifacts your Claude Code sessions create will show up here.",
+          "empty": "Images, Markdown docs, HTML pages and claude.ai artifacts that Claude Code sessions on this computer create will show up here. Sessions on SSH or remote hosts are not included yet.",
           "noMatch": "Nothing matches this filter.",
           "html": "HTML"
         }
