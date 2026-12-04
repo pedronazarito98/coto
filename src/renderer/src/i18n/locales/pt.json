@@ -20536,6 +20536,16 @@
             "description": "Comando de plugin {{value0}}",
             "keyword": "comando de plugin",
             "newFileDescription": "Cria um arquivo {{value0}} sem título no espaço de trabalho ativo."
+          },
+          "triage": {
+            "title": "Fazer triagem de um problema com {{agent}}",
+            "description": "Deixe seu agente investigar um problema do Coto usando logs, relatórios de falha e código-fonte.",
+            "failed": "Não foi possível iniciar a triagem",
+            "verbs": {
+              "triage": "triagem",
+              "reportBug": "reportar bug",
+              "issue": "problema"
+            }
           }
         }
       },

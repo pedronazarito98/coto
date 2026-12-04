@@ -1,0 +1,56 @@
+import { toast } from 'sonner'
+import { useAppStore } from '@/store/index'
+import { translate } from '@/i18n/i18n'
+import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
+import { activateAndRevealWorktree } from '@/lib/workspace/activation/worktree-activation'
+import { launchAgentInNewTabWithOutcome } from '@/lib/agent-session/launch/new-tab/launch-agent-in-new-tab'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../shared/execution-host/execution-host'
+import { createNonSecureContextUuid } from '../../../../shared/identifiers/non-secure-context-uuid'
+import { TRIAGE_DRAFT_PROMPT } from '../../../../shared/triage/triage-playbook'
+import type { TuiAgent } from '../../../../shared/agent-launch/catalog/tui-agent'
+
+function notifyTriageFailure(description?: string): void {
+  toast.error(
+    translate('auto.components.cmd.j.triage.failed', 'Could not start issue triage'),
+    description ? { description } : undefined
+  )
+}
+
+/** Opens the app-data triage folder as a local folder project and leaves the playbook prompt as an unsent draft. */
+export async function launchTriageAgent(agent: TuiAgent): Promise<void> {
+  try {
+    // Coto's own logs live on this machine, so triage always runs locally.
+    const folderPath = await window.api.app.prepareTriageFolder()
+    const repo = await useAppStore.getState().addRepoPath(folderPath, 'folder', {
+      runtimeEnvironmentId: null,
+      displayName: 'Coto Triage'
+    })
+    if (!repo) {
+      return
+    }
+    await useAppStore
+      .getState()
+      .fetchWorktrees(repo.id, { executionHostId: LOCAL_EXECUTION_HOST_ID })
+    const worktree = selectWorktreesByRepo(useAppStore.getState())[repo.id]?.find(
+      (candidate) => candidate.hostId === LOCAL_EXECUTION_HOST_ID
+    )
+    if (!worktree) {
+      notifyTriageFailure()
+      return
+    }
+    activateAndRevealWorktree(worktree.id, {
+      sidebarRevealBehavior: 'auto',
+      executionHostId: LOCAL_EXECUTION_HOST_ID
+    })
+    launchAgentInNewTabWithOutcome({
+      requestId: createNonSecureContextUuid(),
+      agent,
+      worktreeId: worktree.id,
+      prompt: TRIAGE_DRAFT_PROMPT,
+      promptDelivery: 'draft',
+      launchSource: 'command_palette'
+    })
+  } catch (error) {
+    notifyTriageFailure(error instanceof Error ? error.message : String(error))
+  }
+}
