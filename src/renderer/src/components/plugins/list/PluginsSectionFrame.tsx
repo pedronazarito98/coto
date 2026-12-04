@@ -1,6 +1,6 @@
 import { useCallback } from 'react'
 import { useTranslate } from '@/i18n/use-translate'
-import { useMobilePageEscape } from '@/components/mobile/use-mobile-page-escape'
+import { usePluginsPageEscape } from './use-plugins-page-escape'
 import { RailPage, RailPageScroll } from '@/components/rail-page/RailPage'
 import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
 import { SettingsSection } from '../../settings/section-layout/SettingsSection'
@@ -32,7 +32,7 @@ export function PluginsSectionFrame({
   const onBack = page.back
   // Why: on the rail page Esc steps back from a plugin's page before it leaves Plugins.
   const escape = useCallback(() => (pageOpen ? onBack() : onClose?.()), [pageOpen, onBack, onClose])
-  useMobilePageEscape(onClose ? escape : null)
+  usePluginsPageEscape(onClose ? escape : null)
   if (!onClose) {
     return (
       <SettingsSection

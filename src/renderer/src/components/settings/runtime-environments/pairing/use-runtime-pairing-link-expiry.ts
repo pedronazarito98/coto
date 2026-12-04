@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { usePairingOfferExpiry } from '../../../mobile/use-pairing-offer-expiry'
+import { usePairingOfferExpiry } from './use-pairing-offer-expiry'
 
 export type RuntimePairingLinkExpiry = { kind: 'expires'; at: number } | { kind: 'expired' } | null
 
