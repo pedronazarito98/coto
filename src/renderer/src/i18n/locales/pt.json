@@ -13993,7 +13993,8 @@
           "d599269755": "Ocultar da barra lateral",
           "artifacts": "Artefatos",
           "skills": "Skills",
-          "sessionGrid": "Lado a lado"
+          "sessionGrid": "Lado a lado",
+          "home": "Início"
         },
         "AddRepoHostSelector": {
           "host": "Host",
@@ -22311,6 +22312,51 @@
         "hint": "Escolha até {{count}} sessões para acompanhar ao mesmo tempo",
         "noAgents": "Nenhum agente rodando. Inicie um em qualquer espaço de trabalho e ele aparece aqui.",
         "empty": "Escolha sessões à esquerda para acompanhá-las lado a lado. Você pode digitar em cada uma."
+      },
+      "home": {
+        "state": {
+          "attention": "Esperando você",
+          "working": "Em andamento",
+          "unread": "Não lida",
+          "done": "Concluída",
+          "idle": "Ociosa",
+          "failed": "Com erro"
+        },
+        "filter": {
+          "all": "Todas",
+          "unread": "Não lidas",
+          "done": "Encerradas"
+        },
+        "pr": {
+          "draft": "Rascunho",
+          "checksFailed": "Checks falharam",
+          "changesRequested": "Alterações pedidas",
+          "approved": "Aprovado",
+          "checksRunning": "Checks rodando",
+          "inReview": "Em revisão"
+        },
+        "answer": "Responder",
+        "needsYou": "Precisa de você",
+        "sessions": "Sessões",
+        "noSessions": "Nenhuma sessão ainda. Inicie um agente em qualquer espaço de trabalho e ele aparece aqui.",
+        "noFilteredSessions": "Nenhuma sessão neste filtro.",
+        "usage": "Uso",
+        "noUsage": "Entre no Claude ou no Codex para ver os limites do seu plano aqui.",
+        "openAccounts": "Abrir configurações",
+        "pullRequests": "Pull requests",
+        "noPullRequests": "Nenhum pull request seu aberto.",
+        "jira": "Jira",
+        "connectJira": "Conectar Jira",
+        "jiraDisconnected": "Conecte o Jira para ver as tarefas atribuídas a você.",
+        "jiraInProgress": "Em andamento",
+        "jiraToDo": "A fazer",
+        "noJiraIssues": "Nenhuma tarefa aberta atribuída a você.",
+        "goodMorning": "Bom dia",
+        "goodAfternoon": "Boa tarde",
+        "goodEvening": "Boa noite",
+        "summary": "{{working}} em andamento · {{waiting}} esperando você",
+        "startSession": "Comece uma sessão…",
+        "close": "Fechar Início"
       }
     },
     "startup": {

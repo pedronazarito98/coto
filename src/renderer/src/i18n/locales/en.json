@@ -8040,7 +8040,8 @@
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
           "skills": "Skills",
-          "sessionGrid": "Side by side"
+          "sessionGrid": "Side by side",
+          "home": "Home"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",
@@ -21334,6 +21335,51 @@
         "hint": "Pick up to {{count}} sessions to watch at once",
         "noAgents": "No agents running. Start one in any workspace and it shows up here.",
         "empty": "Choose sessions on the left to follow them side by side. You can type into each one."
+      },
+      "home": {
+        "state": {
+          "attention": "Waiting for you",
+          "working": "In progress",
+          "unread": "Unread",
+          "done": "Done",
+          "idle": "Idle",
+          "failed": "Failed"
+        },
+        "filter": {
+          "all": "All",
+          "unread": "Unread",
+          "done": "Finished"
+        },
+        "pr": {
+          "draft": "Draft",
+          "checksFailed": "Checks failed",
+          "changesRequested": "Changes requested",
+          "approved": "Approved",
+          "checksRunning": "Checks running",
+          "inReview": "In review"
+        },
+        "answer": "Answer",
+        "needsYou": "Needs you",
+        "sessions": "Sessions",
+        "noSessions": "No sessions yet. Start an agent in any workspace and it shows up here.",
+        "noFilteredSessions": "No sessions in this filter.",
+        "usage": "Usage",
+        "noUsage": "Sign in to Claude or Codex to see your plan limits here.",
+        "openAccounts": "Open settings",
+        "pullRequests": "Pull requests",
+        "noPullRequests": "No open pull requests by you.",
+        "jira": "Jira",
+        "connectJira": "Connect Jira",
+        "jiraDisconnected": "Connect Jira to see the issues assigned to you.",
+        "jiraInProgress": "In progress",
+        "jiraToDo": "To do",
+        "noJiraIssues": "No open issues assigned to you.",
+        "goodMorning": "Good morning",
+        "goodAfternoon": "Good afternoon",
+        "goodEvening": "Good evening",
+        "summary": "{{working}} in progress · {{waiting}} waiting for you",
+        "startSession": "Start a session…",
+        "close": "Close Home"
       }
     },
     "i18n": {

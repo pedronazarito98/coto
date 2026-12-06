@@ -142,6 +142,7 @@ export type UiViewHistory =
   | 'skills'
   | 'plugins'
   | 'session-grid'
+  | 'home'
   | 'artifacts'
   | 'mobile'
 
@@ -193,6 +194,7 @@ export type UISliceCore = {
   previousViewBeforeMobile: Exclude<UiViewHistory, 'mobile'>
   previousViewBeforePlugins: Exclude<UiViewHistory, 'plugins'>
   previousViewBeforeSessionGrid: Exclude<UiViewHistory, 'session-grid'>
+  previousViewBeforeHome: Exclude<UiViewHistory, 'home'>
   previousViewBeforeArtifacts: Exclude<UiViewHistory, 'artifacts'>
   setActiveView: (view: UISliceCore['activeView']) => void
   taskPageData: TaskPageData
@@ -255,6 +257,8 @@ export type UISliceCore = {
   closePluginsPage: () => void
   openSessionGridPage: () => void
   closeSessionGridPage: () => void
+  openHomePage: () => void
+  closeHomePage: () => void
   setNewWorkspaceDraft: (draft: NonNullable<UISliceCore['newWorkspaceDraft']>) => void
   clearNewWorkspaceDraft: () => void
   pendingRevealWorktree: PendingSidebarWorktreeReveal | null
