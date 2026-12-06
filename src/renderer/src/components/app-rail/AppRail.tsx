@@ -4,6 +4,7 @@ import {
   BookOpen,
   CalendarClock,
   Files,
+  House,
   Layers,
   LayoutGrid,
   List,
@@ -204,6 +205,8 @@ export function AppRail({
   // The list rows' labels and icons, so the rail reads the same.
   const destinationLabel = (id: AppRailDestinationId): string => {
     switch (id) {
+      case 'home':
+        return t('auto.components.sidebar.SidebarNav.home', 'Home')
       case 'tasks':
         return t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks')
       case 'automations':
@@ -228,6 +231,8 @@ export function AppRail({
   ): React.ReactNode => {
     const props = { size, strokeWidth, className, 'aria-hidden': true }
     switch (id) {
+      case 'home':
+        return <House {...props} />
       case 'tasks':
         return <List {...props} />
       case 'automations':

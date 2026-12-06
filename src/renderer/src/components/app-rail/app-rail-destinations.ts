@@ -4,6 +4,7 @@ import {
   shouldShowArtifactsButton,
   shouldShowSessionGridButton,
   shouldShowAutomationsButton,
+  shouldShowHomeButton,
   shouldShowMobileButton,
   shouldShowSkillsButton
 } from '@/components/sidebar/chrome/SidebarNav'
@@ -18,6 +19,7 @@ const DESTINATION_VISIBLE: Record<
   AppRailDestinationId,
   (settings: AppState['settings']) => boolean
 > = {
+  home: shouldShowHomeButton,
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
   artifacts: shouldShowArtifactsButton,
@@ -30,6 +32,7 @@ const DESTINATION_VISIBLE: Record<
 // The settings Settings' "Show … button" switches write, so Customize persists through the same path.
 const DESTINATION_SETTING: Record<
   AppRailDestinationId,
+  | 'showHomeButton'
   | 'showTasksButton'
   | 'showAutomationsButton'
   | 'showArtifactsButton'
@@ -38,6 +41,7 @@ const DESTINATION_SETTING: Record<
   | 'showPluginsButton'
   | 'showMobileButton'
 > = {
+  home: 'showHomeButton',
   tasks: 'showTasksButton',
   automations: 'showAutomationsButton',
   artifacts: 'showArtifactsButton',
@@ -53,6 +57,7 @@ export function setRailDestinationShown(id: AppRailDestinationId, shown: boolean
 }
 
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
+  home: (state) => state.openHomePage(),
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),
   artifacts: (state) => state.openArtifactsPage(),
