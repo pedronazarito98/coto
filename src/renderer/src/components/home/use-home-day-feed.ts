@@ -8,7 +8,7 @@ import { listAutomationsForTarget } from '../automations/hosts/automation-host-c
 import { useHomeGitHubRepoArgs } from './use-home-github-repo-args'
 import { githubDayRange, homeDayWindow, startOfLocalDay, type HomeDay } from './home-day-window'
 
-export type HomeDayItemKind = 'merged' | 'review' | 'jiraDone' | 'jiraDue' | 'automation'
+export type HomeDayItemKind = 'merged' | 'review' | 'automation'
 
 export type HomeDayItem = {
   id: string
@@ -47,17 +47,6 @@ async function readMergedPullRequests(
     }))
 }
 
-async function readJira(jql: string, kind: HomeDayItemKind): Promise<HomeDayItem[]> {
-  const issues = await useAppStore.getState().searchJiraIssues(jql, PER_QUERY_LIMIT)
-  return issues.map((issue) => ({
-    id: `${kind}:${issue.key}`,
-    kind,
-    title: issue.title,
-    detail: issue.key,
-    url: issue.url
-  }))
-}
-
 async function readTomorrowAutomations(now: number): Promise<HomeDayItem[]> {
   const { start, end } = homeDayWindow(now, 'tomorrow')
   const automations = await listAutomationsForTarget({ kind: 'local' })
@@ -87,10 +76,9 @@ function settled(result: PromiseSettledResult<HomeDayItem[]>): HomeDayItem[] {
   return result.status === 'fulfilled' ? result.value : []
 }
 
-/** What closed yesterday and today, and what is due or scheduled tomorrow, from GitHub, Jira and local automations. */
+/** What closed yesterday and today, and what is due or scheduled tomorrow, from GitHub and local automations. */
 export function useHomeDayFeed(gitRepos: readonly Repo[], now: number): HomeDayFeed {
   const repoArgs = useHomeGitHubRepoArgs(gitRepos)
-  const jiraConnected = useAppStore((s) => s.jiraStatus.connected)
   const [feed, setFeed] = useState<HomeDayFeed>({ loading: true, items: EMPTY_ITEMS })
   // Re-read when the local day rolls over, not on every clock tick.
   const dayStart = startOfLocalDay(now)
@@ -106,24 +94,6 @@ export function useHomeDayFeed(gitRepos: readonly Repo[], now: number): HomeDayF
         : none,
       hasGitHub
         ? readMergedPullRequests(fetchAcross, repoArgs, homeDayWindow(dayStart, 'today'))
-        : none,
-      jiraConnected
-        ? readJira(
-            'assignee = currentUser() AND statusCategory = Done AND resolved >= startOfDay(-1) AND resolved < startOfDay()',
-            'jiraDone'
-          )
-        : none,
-      jiraConnected
-        ? readJira(
-            'assignee = currentUser() AND statusCategory = Done AND resolved >= startOfDay()',
-            'jiraDone'
-          )
-        : none,
-      jiraConnected
-        ? readJira(
-            'assignee = currentUser() AND statusCategory != Done AND duedate >= startOfDay(1) AND duedate < startOfDay(2)',
-            'jiraDue'
-          )
         : none,
       hasGitHub
         ? fetchAcross(
@@ -149,28 +119,20 @@ export function useHomeDayFeed(gitRepos: readonly Repo[], now: number): HomeDayF
       if (stale) {
         return
       }
-      const [
-        mergedYesterday,
-        mergedToday,
-        jiraYesterday,
-        jiraToday,
-        jiraDue,
-        reviews,
-        automations
-      ] = results.map(settled)
+      const [mergedYesterday, mergedToday, reviews, automations] = results.map(settled)
       setFeed({
         loading: false,
         items: {
-          yesterday: [...mergedYesterday, ...jiraYesterday],
-          today: [...mergedToday, ...jiraToday],
-          tomorrow: [...automations, ...jiraDue, ...reviews]
+          yesterday: mergedYesterday,
+          today: mergedToday,
+          tomorrow: [...automations, ...reviews]
         }
       })
     })
     return () => {
       stale = true
     }
-  }, [dayStart, jiraConnected, repoArgs])
+  }, [dayStart, repoArgs])
 
   return feed
 }
