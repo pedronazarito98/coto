@@ -4,7 +4,6 @@ import {
   CalendarClock,
   CircleCheck,
   Eye,
-  Flag,
   GitMerge,
   MessageCircleQuestion,
   type LucideIcon
@@ -29,8 +28,6 @@ type Line = { id: string; kind: LineKind; title: string; detail?: string; onOpen
 const LINE_ICON: Record<LineKind, { icon: LucideIcon; className: string }> = {
   merged: { icon: GitMerge, className: 'text-muted-foreground' },
   review: { icon: Eye, className: 'text-muted-foreground' },
-  jiraDone: { icon: CircleCheck, className: 'text-status-success' },
-  jiraDue: { icon: Flag, className: 'text-agent-question-text' },
   automation: { icon: CalendarClock, className: 'text-muted-foreground' },
   sessionsDone: { icon: CircleCheck, className: 'text-status-success' },
   sessionsWorking: { icon: Activity, className: 'text-status-warning-text' },
