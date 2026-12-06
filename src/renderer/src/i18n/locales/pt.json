@@ -22356,7 +22356,11 @@
         "goodEvening": "Boa noite",
         "summary": "{{working}} em andamento · {{waiting}} esperando você",
         "startSession": "Comece uma sessão…",
-        "close": "Fechar Início"
+        "close": "Fechar Início",
+        "pullRequestsFailed": "Não foi possível carregar os pull requests.",
+        "retry": "Tentar de novo",
+        "noPullRequestsPartial": "Nenhum pull request aberto encontrado. Alguns repositórios não responderam.",
+        "pullRequestsPartial": "Alguns repositórios não responderam."
       }
     },
     "startup": {
