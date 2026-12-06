@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import { GitPullRequest, GitPullRequestDraft } from 'lucide-react'
 import type { GitHubWorkItem } from '../../../../shared/github/work-items/work-item-types'
 import { isFolderRepo } from '../../../../shared/repository/repo-kind'
@@ -7,11 +7,8 @@ import { cn } from '@/lib/class-names'
 import { useAppStore } from '@/store'
 import { openAppHttpLink } from '@/lib/browser/navigation/app-http-link-open'
 import { LoadingSpinner } from '@/components/ui/LoadingSpinner'
-import { getTaskPageGitHubRepoArgs } from '../task-page/task-page-source-context'
+import { useHomePullRequests } from './use-home-pull-requests'
 import { HomeRailCard } from './home-card'
-
-const MY_OPEN_PRS_QUERY = 'is:pr is:open author:@me'
-const PR_LIMIT = 8
 
 type PrStatus = { label: string; className: string }
 
@@ -89,52 +86,39 @@ function PullRequestRow({ item }: { item: GitHubWorkItem }): React.JSX.Element {
 export function HomePullRequestsCard(): React.JSX.Element | null {
   const t = useTranslate()
   const repos = useAppStore((s) => s.repos)
-  const fetchWorkItemsAcrossRepos = useAppStore((s) => s.fetchWorkItemsAcrossRepos)
   const gitRepos = useMemo(() => repos.filter((repo) => !isFolderRepo(repo)), [repos])
-  const [items, setItems] = useState<GitHubWorkItem[] | null>(null)
-
-  useEffect(() => {
-    if (gitRepos.length === 0) {
-      setItems([])
-      return
-    }
-    let stale = false
-    void fetchWorkItemsAcrossRepos(
-      getTaskPageGitHubRepoArgs(gitRepos, new Set()),
-      PR_LIMIT,
-      PR_LIMIT,
-      MY_OPEN_PRS_QUERY
-    )
-      .then((result) => {
-        if (!stale) {
-          setItems(result?.items.filter((item) => item.type === 'pr') ?? [])
-        }
-      })
-      .catch(() => {
-        if (!stale) {
-          setItems([])
-        }
-      })
-    return () => {
-      stale = true
-    }
-  }, [fetchWorkItemsAcrossRepos, gitRepos])
+  const { result, retry } = useHomePullRequests(gitRepos)
 
   if (gitRepos.length === 0) {
     return null
   }
+  const items = result.status === 'loaded' ? result.items : []
   return (
     <HomeRailCard
       title={t('auto.components.home.pullRequests', 'Pull requests')}
-      extra={
-        items && items.length > 0 ? <span className="tabular-nums">{items.length}</span> : null
-      }
+      extra={items.length > 0 ? <span className="tabular-nums">{items.length}</span> : null}
     >
-      {items === null ? (
+      {result.status === 'loading' ? (
         <LoadingSpinner className="size-4" />
+      ) : result.status === 'failed' ? (
+        <p className="text-[13px] text-muted-foreground">
+          {t('auto.components.home.pullRequestsFailed', 'Couldn’t load pull requests.')}{' '}
+          <button
+            type="button"
+            className="text-foreground underline-offset-2 hover:underline"
+            onClick={retry}
+          >
+            {t('auto.components.home.retry', 'Retry')}
+          </button>
+        </p>
       ) : items.length === 0 ? (
         <p className="text-[13px] text-muted-foreground">
-          {t('auto.components.home.noPullRequests', 'No open pull requests by you.')}
+          {result.partial
+            ? t(
+                'auto.components.home.noPullRequestsPartial',
+                'No open pull requests found. Some repositories didn’t respond.'
+              )
+            : t('auto.components.home.noPullRequests', 'No open pull requests by you.')}
         </p>
       ) : (
         <ul className="flex flex-col">
@@ -143,6 +127,11 @@ export function HomePullRequestsCard(): React.JSX.Element | null {
           ))}
         </ul>
       )}
+      {result.status === 'loaded' && result.partial && items.length > 0 ? (
+        <p className="text-xs text-muted-foreground">
+          {t('auto.components.home.pullRequestsPartial', 'Some repositories didn’t respond.')}
+        </p>
+      ) : null}
     </HomeRailCard>
   )
 }

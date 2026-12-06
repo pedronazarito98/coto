@@ -21339,7 +21339,11 @@
         "goodEvening": "Good evening",
         "summary": "{{working}} in progress · {{waiting}} waiting for you",
         "startSession": "Start a session…",
-        "close": "Close Home"
+        "close": "Close Home",
+        "pullRequestsFailed": "Couldn’t load pull requests.",
+        "retry": "Retry",
+        "noPullRequestsPartial": "No open pull requests found. Some repositories didn’t respond.",
+        "pullRequestsPartial": "Some repositories didn’t respond."
       }
     },
     "i18n": {
