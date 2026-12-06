@@ -11,6 +11,7 @@ import { HOME_CARD_CLASS } from './home-card'
 import { homeSessionState } from './home-session-state'
 import { HomeNeedsYou, HomeSessions } from './HomeSessionCards'
 import { HomeJiraSection } from './HomeJiraSection'
+import { HomeDaySection } from './HomeDaySection'
 import { HomePullRequestsCard } from './HomePullRequestsCard'
 import { HomeUsageCard } from './HomeUsageCard'
 
@@ -114,6 +115,7 @@ export default function HomePage(): React.JSX.Element {
             <HomeNeedsYou cards={attention} />
             <HomeSessions cards={others} />
             <HomeJiraSection />
+            <HomeDaySection cards={cards} />
           </div>
           <aside className="flex w-full shrink-0 flex-col gap-3 @min-[64rem]/rail-page:w-75">
             <HomeUsageCard />

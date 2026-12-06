@@ -21383,7 +21383,22 @@
         "pullRequestsFailed": "Couldn’t load pull requests.",
         "retry": "Retry",
         "noPullRequestsPartial": "No open pull requests found. Some repositories didn’t respond.",
-        "pullRequestsPartial": "Some repositories didn’t respond."
+        "pullRequestsPartial": "Some repositories didn’t respond.",
+        "day": {
+          "title": "Your day",
+          "yesterday": "Yesterday",
+          "today": "Today",
+          "tomorrow": "Tomorrow",
+          "sessionsWaiting_one": "{{count}} session waiting for you",
+          "sessionsWaiting_other": "{{count}} sessions waiting for you",
+          "sessionsWorking_one": "{{count}} session in progress",
+          "sessionsWorking_other": "{{count}} sessions in progress",
+          "sessionsDone_one": "{{count}} session finished",
+          "sessionsDone_other": "{{count}} sessions finished",
+          "nothingPlanned": "Nothing scheduled.",
+          "nothingDone": "Nothing recorded.",
+          "more": "+{{count}} more"
+        }
       }
     },
     "i18n": {

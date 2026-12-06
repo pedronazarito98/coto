@@ -22360,7 +22360,25 @@
         "pullRequestsFailed": "Não foi possível carregar os pull requests.",
         "retry": "Tentar de novo",
         "noPullRequestsPartial": "Nenhum pull request aberto encontrado. Alguns repositórios não responderam.",
-        "pullRequestsPartial": "Alguns repositórios não responderam."
+        "pullRequestsPartial": "Alguns repositórios não responderam.",
+        "day": {
+          "title": "Seu dia",
+          "yesterday": "Ontem",
+          "today": "Hoje",
+          "tomorrow": "Amanhã",
+          "sessionsWaiting_one": "{{count}} sessão esperando você",
+          "sessionsWaiting_other": "{{count}} sessões esperando você",
+          "sessionsWaiting_many": "{{count}} sessões esperando você",
+          "sessionsWorking_one": "{{count}} sessão em andamento",
+          "sessionsWorking_other": "{{count}} sessões em andamento",
+          "sessionsWorking_many": "{{count}} sessões em andamento",
+          "sessionsDone_one": "{{count}} sessão concluída",
+          "sessionsDone_other": "{{count}} sessões concluídas",
+          "sessionsDone_many": "{{count}} sessões concluídas",
+          "nothingPlanned": "Nada agendado.",
+          "nothingDone": "Nada registrado.",
+          "more": "+{{count}} a mais"
+        }
       }
     },
     "startup": {
