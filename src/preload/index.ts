@@ -76,6 +76,7 @@ import { fsApi } from './api/filesystem/fs-bridge'
 import { gitApi } from './api/source-control/git-bridge'
 import { uiApi } from './api/window-ui/ui-bridge'
 import { statsApi } from './api/diagnostics/stats-bridge'
+import { sessionOutputsApi } from './api/diagnostics/session-outputs-bridge'
 import { memoryApi } from './api/diagnostics/memory-bridge'
 import { claudeUsageApi } from './api/agent-usage/claude-usage-bridge'
 import { codexUsageApi } from './api/agent-usage/codex-usage-bridge'
@@ -192,6 +193,7 @@ const api = {
   git: gitApi,
   ui: uiApi,
   stats: statsApi,
+  sessionOutputs: sessionOutputsApi,
   memory: memoryApi,
   claudeUsage: claudeUsageApi,
   codexUsage: codexUsageApi,

@@ -133,5 +133,6 @@ export type TopLevelView =
   | 'space'
   | 'skills'
   | 'plugins'
+  | 'session-grid'
   | 'artifacts'
   | 'mobile'

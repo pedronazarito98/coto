@@ -31,7 +31,7 @@ type AgentTerminalFrameProps = Omit<AgentTerminalDialogProps, 'card'> & {
   previewClassName?: string
 }
 
-function AgentTerminalFrame({
+export function AgentTerminalFrame({
   card,
   title,
   previewClassName,

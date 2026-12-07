@@ -195,7 +195,8 @@ export function buildDefaultSettings(args: {
     nestedWorkerMaxDepthDefaultedToFour: true,
     orchestrationWorkerAutoReleaseEnabled: true,
     orchestrationCoordinatorApprovalsEnabled: false,
-    showArtifactsButton: false,
+    showArtifactsButton: true,
+    showSessionGridButton: true,
     showSkillsButton: false,
     showPluginsButton: false,
     // New profiles only; saved profiles without a choice keep it shown (keepMobileButtonForExistingProfiles).

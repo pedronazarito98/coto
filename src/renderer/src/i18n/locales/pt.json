@@ -13992,7 +13992,8 @@
           "fee535205b": "Tarefas",
           "d599269755": "Ocultar da barra lateral",
           "artifacts": "Artefatos",
-          "skills": "Skills"
+          "skills": "Skills",
+          "sessionGrid": "Lado a lado"
         },
         "AddRepoHostSelector": {
           "host": "Host",
@@ -19783,7 +19784,11 @@
           "deleteManyDescription_many": "{{count}} artefatos não estarão mais disponíveis em seus links públicos.",
           "deleteBatchStopped_one": "Não foi possível excluir \"{{name}}\". {{count}} outro não foi excluído.",
           "deleteBatchStopped_other": "Não foi possível excluir \"{{name}}\". {{count}} outros não foram excluídos.",
-          "deleteBatchStopped_many": "Não foi possível excluir \"{{name}}\". {{count}} outros não foram excluídos."
+          "deleteBatchStopped_many": "Não foi possível excluir \"{{name}}\". {{count}} outros não foram excluídos.",
+          "tabs": "Origens dos artefatos",
+          "tabSessions": "Sessões",
+          "tabClaude": "Claude.ai",
+          "tabOrca": "Links compartilhados"
         },
         "copySuccess": "Link do artefato copiado",
         "copyFailed": "Não foi possível copiar o link do artefato",
@@ -19888,6 +19893,34 @@
           "selected_one": "{{count}} selecionado",
           "selected_other": "{{count}} selecionados",
           "selected_many": "{{count}} selecionados"
+        },
+        "ClaudeAi": {
+          "heading": "Seus artefatos do claude.ai",
+          "copy": "A galeria completa abre no navegador do Coto. Entre no claude.ai lá uma vez e o Coto mantém você conectado.",
+          "copyNoWorkspace": "Abra um espaço de trabalho para ver a galeria no navegador do Coto; sem um, ela abre no seu navegador padrão.",
+          "openGallery": "Abrir galeria de artefatos",
+          "publishedHere": "Publicados por sessões neste computador"
+        },
+        "SessionOutputs": {
+          "claudeOnly": "Este artefato fica no claude.ai.",
+          "missing": "Este arquivo não está mais no disco.",
+          "tooLarge": "Grande demais para pré-visualizar aqui. Abra no app dele.",
+          "copied": "Copiado",
+          "copyFailed": "Não foi possível copiar",
+          "sheetDescription": "Pré-visualize um arquivo criado por uma sessão.",
+          "openClaude": "Abrir no claude.ai",
+          "openApp": "Abrir no app padrão",
+          "reveal": "Mostrar na pasta",
+          "copyLocation": "Copiar local",
+          "close": "Fechar",
+          "kinds": "Tipo",
+          "all": "Todos",
+          "images": "Imagens",
+          "docs": "Docs",
+          "claudeArtifacts": "Claude.ai",
+          "empty": "Imagens, docs Markdown, páginas HTML e artefatos do claude.ai criados por sessões do Claude Code neste computador aparecem aqui. Sessões em hosts SSH ou remotos ainda não entram.",
+          "noMatch": "Nada corresponde a este filtro.",
+          "html": "HTML"
         }
       },
       "NewWorkspaceComposerCard": {
@@ -22272,6 +22305,12 @@
         "folderGoneShort": "A pasta não existe mais.",
         "startFailedShort": "O agente não iniciou.",
         "commandNotRunnableShort": "O comando nas Configurações não iniciou o agente."
+      },
+      "sessionGrid": {
+        "title": "Lado a lado",
+        "hint": "Escolha até {{count}} sessões para acompanhar ao mesmo tempo",
+        "noAgents": "Nenhum agente rodando. Inicie um em qualquer espaço de trabalho e ele aparece aqui.",
+        "empty": "Escolha sessões à esquerda para acompanhá-las lado a lado. Você pode digitar em cada uma."
       }
     },
     "startup": {

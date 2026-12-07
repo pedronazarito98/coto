@@ -77,6 +77,7 @@ import type {
   StatsApi,
   TelemetryApi
 } from './api/diagnostics/telemetry-api'
+import type { SessionOutputsApi } from '../shared/session-outputs/session-output-types'
 import type { UiCommandEventApi } from './api/window-ui/ui-command-event-api'
 import type { UiWindowApi } from './api/window-ui/ui-window-api'
 import type { BotLinkEventApi } from './api/bot-link-event-api'
@@ -167,6 +168,7 @@ export type PreloadApi = {
   notebook: FilesystemApi['notebook']
   docPreview: DocPreviewApi['docPreview']
   stats: StatsApi
+  sessionOutputs: SessionOutputsApi
   memory: MemoryApi
   claudeUsage: ClaudeUsageApi
   codexUsage: CodexUsageApi

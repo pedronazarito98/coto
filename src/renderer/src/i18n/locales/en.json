@@ -8039,7 +8039,8 @@
           "fee535205b": "Tasks",
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
-          "skills": "Skills"
+          "skills": "Skills",
+          "sessionGrid": "Side by side"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",
@@ -20819,7 +20820,11 @@
           "deleteBatchStopped_one": "Could not delete “{{name}}”. {{count}} more was not deleted.",
           "deleteBatchStopped_other": "Could not delete “{{name}}”. {{count}} more were not deleted.",
           "deleted_one": "{{count}} artifact deleted",
-          "deleted_other": "{{count}} artifacts deleted"
+          "deleted_other": "{{count}} artifacts deleted",
+          "tabs": "Artifact sources",
+          "tabSessions": "Sessions",
+          "tabClaude": "Claude.ai",
+          "tabOrca": "Shared links"
         },
         "copySuccess": "Artifact link copied",
         "copyFailed": "Could not copy artifact link",
@@ -20923,6 +20928,34 @@
           "clear": "Clear",
           "selected_one": "{{count}} selected",
           "selected_other": "{{count}} selected"
+        },
+        "ClaudeAi": {
+          "heading": "Your claude.ai artifacts",
+          "copy": "The full gallery opens in Coto’s browser. Sign in to claude.ai there once and Coto keeps you signed in.",
+          "copyNoWorkspace": "Open a workspace to view the gallery in Coto’s browser; without one it opens in your default browser.",
+          "openGallery": "Open artifact gallery",
+          "publishedHere": "Published from sessions on this computer"
+        },
+        "SessionOutputs": {
+          "claudeOnly": "This artifact lives on claude.ai.",
+          "missing": "This file is no longer on disk.",
+          "tooLarge": "Too large to preview here. Open it in its app instead.",
+          "copied": "Copied",
+          "copyFailed": "Could not copy",
+          "sheetDescription": "Preview a file a session made.",
+          "openClaude": "Open on claude.ai",
+          "openApp": "Open in default app",
+          "reveal": "Show in folder",
+          "copyLocation": "Copy location",
+          "close": "Close",
+          "kinds": "Kind",
+          "all": "All",
+          "images": "Images",
+          "docs": "Docs",
+          "claudeArtifacts": "Claude.ai",
+          "empty": "Images, Markdown docs, HTML pages and claude.ai artifacts that Claude Code sessions on this computer create will show up here. Sessions on SSH or remote hosts are not included yet.",
+          "noMatch": "Nothing matches this filter.",
+          "html": "HTML"
         }
       },
       "BrowserCookieImportMachineNotice": {
@@ -21295,6 +21328,12 @@
         "noWslDistros": "No WSL distros found",
         "wslDistro": "WSL distro",
         "wslDistroHint": "A Linux distro on this PC"
+      },
+      "sessionGrid": {
+        "title": "Side by side",
+        "hint": "Pick up to {{count}} sessions to watch at once",
+        "noAgents": "No agents running. Start one in any workspace and it shows up here.",
+        "empty": "Choose sessions on the left to follow them side by side. You can type into each one."
       }
     },
     "i18n": {
