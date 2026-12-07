@@ -23939,7 +23939,6 @@
     },
     "newWorkspace": {
       "agentOptional": "Agente [Opcional]",
-      "createDescription": "Elige el proyecto y el nombre del espacio de trabajo. Selecciona un agente si quieres iniciar uno.",
       "setupCheckFailed": "No se pudo comprobar la configuración inicial. Vuelve a intentarlo.",
       "directSetup": {
         "run": "Run setup",

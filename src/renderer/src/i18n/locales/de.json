@@ -24301,7 +24301,6 @@
     },
     "newWorkspace": {
       "agentOptional": "Agent [optional]",
-      "createDescription": "Projekt und Namen des Arbeitsbereichs auswählen. Optional einen Agenten zum Starten auswählen.",
       "setupCheckFailed": "Die Einrichtungskonfiguration konnte nicht geprüft werden. Versuche es erneut.",
       "directSetup": {
         "run": "Run setup",

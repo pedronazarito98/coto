@@ -21316,7 +21316,6 @@
         "goodAfternoon": "Good afternoon",
         "goodEvening": "Good evening",
         "summary": "{{working}} in progress · {{waiting}} waiting for you",
-        "startSession": "Start a session…",
         "pullRequestsFailed": "Couldn’t load pull requests.",
         "retry": "Retry",
         "noPullRequestsPartial": "No open pull requests found. Some repositories didn’t respond.",
@@ -21337,12 +21336,7 @@
           "more": "+{{count}} more"
         }
       },
-      "newSession": {
-        "title": "What are we building?",
-        "titleInProject": "What are we building in {{project}}?",
-        "continueIn": "Continue in {{project}}",
-        "viewAll": "View all"
-      }
+      "newSession": {}
     },
     "i18n": {
       "hostedReview": {
@@ -24672,7 +24666,6 @@
     },
     "newWorkspace": {
       "agentOptional": "Agent [Optional]",
-      "createDescription": "Choose the project and workspace name. Select an agent if you want to start one.",
       "setupCheckFailed": "Could not check setup configuration. Try again.",
       "directSetup": {
         "run": "Run setup",

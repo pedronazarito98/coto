@@ -68,7 +68,7 @@ type NewWorkspaceComposerProjectSectionProps = Pick<
 
 // Why: both pickers are type-ahead fields; under the prompt card they read as quiet chips until focused.
 const OPTIONS_ROW_CLASS =
-  'flex max-w-full flex-wrap items-center justify-center gap-1 [&_div[data-project-combobox-root]]:h-8 [&_div[data-project-combobox-root]]:border-transparent [&_div[data-project-combobox-root]]:bg-transparent [&_div[data-project-combobox-root]]:shadow-none [&_div[data-project-combobox-root]]:hover:bg-accent/60 [&_div[data-run-target-combobox-root]]:h-8 [&_div[data-run-target-combobox-root]]:border-transparent [&_div[data-run-target-combobox-root]]:bg-transparent [&_div[data-run-target-combobox-root]]:shadow-none [&_div[data-run-target-combobox-root]]:hover:bg-accent/60'
+  'flex max-w-full flex-wrap items-center justify-start gap-1 [&_div[data-project-combobox-root]]:h-8 [&_div[data-project-combobox-root]]:border-transparent [&_div[data-project-combobox-root]]:bg-transparent [&_div[data-project-combobox-root]]:shadow-none [&_div[data-project-combobox-root]]:hover:bg-accent/60 [&_div[data-run-target-combobox-root]]:h-8 [&_div[data-run-target-combobox-root]]:border-transparent [&_div[data-run-target-combobox-root]]:bg-transparent [&_div[data-run-target-combobox-root]]:shadow-none [&_div[data-run-target-combobox-root]]:hover:bg-accent/60'
 
 export function NewWorkspaceComposerProjectSection({
   disabled = false,

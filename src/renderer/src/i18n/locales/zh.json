@@ -23276,7 +23276,6 @@
     },
     "newWorkspace": {
       "agentOptional": "代理 [可选]",
-      "createDescription": "选择项目和工作区名称，如果想启动代理，请选择一个",
       "directSetup": {
         "run": "Run setup",
         "skip": "Skip setup",

@@ -21,9 +21,7 @@ import {
   DirectWorkItemSetupDialog,
   HostedAddRepoDialog
 } from './composer-lazy-dialogs'
-import { Dialog, DialogContent } from '@/components/ui/dialog'
 import NewWorkspaceComposerCard from '@/components/new-workspace/composer/NewWorkspaceComposerCard'
-import { NewWorkspaceComposerRecentSessions } from './NewWorkspaceComposerRecentSessions'
 import { restoreAgentSettingsInvoker } from '@/components/agent/restore-agent-settings-invoker'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { useComposerHostedAddProject } from '../project-selection/use-composer-hosted-add-project'
@@ -42,7 +40,6 @@ import { isScreenSubmitShortcut } from '@/lib/keyboard/screen-submit-shortcut'
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { translate } from '@/i18n/i18n'
 import { useTranslate } from '@/i18n/use-translate'
-import { getWorkspaceComposerInitialFocusTarget } from '@/lib/workspace/creation/workspace-composer-initial-focus'
 import '@/components/sidebar/workspace-creation/folder/folder-workspace-source-repos'
 import { getFolderWorkspacePrimaryActionLabel } from '@/components/sidebar/workspace-creation/folder/folder-workspace-source-selection'
 import { useAgentMenuObservation } from '@/components/agent/launch-menu/use-new-tab-agent-menu-rows'
@@ -51,7 +48,6 @@ import { addAppKeyListener, removeAppKeyListener } from '@/lib/keyboard/app-keyb
 export default function NewWorkspaceComposerModal(): React.JSX.Element | null {
   const visible = useAppStore((s) => s.activeModal === 'new-workspace-composer')
   const modalData = useAppStore((s) => s.modalData as ComposerModalData | undefined)
-  const closeModal = useAppStore((s) => s.closeModal)
 
   if (!visible) {
     return null
@@ -65,53 +61,21 @@ export default function NewWorkspaceComposerModal(): React.JSX.Element | null {
     )
   }
 
-  return <ComposerModalBody modalData={modalData ?? {}} onClose={closeModal} />
+  return <OpenHomeComposer />
 }
 
-function ComposerModalBody({
-  modalData,
-  onClose
-}: {
-  modalData: ComposerModalData
-  onClose: () => void
-}): React.JSX.Element {
-  const dialogRef = useRef<HTMLDivElement>(null)
-  const submitCancelledRef = useRef(false)
-  const handleDismiss = useCallback(() => {
-    submitCancelledRef.current = true
-    onClose()
-  }, [onClose])
-  const isSubmissionCancelled = useCallback(() => submitCancelledRef.current, [])
-
-  return (
-    <Dialog open onOpenChange={(open) => !open && handleDismiss()}>
-      <DialogContent
-        ref={dialogRef}
-        className="flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden sm:max-w-3xl"
-        onEscapeKeyDown={(event) => {
-          if (dialogRef.current?.querySelector('[data-sparse-preset-editor]')) {
-            event.preventDefault()
-          }
-        }}
-        onOpenAutoFocus={(event) => {
-          // Override Radix’s first-tabbable close button with the name/source field for immediate typing.
-          event.preventDefault()
-          const content = event.currentTarget as HTMLElement
-          getWorkspaceComposerInitialFocusTarget(content)?.focus({ preventScroll: true })
-        }}
-      >
-        <QuickTabBody
-          modalData={modalData}
-          onClose={onClose}
-          isSubmissionCancelled={isSubmissionCancelled}
-          active
-        />
-      </DialogContent>
-    </Dialog>
-  )
+// The composer lives on Home; an open request shows Home, which reads it from the modal state.
+function OpenHomeComposer(): null {
+  useEffect(() => {
+    const state = useAppStore.getState()
+    if (state.activeView !== 'home') {
+      state.openHomePage()
+    }
+  }, [])
+  return null
 }
 
-function QuickTabBody({
+export function NewWorkspaceComposerBody({
   modalData,
   onClose,
   isSubmissionCancelled,
@@ -343,9 +307,6 @@ function QuickTabBody({
     <>
       <NewWorkspaceComposerCard
         contextualTourSource={modalData.contextualTourSource}
-        // Keep focus rings and the Advanced hover highlight inside the scroll padding.
-        containerClassName="px-2"
-        contentClassName="-mx-2 flex-1 overflow-y-auto px-2 pb-1 scrollbar-sleek"
         composerRef={composerRef}
         onComposerNodeChange={onComposerNodeChange}
         nameInputRef={nameInputRef}
@@ -382,11 +343,6 @@ function QuickTabBody({
         onNestedDialogOpenChange={handleNestedDialogOpenChange}
         onManageProjects={handleManageProjects}
         onManageHosts={handleManageHosts}
-      />
-      <NewWorkspaceComposerRecentSessions
-        repoId={cardProps.repoId}
-        projectName={selectedProjectOption?.displayName ?? ''}
-        onOpen={onClose}
       />
       {agentSettingsMounted ? (
         <Suspense fallback={null}>
