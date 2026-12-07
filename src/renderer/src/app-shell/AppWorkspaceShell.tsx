@@ -1,4 +1,4 @@
-import { memo, Suspense, useCallback, useRef } from 'react'
+import { memo, Suspense, useCallback, useEffect, useRef } from 'react'
 import { lazyWithRetry as lazy } from '@/app-shell/startup/lazy-with-retry'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -26,7 +26,6 @@ import type { FloatingWorkspacePanelState } from '../components/floating-termina
 // Skips the shell render each workspace switch causes; its props only change on toggle.
 const MemoFloatingTerminalToggleButton = memo(FloatingTerminalToggleButton)
 
-const Landing = lazy(() => import('../components/onboarding/landing/Landing'))
 const WorktreeCreationPanel = lazy(
   () => import('../components/worktree-creation/WorktreeCreationPanel')
 )
@@ -140,6 +139,14 @@ function HandToBotMount(): React.JSX.Element | null {
   ) : null
 }
 
+// Home is the root: with no workspace open there is nothing else to show.
+function OpenHomeWithoutWorkspace(): null {
+  useEffect(() => {
+    useAppStore.getState().openHomePage()
+  }, [])
+  return null
+}
+
 function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element {
   const { activeView, hasActiveWorktree, activePendingCreationId, creationLayoutActive } = layout
   return (
@@ -168,7 +175,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
         />
       ) : null}
       {activeView === 'terminal' && !hasActiveWorktree && !creationLayoutActive ? (
-        <Landing />
+        <OpenHomeWithoutWorkspace />
       ) : null}
     </>
   )
