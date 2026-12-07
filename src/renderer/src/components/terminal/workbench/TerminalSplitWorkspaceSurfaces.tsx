@@ -13,10 +13,6 @@ const SIDE_BY_SIDE_SURFACE_PLACEMENT: readonly string[] = [
   'top-8 bottom-0 left-0 w-1/2',
   'top-8 bottom-0 right-0 w-1/2 border-l border-border'
 ]
-const SIDE_BY_SIDE_HEADER_PLACEMENT: readonly string[] = [
-  'top-0 left-0 w-1/2',
-  'top-0 right-0 w-1/2 border-l'
-]
 
 export function TerminalSplitWorkspaceSurfaces({
   controller
@@ -142,7 +138,7 @@ export function TerminalSplitWorkspaceSurfaces({
           key={`side-by-side-header-${id}`}
           workspaceId={id}
           isActive={id === renderedActiveWorktreeId}
-          className={SIDE_BY_SIDE_HEADER_PLACEMENT[column]!}
+          edge={column === 0 ? 'left' : 'right'}
         />
       ))}
       <NativeChatSurfaceHost
