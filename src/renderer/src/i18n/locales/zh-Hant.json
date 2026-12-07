@@ -4117,7 +4117,8 @@
         "runCommandsNow": "立即執行指令",
         "skipForNow": "暫時略過",
         "skipCommands": "略過指令",
-        "connectProject": "連線至 {{name}}"
+        "connectProject": "連線至 {{name}}",
+        "0c5d6a479c": "[可選]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "建立工作樹",
@@ -8368,7 +8369,8 @@
           "modalInstallDescription": "為代理程式安裝 Linear 技能。"
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "建立工作區"
+          "create": "建立工作區",
+          "title": "建立資料夾工作區"
         },
         "WorkspaceKanbanDrawer": {
           "1975a4e480": "任務狀態同步失敗",
@@ -20760,6 +20762,9 @@
         "folderGoneShort": "資料夾不見了。",
         "startFailedShort": "代理程式未能啟動。",
         "commandNotRunnableShort": "設定中的命令未能啟動代理程式。"
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "建立"
       }
     },
     "i18n": {

@@ -4169,7 +4169,8 @@
         "runCommandsNow": "Komutları şimdi çalıştır",
         "skipForNow": "Şimdilik atla",
         "skipCommands": "Komutları atla",
-        "connectProject": "{{name}} bağlantısını kur"
+        "connectProject": "{{name}} bağlantısını kur",
+        "0c5d6a479c": "[İsteğe bağlı]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "Worktree oluştur",
@@ -8517,7 +8518,8 @@
           "modalInstallDescription": "Ajanlarınız için Linear becerisini yükleyin."
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "Çalışma alanı oluştur"
+          "create": "Çalışma alanı oluştur",
+          "title": "Klasör Çalışma Alanı Oluştur"
         },
         "WorkspaceKanbanDrawer": {
           "1975a4e480": "Görev durumu senkronizasyonu başarısız oldu",
@@ -21014,6 +21016,9 @@
           "pipelinePending": "İşlem hattı beklemede",
           "pipelineUnresolved": "İşlem hattı sonuçlanmadı"
         }
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "Oluştur"
       }
     },
     "i18n": {

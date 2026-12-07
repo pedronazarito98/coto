@@ -305,8 +305,18 @@ export function NewWorkspaceComposerBody({
 
   return (
     <>
+      <h2 className="px-2 text-base font-semibold">
+        {isFolderWorkspaceTarget
+          ? t(
+              'auto.components.sidebar.FolderWorkspaceComposerDialog.title',
+              'Create Folder Workspace'
+            )
+          : primaryActionLabel}
+      </h2>
       <NewWorkspaceComposerCard
         contextualTourSource={modalData.contextualTourSource}
+        // Keep focus rings and the Advanced hover highlight inside the padding.
+        containerClassName="px-2"
         composerRef={composerRef}
         onComposerNodeChange={onComposerNodeChange}
         nameInputRef={nameInputRef}

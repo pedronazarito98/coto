@@ -3,6 +3,8 @@ import { AlertTriangle } from 'lucide-react'
 import SmartWorkspaceNameField from '@/components/new-workspace/SmartWorkspaceNameField'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
+import { shouldShowComposerBaseRefPicker } from '../branch-selection/base-ref-picker-visibility'
+import { ComposerBaseRefPicker } from '../branch-selection/ComposerBaseRefPicker'
 import { ComposerBranchChoice } from '../branch-selection/ComposerBranchChoice'
 import type { NewWorkspaceComposerCardProps } from './new-workspace-composer-card-props'
 
@@ -33,6 +35,7 @@ type NewWorkspaceComposerNameSectionProps = Pick<
   | 'allowSmartNameAddProject'
   | 'smartNameRepoSwitchTarget'
   | 'onSmartNameModeChange'
+  | 'smartNameMode'
   | 'forkPushWarning'
   | 'canReuseSelectedBranch'
   | 'reuseSelectedBranch'
@@ -41,6 +44,9 @@ type NewWorkspaceComposerNameSectionProps = Pick<
   | 'onBranchNameOverrideChange'
   | 'onReuseSelectedBranchChange'
   | 'onOpenSelectedBranchWorkspace'
+  | 'baseBranch'
+  | 'onBaseBranchChange'
+  | 'startFromResetHint'
 > & {
   onNamePlainEnter: () => void
 }
@@ -71,6 +77,7 @@ export function NewWorkspaceComposerNameSection({
   allowSmartNameAddProject = true,
   smartNameRepoSwitchTarget = 'project',
   onSmartNameModeChange,
+  smartNameMode,
   onNamePlainEnter,
   forkPushWarning,
   canReuseSelectedBranch,
@@ -79,16 +86,41 @@ export function NewWorkspaceComposerNameSection({
   branchNameOverride,
   onBranchNameOverrideChange,
   onReuseSelectedBranchChange,
-  onOpenSelectedBranchWorkspace
+  onOpenSelectedBranchWorkspace,
+  baseBranch,
+  onBaseBranchChange,
+  startFromResetHint
 }: NewWorkspaceComposerNameSectionProps): React.JSX.Element {
   const t = useTranslate()
+  const showBaseRefPicker =
+    Boolean(onBaseBranchChange) &&
+    shouldShowComposerBaseRefPicker({
+      selectedRepoIsGit,
+      branchesEnabled,
+      smartNameMode: smartNameMode ?? 'smart',
+      smartNameSelectionKind: smartNameSelection?.kind ?? null
+    })
   return (
     <div className="min-w-0 space-y-1" data-contextual-tour-target="workspace-creation-name">
-      <span className="sr-only">
-        {selectedRepoIsGit
-          ? t('auto.components.NewWorkspaceComposerCard.ac3748dcda', 'Create From')
-          : t('auto.components.NewWorkspaceComposerCard.0ee17638fe', 'Workspace name')}
-      </span>
+      <div className="flex items-center justify-between gap-2">
+        <label className="min-w-0 truncate text-xs font-medium text-muted-foreground">
+          {selectedRepoIsGit
+            ? t('auto.components.NewWorkspaceComposerCard.ac3748dcda', 'Create From')
+            : t('auto.components.NewWorkspaceComposerCard.0ee17638fe', 'Workspace name')}{' '}
+          <span className="text-muted-foreground/70">
+            {t('auto.components.NewWorkspaceComposerCard.0c5d6a479c', '[Optional]')}
+          </span>
+        </label>
+        {showBaseRefPicker && onBaseBranchChange ? (
+          <ComposerBaseRefPicker
+            repoId={repoId}
+            baseBranch={baseBranch}
+            onBaseBranchChange={onBaseBranchChange}
+            resetHint={startFromResetHint}
+            readOnly={selectedRepoRequiresConnection}
+          />
+        ) : null}
+      </div>
       <SmartWorkspaceNameField
         inputRef={nameInputRef}
         repos={eligibleRepos}
@@ -122,7 +154,7 @@ export function NewWorkspaceComposerNameSection({
         onPlainEnter={onNamePlainEnter}
       />
       {forkPushWarning ? (
-        <p className="flex items-start gap-1.5 px-2 text-[11px] text-status-warning-text">
+        <p className="flex items-start gap-1.5 text-[11px] text-yellow-600 dark:text-yellow-500">
           <AlertTriangle className="mt-0.5 size-3 shrink-0" aria-hidden="true" />
           <span>{forkPushWarning}</span>
         </p>
@@ -136,7 +168,7 @@ export function NewWorkspaceComposerNameSection({
         inert={!canReuseSelectedBranch}
       >
         <div className="min-h-0">
-          <div className="px-2 pt-2">
+          <div className="pt-3">
             <ComposerBranchChoice
               existingBranchName={reuseEligibleBranch ?? smartNameSelection?.label}
               reuseSelectedBranch={reuseSelectedBranch}

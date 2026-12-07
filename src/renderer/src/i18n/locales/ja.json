@@ -3397,7 +3397,8 @@
         "runCommandsNow": "今すぐコマンドを実行",
         "skipForNow": "今はスキップ",
         "skipCommands": "コマンドをスキップ",
-        "connectProject": "{{name}} に接続"
+        "connectProject": "{{name}} に接続",
+        "0c5d6a479c": "[オプション]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "ワークツリーを作成する",
@@ -7602,7 +7603,8 @@
           "modalInstallDescription": "Agent 用に Linear スキルをインストールします。"
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "ワークスペースを作成"
+          "create": "ワークスペースを作成",
+          "title": "フォルダーワークスペースを作成"
         },
         "AddRepoHostSelector": {
           "host": "ホスト",
@@ -20041,6 +20043,9 @@
         "folderGoneShort": "フォルダーが見つかりません。",
         "startFailedShort": "Agent が起動しませんでした。",
         "commandNotRunnableShort": "設定のコマンドで Agent が起動しませんでした。"
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "作成"
       }
     },
     "i18n": {

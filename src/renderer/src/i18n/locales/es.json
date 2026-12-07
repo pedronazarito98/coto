@@ -3469,7 +3469,8 @@
         "runCommandsNow": "Ejecutar comandos ahora",
         "skipForNow": "Omitir por ahora",
         "skipCommands": "Omitir comandos",
-        "connectProject": "Conectar {{name}}"
+        "connectProject": "Conectar {{name}}",
+        "0c5d6a479c": "[Opcional]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "Crear worktree",
@@ -7861,7 +7862,8 @@
           "modalInstallDescription": "Instala la habilidad de Linear para tus agentes."
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "Crear espacio de trabajo"
+          "create": "Crear espacio de trabajo",
+          "title": "Crear espacio de trabajo de carpeta"
         },
         "AddRepoHostSelector": {
           "host": "Host",
@@ -20557,6 +20559,9 @@
         "folderGoneShort": "Su carpeta ya no existe.",
         "startFailedShort": "El agente no se inició.",
         "commandNotRunnableShort": "Su comando en Ajustes no inició el agente."
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "Crear"
       }
     },
     "i18n": {

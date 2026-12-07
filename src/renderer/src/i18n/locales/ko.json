@@ -3411,7 +3411,8 @@
         "runCommandsNow": "지금 명령 실행",
         "skipForNow": "지금은 건너뛰기",
         "skipCommands": "명령 건너뛰기",
-        "connectProject": "{{name}} 연결"
+        "connectProject": "{{name}} 연결",
+        "0c5d6a479c": "[선택 사항]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "워크트리 만들기",
@@ -7713,7 +7714,8 @@
           "modalInstallDescription": "에이전트용 Linear 스킬을 설치합니다."
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "워크스페이스 만들기"
+          "create": "워크스페이스 만들기",
+          "title": "폴더 워크스페이스 만들기"
         },
         "AddRepoHostSelector": {
           "host": "호스트",
@@ -20255,6 +20257,9 @@
         "folderGoneShort": "폴더가 없어졌습니다.",
         "startFailedShort": "에이전트가 시작되지 않았습니다.",
         "commandNotRunnableShort": "설정의 명령으로 에이전트가 시작되지 않았습니다."
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "생성"
       }
     },
     "i18n": {

@@ -98,23 +98,12 @@ function AttentionCard({ card, now }: { card: DashboardCard; now: number }): Rea
   )
 }
 
-export function SessionCard({
-  card,
-  now,
-  onOpen
-}: {
-  card: DashboardCard
-  now: number
-  onOpen?: () => void
-}): React.JSX.Element {
+function SessionCard({ card, now }: { card: DashboardCard; now: number }): React.JSX.Element {
   const preview = card.conversationName && card.task ? card.task : card.lastAgentMessage
   return (
     <button
       type="button"
-      onClick={() => {
-        onOpen?.()
-        openSession(card)
-      }}
+      onClick={() => openSession(card)}
       className={cn(
         HOME_CARD_CLASS,
         'flex min-w-0 flex-col gap-2.5 p-4 text-left transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'

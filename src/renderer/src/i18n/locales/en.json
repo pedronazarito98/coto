@@ -4313,7 +4313,8 @@
         "skipForNow": "Skip for now",
         "skipCommands": "Skip commands",
         "connectProject": "Connect {{name}}",
-        "manageHosts": "Manage hosts"
+        "manageHosts": "Manage hosts",
+        "0c5d6a479c": "[Optional]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "Create worktree",
@@ -8692,7 +8693,8 @@
           "modalInstallDescription": "Install the Linear skill for your agents."
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "Create workspace"
+          "create": "Create workspace",
+          "title": "Create Folder Workspace"
         },
         "WorkspaceKanbanDrawer": {
           "1975a4e480": "Task status sync failed",
@@ -21336,7 +21338,10 @@
           "more": "+{{count}} more"
         }
       },
-      "newSession": {}
+      "newSession": {},
+      "NewWorkspaceComposerFooter": {
+        "create": "Create"
+      }
     },
     "i18n": {
       "hostedReview": {

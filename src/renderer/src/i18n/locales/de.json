@@ -4169,7 +4169,8 @@
         "runCommandsNow": "Befehle jetzt ausführen",
         "skipForNow": "Vorerst überspringen",
         "skipCommands": "Befehle überspringen",
-        "connectProject": "{{name}} verbinden"
+        "connectProject": "{{name}} verbinden",
+        "0c5d6a479c": "[Optional]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "Worktree erstellen",
@@ -8522,7 +8523,8 @@
           "modalInstallDescription": "Den Linear-Skill für Agenten installieren."
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "Arbeitsbereich erstellen"
+          "create": "Arbeitsbereich erstellen",
+          "title": "Ordner-Arbeitsbereich erstellen"
         },
         "WorkspaceKanbanDrawer": {
           "1975a4e480": "Synchronisierung des Aufgabenstatus fehlgeschlagen",
@@ -21014,6 +21016,9 @@
         "folderGoneShort": "Der Ordner ist weg.",
         "startFailedShort": "Der Agent ist nicht gestartet.",
         "commandNotRunnableShort": "Sein Befehl in den Einstellungen hat den Agent nicht gestartet."
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "Erstellen"
       }
     },
     "i18n": {

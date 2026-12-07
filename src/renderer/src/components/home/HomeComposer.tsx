@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { useAppStore } from '@/store'
+import { cn } from '@/lib/class-names'
+import { HOME_CARD_CLASS } from './home-card'
 import type { ComposerModalData } from '../new-workspace/composer/composer-modal-data'
 import { NewWorkspaceComposerBody } from '../new-workspace/composer/NewWorkspaceComposerModal'
 import { getWorkspaceComposerInitialFocusTarget } from '@/lib/workspace/creation/workspace-composer-initial-focus'
@@ -33,7 +35,7 @@ export function HomeComposer(): React.JSX.Element {
   const isSubmissionCancelled = useCallback(() => false, [])
 
   return (
-    <div ref={rootRef} className="flex flex-col">
+    <section ref={rootRef} className={cn(HOME_CARD_CLASS, 'flex flex-col gap-3 py-4 px-2')}>
       <NewWorkspaceComposerBody
         // A request remounts the form with its prefill.
         key={request ? 'request' : 'home'}
@@ -42,6 +44,6 @@ export function HomeComposer(): React.JSX.Element {
         isSubmissionCancelled={isSubmissionCancelled}
         active
       />
-    </div>
+    </section>
   )
 }

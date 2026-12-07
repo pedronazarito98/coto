@@ -14335,7 +14335,8 @@
           "importTitle": "Importar script de configuração"
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "Criar espaço de trabalho"
+          "create": "Criar espaço de trabalho",
+          "title": "Criar Espaço de Trabalho de Pasta"
         },
         "AddRepoStartSteps": {
           "87596c1446": "Outras formas de adicionar",
@@ -19967,7 +19968,8 @@
         "runCommandsNow": "Executar comandos agora",
         "skipForNow": "Pular por enquanto",
         "skipCommands": "Pular comandos",
-        "connectProject": "Conectar {{name}}"
+        "connectProject": "Conectar {{name}}",
+        "0c5d6a479c": "[Opcional]"
       },
       "new": {
         "workspace": {
@@ -22316,7 +22318,10 @@
           "more": "+{{count}} a mais"
         }
       },
-      "newSession": {}
+      "newSession": {},
+      "NewWorkspaceComposerFooter": {
+        "create": "Criar"
+      }
     },
     "startup": {
       "webHostUnreachable": {

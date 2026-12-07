@@ -3851,7 +3851,8 @@
         "runCommandsNow": "Exécuter les commandes maintenant",
         "skipForNow": "Ignorer pour le moment",
         "skipCommands": "Ignorer les commandes",
-        "connectProject": "Connecter {{name}}"
+        "connectProject": "Connecter {{name}}",
+        "0c5d6a479c": "[Optionnel]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "Créer un worktree",
@@ -8272,7 +8273,8 @@
           "modalInstallDescription": "Installez la skill Linear pour vos agents."
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "Créer un espace de travail"
+          "create": "Créer un espace de travail",
+          "title": "Créer un espace de travail dossier"
         },
         "WorkspaceKanbanDrawer": {
           "1975a4e480": "Échec de la synchronisation du statut des tâches",
@@ -20925,6 +20927,9 @@
         "folderGoneShort": "Son dossier a disparu.",
         "startFailedShort": "L’agent n’a pas démarré.",
         "commandNotRunnableShort": "Sa commande dans les Réglages n’a pas démarré l’agent."
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "Créer"
       }
     },
     "i18n": {

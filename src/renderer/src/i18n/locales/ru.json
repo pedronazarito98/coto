@@ -4291,7 +4291,8 @@
         "runCommandsNow": "Выполнить команды сейчас",
         "skipForNow": "Пока пропустить",
         "skipCommands": "Пропустить команды",
-        "connectProject": "Подключить {{name}}"
+        "connectProject": "Подключить {{name}}",
+        "0c5d6a479c": "[Необязательно]"
       },
       "NewWorkspaceComposerModal": {
         "createWorktree": "Создать рабочее дерево",
@@ -8858,7 +8859,8 @@
           "modalInstallDescription": "Установите навык Linear для своих агентов."
         },
         "FolderWorkspaceComposerDialog": {
-          "create": "Создать рабочее пространство"
+          "create": "Создать рабочее пространство",
+          "title": "Создать рабочее пространство папки"
         },
         "WorkspaceKanbanDrawer": {
           "1975a4e480": "Не удалось синхронизировать статус задачи",
@@ -21644,6 +21646,9 @@
           "pipelinePending": "Конвейер выполняется",
           "pipelineUnresolved": "Состояние конвейера не определено"
         }
+      },
+      "NewWorkspaceComposerFooter": {
+        "create": "Создать"
       }
     },
     "i18n": {

@@ -27,11 +27,7 @@ import type { AddRepoDialogEntryRequest } from '@/components/sidebar/project-adm
 import type { TuiAgent } from '../../../../../shared/agent-launch/catalog/tui-agent'
 import { NewWorkspaceComposerAdvancedSection } from './NewWorkspaceComposerAdvancedSection'
 import { NewWorkspaceComposerAgentSection } from './NewWorkspaceComposerAgentSection'
-import {
-  NewWorkspaceComposerCreateError,
-  NewWorkspaceComposerSubmit
-} from './NewWorkspaceComposerFooter'
-import { NewWorkspaceComposerHeader } from './NewWorkspaceComposerHeader'
+import { NewWorkspaceComposerFooter } from './NewWorkspaceComposerFooter'
 import { NewWorkspaceComposerNameSection } from './NewWorkspaceComposerNameSection'
 import { NewWorkspaceComposerProjectSection } from './NewWorkspaceComposerProjectSection'
 import {
@@ -57,12 +53,6 @@ const SetProjectLocationDialog = lazyWithRetry(
     })),
   { reloadKey: 'set-project-location-dialog' }
 )
-
-const PROMPT_CARD_CLASS =
-  'rounded-2xl border border-border bg-card text-card-foreground shadow-sm transition-[border-color,box-shadow] focus-within:border-ring/60 focus-within:ring-[3px] focus-within:ring-ring/20'
-// Why: the name field keeps its own input; inside the prompt card it drops the field frame.
-const PROMPT_FIELD_CLASS =
-  'px-1.5 pt-2 [&_[data-workspace-name-input]]:h-11 [&_[data-workspace-name-input]]:border-transparent [&_[data-workspace-name-input]]:bg-transparent [&_[data-workspace-name-input]]:text-[15px] [&_[data-workspace-name-input]]:shadow-none [&_[data-workspace-name-input]]:focus-visible:border-transparent [&_[data-workspace-name-input]]:focus-visible:ring-0 [&_[data-workspace-name-input]]:dark:bg-transparent'
 
 export default function NewWorkspaceComposerCard(
   props: NewWorkspaceComposerCardProps
@@ -323,35 +313,10 @@ export default function NewWorkspaceComposerCard(
         containerClassName
       )}
     >
-      <div className={cn('min-h-0 min-w-0 space-y-4 pt-2', contentClassName)}>
-        <NewWorkspaceComposerHeader
-          {...props}
-          projectName={selectedProjectId ? selectedProjectName : null}
-        />
-        <div className={PROMPT_CARD_CLASS}>
-          <div className={PROMPT_FIELD_CLASS}>
-            <NewWorkspaceComposerNameSection {...props} onNamePlainEnter={handleNamePlainEnter} />
-          </div>
-          <div className="flex min-w-0 items-center gap-2 px-3 pt-1 pb-3">
-            <NewWorkspaceComposerAgentSection
-              {...props}
-              createDisabled={props.createDisabled || sparseEditing}
-              visibleQuickAgents={visibleQuickAgents}
-              defaultTuiAgent={defaultTuiAgent}
-              handleSetDefaultAgent={handleSetDefaultAgent}
-            />
-            {!sparseEditing ? (
-              <NewWorkspaceComposerSubmit
-                {...props}
-                submitShortcutModifierLabel={getScreenSubmitModifierLabel()}
-              />
-            ) : null}
-          </div>
-        </div>
+      <div className={cn('min-h-0 min-w-0 space-y-4 pt-3', contentClassName)}>
         <NewWorkspaceComposerProjectSection
           {...props}
           disabled={sparseEditing}
-          advancedLocked={sparseEditing}
           projectOptions={projectOptions}
           projectHostSetupOptions={projectHostSetupOptions}
           ephemeralVmRecipes={ephemeralVmRecipes}
@@ -374,6 +339,15 @@ export default function NewWorkspaceComposerCard(
           connectButtonLabel={connectButtonLabel}
           selectedProjectName={selectedProjectName}
         />
+        <NewWorkspaceComposerNameSection {...props} onNamePlainEnter={handleNamePlainEnter} />
+        <NewWorkspaceComposerAgentSection
+          {...props}
+          createDisabled={props.createDisabled || sparseEditing}
+          advancedLocked={sparseEditing}
+          visibleQuickAgents={visibleQuickAgents}
+          defaultTuiAgent={defaultTuiAgent}
+          handleSetDefaultAgent={handleSetDefaultAgent}
+        />
         <NewWorkspaceComposerAdvancedSection
           {...props}
           onSparseEditingChange={setSparseEditing}
@@ -386,8 +360,15 @@ export default function NewWorkspaceComposerCard(
           selectedRepoProjectId={selectedRepoProjectId}
           activeFolderWorkspaceId={activeFolderWorkspaceId}
         />
-        <NewWorkspaceComposerCreateError createError={props.createError} />
       </div>
+      {!sparseEditing ? (
+        <div className="shrink-0 space-y-1">
+          <NewWorkspaceComposerFooter
+            {...props}
+            submitShortcutModifierLabel={getScreenSubmitModifierLabel()}
+          />
+        </div>
+      ) : null}
       <AddRemoteHostDialog
         mode={addRemoteHostMode}
         onOpenChange={handleRemoteHostModeChange}
