@@ -3209,24 +3209,13 @@
         "commentTooLarge": "评论过长，无法安全提交"
       },
       "Landing": {
-        "f9eaa9e12d": "添加项目",
-        "6ca6ff404e": "COTO",
-        "520304a067": "Coto 标志",
-        "c1cf168479": "隐藏",
         "00cee697c1": "在终端中运行\"gh auth login\"以连接你的 GitHub 账户",
         "9f96d018b7": "GitHub CLI 未经过身份验证",
         "73e1ad4282": "Coto 使用 GitHub CLI (gh) 来显示 PR、议题和检查",
         "5beaef5f9e": "GitHub CLI 未安装",
         "b673e7cf1b": "Git 项目、源代码控制和工作区管理需要 Git",
         "e5b7296d9d": "未安装 Git",
-        "cd21242762": "添加一个项目即可开始",
-        "9c00bd4adf": "从侧边栏中选择一个工作区开始",
-        "0d0ace8861": "在 GitHub 上 Star",
-        "ec43b38ba7": "感谢你的 Star",
-        "157bb5ecbb": "打开 GitHub",
         "preflightDismiss": "关闭",
-        "moveUpWorkspace": "上移工作区",
-        "moveDownWorkspace": "下移工作区",
         "installGit": "安装 Git",
         "installGitHubCli": "安装 GitHub CLI",
         "learnMore": "了解更多"
@@ -31196,7 +31185,6 @@
   "appRail": {
     "navigationLabel": "应用导航",
     "toolsLabel": "应用工具",
-    "workspaces": "工作区",
     "more": "更多",
     "customize": "自定义",
     "account": "账户",

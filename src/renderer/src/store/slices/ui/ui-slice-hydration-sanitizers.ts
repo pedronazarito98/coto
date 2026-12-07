@@ -148,6 +148,21 @@ export function sanitizeHydratedActiveView(
   return value
 }
 
+/** Startup opens Home over the restored view, so closing Home returns there; a hidden Home keeps the restored view. */
+export function startupActiveView(
+  restored: TopLevelView,
+  openHome: boolean,
+  previousViewBeforeHome: UISlice['previousViewBeforeHome']
+): Pick<UISlice, 'activeView' | 'previousViewBeforeHome'> {
+  if (!openHome) {
+    return { activeView: restored, previousViewBeforeHome }
+  }
+  return {
+    activeView: 'home',
+    previousViewBeforeHome: restored === 'home' || restored === 'settings' ? 'terminal' : restored
+  }
+}
+
 /**
  * Swaps each hydrated value that equals state's for state's own reference. Every write echoes the
  * whole UI back, so unchanged fields must not wake their readers. Run it before capturing the

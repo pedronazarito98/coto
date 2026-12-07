@@ -398,6 +398,16 @@
           }
         }
       },
+      "home": {
+        "day": {
+          "sessionsDone_one": "{{count}} session finished",
+          "sessionsDone_other": "{{count}} sessions finished",
+          "sessionsWaiting_one": "{{count}} session waiting for you",
+          "sessionsWaiting_other": "{{count}} sessions waiting for you",
+          "sessionsWorking_one": "{{count}} session in progress",
+          "sessionsWorking_other": "{{count}} sessions in progress"
+        }
+      },
       "hostPicker": {
         "moreHosts_one": "{{count}} more host. Search by name to find it.",
         "moreHosts_other": "{{count}} more hosts. Search by name to find one."

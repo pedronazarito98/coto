@@ -3927,24 +3927,13 @@
         "commentTooLarge": "留言過長，無法安全提交。"
       },
       "Landing": {
-        "f9eaa9e12d": "新增專案",
-        "6ca6ff404e": "COTO",
-        "520304a067": "Coto 標誌",
-        "c1cf168479": "隱藏",
         "00cee697c1": "在終端機中執行「gh auth login」以連結你的 GitHub 帳戶。",
         "9f96d018b7": "GitHub CLI 未經過身分驗證",
         "73e1ad4282": "Coto 使用 GitHub CLI (gh) 來顯示 PR、議題和檢查。",
         "5beaef5f9e": "GitHub CLI 未安裝",
         "b673e7cf1b": "Git 專案、原始碼控制和工作區管理需要 Git。",
         "e5b7296d9d": "未安裝 Git",
-        "cd21242762": "新增一個專案即可開始。",
-        "9c00bd4adf": "從側邊欄中選擇一個工作區開始。",
-        "0d0ace8861": "在 GitHub 上加星標",
-        "ec43b38ba7": "已在 GitHub 上加星標",
-        "157bb5ecbb": "開啟 GitHub",
         "preflightDismiss": "關閉",
-        "moveUpWorkspace": "選取上一個工作區",
-        "moveDownWorkspace": "選取下一個工作區",
         "installGit": "安裝 Git",
         "installGitHubCli": "安裝 GitHub CLI",
         "learnMore": "瞭解更多"
@@ -30720,7 +30709,6 @@
   "appRail": {
     "navigationLabel": "應用程式導覽",
     "toolsLabel": "應用程式工具",
-    "workspaces": "工作區",
     "more": "更多",
     "customize": "自訂",
     "pageRegion": "頁面",

@@ -3979,24 +3979,13 @@
         "commentTooLarge": "Der Kommentar ist zu groß, um ihn sicher zu senden."
       },
       "Landing": {
-        "f9eaa9e12d": "Projekt hinzufügen",
-        "6ca6ff404e": "COTO",
-        "520304a067": "Coto-Logo",
-        "c1cf168479": "Ausblenden",
         "00cee697c1": "\"gh auth login\" in einem Terminal ausführen, um das GitHub-Konto zu verbinden.",
         "9f96d018b7": "GitHub CLI ist nicht authentifiziert",
         "73e1ad4282": "Coto verwendet die GitHub CLI (gh), um Pull Requests, Issues und Checks anzuzeigen.",
         "5beaef5f9e": "GitHub CLI ist nicht installiert",
         "b673e7cf1b": "Git ist für Git-Projekte, die Quellcodeverwaltung und die Verwaltung von Arbeitsbereichen erforderlich.",
         "e5b7296d9d": "Git ist nicht installiert",
-        "cd21242762": "Zum Einstieg ein Projekt hinzufügen.",
-        "9c00bd4adf": "Zum Einstieg einen Arbeitsbereich in der Seitenleiste auswählen.",
-        "0d0ace8861": "Stern auf GitHub vergeben",
-        "ec43b38ba7": "Auf GitHub mit einem Stern markiert",
-        "157bb5ecbb": "GitHub öffnen",
         "preflightDismiss": "Ausblenden",
-        "moveUpWorkspace": "Vorherigen Arbeitsbereich auswählen",
-        "moveDownWorkspace": "Nächsten Arbeitsbereich auswählen",
         "installGit": "Git installieren",
         "installGitHubCli": "GitHub CLI installieren",
         "learnMore": "Mehr erfahren"
@@ -31108,7 +31097,6 @@
   "appRail": {
     "navigationLabel": "App-Navigation",
     "toolsLabel": "App-Werkzeuge",
-    "workspaces": "Arbeitsbereiche",
     "more": "Mehr",
     "customize": "Anpassen",
     "pageRegion": "Seite",

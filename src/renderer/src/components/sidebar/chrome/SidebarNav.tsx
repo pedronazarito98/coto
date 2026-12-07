@@ -4,6 +4,7 @@ import {
   CalendarClock,
   EyeOff,
   Files,
+  House,
   LayoutGrid,
   Search,
   Smartphone
@@ -51,6 +52,12 @@ export function shouldShowSessionGridButton(
   return settings?.showSessionGridButton !== false
 }
 
+export function shouldShowHomeButton(
+  settings: Partial<Pick<GlobalSettings, 'showHomeButton'>> | null | undefined
+): boolean {
+  return settings?.showHomeButton !== false
+}
+
 export function shouldShowSkillsButton(
   settings: Partial<Pick<GlobalSettings, 'showSkillsButton'>> | null | undefined
 ): boolean {
@@ -85,6 +92,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
   const openSessionGridPage = useAppStore((s) => s.openSessionGridPage)
+  const openHomePage = useAppStore((s) => s.openHomePage)
   const openModal = useAppStore((s) => s.openModal)
   const updateSettings = useAppStore((s) => s.updateSettings)
   const activeView = useAppStore((s) => s.activeView)
@@ -94,6 +102,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
   const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
   const showSessionGridButton = useAppStore((s) => shouldShowSessionGridButton(s.settings))
+  const showHomeButton = useAppStore((s) => shouldShowHomeButton(s.settings))
   const automationsActive = activeView === 'automations'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
@@ -113,6 +122,9 @@ const SidebarNav = React.memo(function SidebarNav() {
   }, [updateSettings])
   const hideSkillsButton = React.useCallback(() => {
     void updateSettings({ showSkillsButton: false })
+  }, [updateSettings])
+  const hideHomeButton = React.useCallback(() => {
+    void updateSettings({ showHomeButton: false })
   }, [updateSettings])
   const hideSessionGridButton = React.useCallback(() => {
     void updateSettings({ showSessionGridButton: false })
@@ -157,6 +169,15 @@ const SidebarNav = React.memo(function SidebarNav() {
         </span>
       </button>
       <SetupGuideSidebarEntry />
+      {showHomeButton && !appRailVisible ? (
+        <SidebarPageNavButton
+          icon={House}
+          label={t('auto.components.sidebar.SidebarNav.home', 'Home')}
+          active={activeView === 'home'}
+          onOpen={openHomePage}
+          onHide={hideHomeButton}
+        />
+      ) : null}
       {appRailVisible ? null : (
         <React.Suspense fallback={null}>
           <LazySidebarTaskNavButton />

@@ -13993,7 +13993,8 @@
           "d599269755": "Ocultar da barra lateral",
           "artifacts": "Artefatos",
           "skills": "Skills",
-          "sessionGrid": "Lado a lado"
+          "sessionGrid": "Lado a lado",
+          "home": "Início"
         },
         "AddRepoHostSelector": {
           "host": "Host",
@@ -21167,24 +21168,13 @@
         }
       },
       "Landing": {
-        "f9eaa9e12d": "Adicionar projeto",
-        "6ca6ff404e": "COTO",
-        "520304a067": "Logo do Coto",
-        "c1cf168479": "Ocultar",
         "00cee697c1": "Execute \"gh auth login\" em um terminal para conectar sua conta do GitHub.",
         "9f96d018b7": "A CLI do GitHub não está autenticada",
         "73e1ad4282": "O Coto usa a CLI do GitHub (gh) para mostrar pull requests, issues e verificações.",
         "5beaef5f9e": "A CLI do GitHub não está instalada",
         "b673e7cf1b": "O Git é necessário para projetos Git, controle de código-fonte e gerenciamento de espaços de trabalho.",
         "e5b7296d9d": "O Git não está instalado",
-        "cd21242762": "Adicione um projeto para começar.",
-        "9c00bd4adf": "Selecione um espaço de trabalho na barra lateral para começar.",
-        "0d0ace8861": "Dar estrela no GitHub",
-        "ec43b38ba7": "Com estrela no GitHub",
-        "157bb5ecbb": "Abrir GitHub",
         "preflightDismiss": "Descartar",
-        "moveUpWorkspace": "Selecionar espaço de trabalho anterior",
-        "moveDownWorkspace": "Selecionar próximo espaço de trabalho",
         "installGit": "Instalar Git",
         "installGitHubCli": "Instalar GitHub CLI",
         "learnMore": "Saiba mais"
@@ -22311,6 +22301,65 @@
         "hint": "Escolha até {{count}} sessões para acompanhar ao mesmo tempo",
         "noAgents": "Nenhum agente rodando. Inicie um em qualquer espaço de trabalho e ele aparece aqui.",
         "empty": "Escolha sessões à esquerda para acompanhá-las lado a lado. Você pode digitar em cada uma."
+      },
+      "home": {
+        "state": {
+          "attention": "Esperando você",
+          "working": "Em andamento",
+          "unread": "Não lida",
+          "done": "Concluída",
+          "idle": "Ociosa",
+          "failed": "Com erro"
+        },
+        "filter": {
+          "all": "Todas",
+          "unread": "Não lidas",
+          "done": "Encerradas"
+        },
+        "pr": {
+          "draft": "Rascunho",
+          "checksFailed": "Checks falharam",
+          "changesRequested": "Alterações pedidas",
+          "approved": "Aprovado",
+          "checksRunning": "Checks rodando",
+          "inReview": "Em revisão"
+        },
+        "answer": "Responder",
+        "needsYou": "Precisa de você",
+        "sessions": "Sessões",
+        "noSessions": "Nenhuma sessão ainda. Inicie um agente em qualquer espaço de trabalho e ele aparece aqui.",
+        "noFilteredSessions": "Nenhuma sessão neste filtro.",
+        "usage": "Uso",
+        "noUsage": "Entre no Claude ou no Codex para ver os limites do seu plano aqui.",
+        "openAccounts": "Abrir configurações",
+        "pullRequests": "Pull requests",
+        "noPullRequests": "Nenhum pull request seu aberto.",
+        "goodMorning": "Bom dia",
+        "goodAfternoon": "Boa tarde",
+        "goodEvening": "Boa noite",
+        "summary": "{{working}} em andamento · {{waiting}} esperando você",
+        "pullRequestsFailed": "Não foi possível carregar os pull requests.",
+        "retry": "Tentar de novo",
+        "noPullRequestsPartial": "Nenhum pull request aberto encontrado. Alguns repositórios não responderam.",
+        "pullRequestsPartial": "Alguns repositórios não responderam.",
+        "day": {
+          "title": "Seu dia",
+          "yesterday": "Ontem",
+          "today": "Hoje",
+          "tomorrow": "Amanhã",
+          "sessionsWaiting_one": "{{count}} sessão esperando você",
+          "sessionsWaiting_other": "{{count}} sessões esperando você",
+          "sessionsWaiting_many": "{{count}} sessões esperando você",
+          "sessionsWorking_one": "{{count}} sessão em andamento",
+          "sessionsWorking_other": "{{count}} sessões em andamento",
+          "sessionsWorking_many": "{{count}} sessões em andamento",
+          "sessionsDone_one": "{{count}} sessão concluída",
+          "sessionsDone_other": "{{count}} sessões concluídas",
+          "sessionsDone_many": "{{count}} sessões concluídas",
+          "nothingPlanned": "Nada agendado.",
+          "nothingDone": "Nada registrado.",
+          "more": "+{{count}} a mais"
+        }
       }
     },
     "startup": {
@@ -32083,7 +32132,6 @@
   "appRail": {
     "navigationLabel": "Navegação do app",
     "toolsLabel": "Ferramentas do app",
-    "workspaces": "Espaços de Trabalho",
     "more": "Mais",
     "customize": "Personalizar",
     "pageRegion": "Página",

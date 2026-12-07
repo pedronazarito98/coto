@@ -4122,24 +4122,13 @@
         "commentTooLarge": "Comment is too large to submit safely."
       },
       "Landing": {
-        "f9eaa9e12d": "Add project",
-        "6ca6ff404e": "COTO",
-        "520304a067": "Coto logo",
-        "c1cf168479": "Hide",
         "00cee697c1": "Run \"gh auth login\" in a terminal to connect your GitHub account.",
         "9f96d018b7": "GitHub CLI is not authenticated",
         "73e1ad4282": "Coto uses the GitHub CLI (gh) to show pull requests, issues, and checks.",
         "5beaef5f9e": "GitHub CLI is not installed",
         "b673e7cf1b": "Git is required for Git projects, source control, and workspace management.",
         "e5b7296d9d": "Git is not installed",
-        "cd21242762": "Add a project to get started.",
-        "9c00bd4adf": "Select a workspace from the sidebar to begin.",
-        "0d0ace8861": "Star on GitHub",
-        "ec43b38ba7": "Starred on GitHub",
-        "157bb5ecbb": "Open GitHub",
         "preflightDismiss": "Dismiss",
-        "moveUpWorkspace": "Move up workspace",
-        "moveDownWorkspace": "Move down workspace",
         "installGit": "Install Git",
         "installGitHubCli": "Install GitHub CLI",
         "learnMore": "Learn more"
@@ -8040,7 +8029,8 @@
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
           "skills": "Skills",
-          "sessionGrid": "Side by side"
+          "sessionGrid": "Side by side",
+          "home": "Home"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",
@@ -21334,6 +21324,62 @@
         "hint": "Pick up to {{count}} sessions to watch at once",
         "noAgents": "No agents running. Start one in any workspace and it shows up here.",
         "empty": "Choose sessions on the left to follow them side by side. You can type into each one."
+      },
+      "home": {
+        "state": {
+          "attention": "Waiting for you",
+          "working": "In progress",
+          "unread": "Unread",
+          "done": "Done",
+          "idle": "Idle",
+          "failed": "Failed"
+        },
+        "filter": {
+          "all": "All",
+          "unread": "Unread",
+          "done": "Finished"
+        },
+        "pr": {
+          "draft": "Draft",
+          "checksFailed": "Checks failed",
+          "changesRequested": "Changes requested",
+          "approved": "Approved",
+          "checksRunning": "Checks running",
+          "inReview": "In review"
+        },
+        "answer": "Answer",
+        "needsYou": "Needs you",
+        "sessions": "Sessions",
+        "noSessions": "No sessions yet. Start an agent in any workspace and it shows up here.",
+        "noFilteredSessions": "No sessions in this filter.",
+        "usage": "Usage",
+        "noUsage": "Sign in to Claude or Codex to see your plan limits here.",
+        "openAccounts": "Open settings",
+        "pullRequests": "Pull requests",
+        "noPullRequests": "No open pull requests by you.",
+        "goodMorning": "Good morning",
+        "goodAfternoon": "Good afternoon",
+        "goodEvening": "Good evening",
+        "summary": "{{working}} in progress · {{waiting}} waiting for you",
+        "pullRequestsFailed": "Couldn’t load pull requests.",
+        "retry": "Retry",
+        "noPullRequestsPartial": "No open pull requests found. Some repositories didn’t respond.",
+        "pullRequestsPartial": "Some repositories didn’t respond.",
+        "day": {
+          "title": "Your day",
+          "yesterday": "Yesterday",
+          "today": "Today",
+          "tomorrow": "Tomorrow",
+          "sessionsWaiting_one": "{{count}} session waiting for you",
+          "sessionsWaiting_other": "{{count}} sessions waiting for you",
+          "sessionsWorking_one": "{{count}} session in progress",
+          "sessionsWorking_other": "{{count}} sessions in progress",
+          "sessionsDone_one": "{{count}} session finished",
+          "sessionsDone_other": "{{count}} sessions finished",
+          "nothingPlanned": "Nothing scheduled.",
+          "nothingDone": "Nothing recorded.",
+          "more": "+{{count}} more"
+        }
       }
     },
     "i18n": {
@@ -31926,7 +31972,6 @@
   "appRail": {
     "navigationLabel": "App navigation",
     "toolsLabel": "App tools",
-    "workspaces": "Workspaces",
     "more": "More",
     "customize": "Customize",
     "pageRegion": "Page",

@@ -3207,24 +3207,13 @@
         "commentTooLarge": "コメントが大きすぎるため安全に送信できません。"
       },
       "Landing": {
-        "f9eaa9e12d": "プロジェクトを追加",
-        "6ca6ff404e": "COTO",
-        "520304a067": "Coto のロゴ",
-        "c1cf168479": "非表示",
         "00cee697c1": "ターミナルで「gh auth login」を実行して、GitHub アカウントに接続します。",
         "9f96d018b7": "GitHub CLI が認証されていません",
         "73e1ad4282": "Coto は、GitHub CLI (gh) を使用して、PR、Issue、チェックを表示します。",
         "5beaef5f9e": "GitHub CLIがインストールされていません",
         "b673e7cf1b": "Git は、Git プロジェクト、ソース管理、およびワークスペース管理に必要です。",
         "e5b7296d9d": "Git がインストールされていません",
-        "cd21242762": "プロジェクトを追加して開始します。",
-        "9c00bd4adf": "開始するには、サイドバーからワークスペースを選択します。",
-        "0d0ace8861": "GitHub でスターを付ける",
-        "ec43b38ba7": "GitHub でスター済み",
-        "157bb5ecbb": "GitHub を開く",
         "preflightDismiss": "閉じる",
-        "moveUpWorkspace": "前のワークスペースを選択",
-        "moveDownWorkspace": "次のワークスペースを選択",
         "installGit": "Git をインストール",
         "installGitHubCli": "GitHub CLI をインストール",
         "learnMore": "詳しく見る"
@@ -30716,7 +30705,6 @@
   "appRail": {
     "navigationLabel": "アプリのナビゲーション",
     "toolsLabel": "アプリのツール",
-    "workspaces": "ワークスペース",
     "more": "その他",
     "customize": "カスタマイズ",
     "pageRegion": "ページ",
