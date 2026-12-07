@@ -117,7 +117,7 @@ function CommandDialog({
             className={cn(
               'fixed top-[20%] left-[50%] z-50 w-[660px] max-w-[90vw] translate-x-[-50%] rounded-lg border border-floating-border bg-dialog-surface text-foreground shadow-[0_20px_60px_rgba(0,0,0,0.28),inset_0_1px_0_rgba(255,255,255,0.08)] outline-none dark:shadow-[0_24px_72px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.06)] data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
               surface === 'palette' &&
-                'rounded-xl border-floating-border/70 shadow-[0_26px_84px_rgba(0,0,0,0.32)]',
+                'rounded-2xl border-border shadow-[0_26px_84px_rgba(0,0,0,0.32)]',
               contentClassName
             )}
             onEscapeKeyDown={(event) => handleImeOverlayEscape(event)}
@@ -156,7 +156,9 @@ const commandInputVariants = cva('flex items-center bg-muted/30 px-3 py-1', {
     variant: {
       default: 'border-b border-border',
       framed: 'rounded-md border border-input',
-      menu: 'h-8 border-b border-menu-separator bg-transparent px-2.5 py-0'
+      menu: 'h-8 border-b border-menu-separator bg-transparent px-2.5 py-0',
+      // Cmd+J's flat 52px search header.
+      palette: 'h-[52px] border-b border-border/70 bg-transparent px-4 py-0'
     }
   },
   defaultVariants: { variant: 'default' }
@@ -201,6 +203,7 @@ function CommandInput({
       className={cn(
         'flex h-10 w-full rounded-md bg-transparent py-3 text-sm text-ellipsis outline-none placeholder:text-muted-foreground placeholder:text-ellipsis disabled:cursor-not-allowed disabled:opacity-50',
         variant === 'menu' && 'h-8 py-0 text-[13px]',
+        variant === 'palette' && 'text-[15px]',
         className
       )}
       {...props}
@@ -225,6 +228,7 @@ function CommandInput({
         className={cn(
           'mr-2 h-4 w-4 shrink-0 opacity-50',
           variant === 'menu' && 'hidden',
+          variant === 'palette' && 'mr-2.5 text-muted-foreground opacity-100',
           iconClassName
         )}
       />

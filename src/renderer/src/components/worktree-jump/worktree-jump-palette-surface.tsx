@@ -1,4 +1,5 @@
 import { ShortcutKeyCombo } from '../ui/ShortcutKeyCombo'
+import { useShortcutKeyDetails } from '@/lib/keyboard/useShortcutLabel'
 import { WorktreeJumpPaletteTaskSearchStatus } from './tasks/worktree-jump-palette-task-search-status'
 import type React from 'react'
 import { X } from 'lucide-react'
@@ -7,17 +8,19 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import PaletteFilterMenu from '@/components/cmd-j/PaletteFilterMenu'
 import PaletteFilterChips from '@/components/cmd-j/PaletteFilterChips'
 import { PaletteLiveStatusProvider } from '@/components/cmd-j/palette-live-status'
-import { getPaletteFilterSelectionCount } from '@/components/cmd-j/palette-filter'
+import PaletteKindChips from '@/components/cmd-j/PaletteKindChips'
+import { cyclePaletteKind } from '@/components/cmd-j/palette-kind-filter'
 import { useTranslate } from '@/i18n/use-translate'
 import { isCommandInputCaretKey } from '@/lib/keyboard/command-input-caret-keys'
 import { WorkspaceEmojiSuggestionPopover } from '@/components/workspace-emoji/WorkspaceEmojiSuggestionPopover'
 import type { WorktreeJumpPaletteController } from './use-worktree-jump-palette-controller'
 import { WorktreeJumpPaletteEntry } from './rows/worktree-jump-palette-entry'
-import { FooterKey, PaletteState } from './rows/worktree-jump-palette-row-content'
+import { PaletteState } from './rows/worktree-jump-palette-row-content'
+import { getWorktreeJumpPaletteEmptyState } from './results/worktree-jump-palette-empty-state'
 import {
-  getWorktreeJumpPaletteEmptyState,
-  getWorktreeJumpPaletteResultCount
-} from './results/worktree-jump-palette-empty-state'
+  WorktreeJumpPaletteFooter,
+  WorktreeJumpPaletteLiveStatus
+} from './worktree-jump-palette-footer'
 
 const RESULT_KEYS = new Set(['Enter', 'ArrowDown', 'ArrowUp', 'Home', 'End', 'PageDown', 'PageUp'])
 
@@ -34,9 +37,8 @@ export function WorktreeJumpPaletteSurface({
   const selectedTask = controller.taskItems.find(
     (item) => item.id === controller.commandSelectedItemId
   )
-  const modKey = navigator.userAgent.includes('Mac') ? '⌘' : 'Ctrl'
+  const paletteShortcut = useShortcutKeyDetails('worktree.palette')
   const emptyState = getWorktreeJumpPaletteEmptyState(controller, t)
-  const resultCount = getWorktreeJumpPaletteResultCount(controller)
   const { scoped, botsEnabled } = controller.botScope
   const scopeHintId = 'worktree-jump-palette-bot-scope-hint'
   const placeholder = scoped
@@ -70,12 +72,13 @@ export function WorktreeJumpPaletteSurface({
             )
       }
       surface="palette"
-      contentClassName="top-[min(10%,4rem)] w-[900px] max-w-[96vw] max-h-[min(90vh,calc(100vh-1.5rem))] overflow-hidden"
+      contentClassName="top-[min(12%,6.5rem)] w-[640px] max-w-[96vw] max-h-[min(90vh,calc(100vh-1.5rem))] overflow-hidden"
       commandProps={{
         loop: true,
         value: controller.commandSelectedItemId,
         onValueChange: controller.handleCommandSelectionChange,
-        className: 'jump-palette-command bg-transparent',
+        className:
+          'jump-palette-command bg-transparent [&_[cmdk-item]]:px-2.5 [&_[cmdk-item]]:py-2',
         onKeyDownCapture: (event: React.KeyboardEvent) => {
           // Ctrl/Cmd chords include cmdk's Ctrl+N/J/P/K list navigation.
           if (!resultsReady && (RESULT_KEYS.has(event.key) || event.ctrlKey || event.metaKey)) {
@@ -111,10 +114,21 @@ export function WorktreeJumpPaletteSurface({
         onValueChange={controller.emojiInput.handleValueChange}
         onClick={(event) => controller.emojiInput.syncCursor(event.currentTarget)}
         onSelect={(event) => controller.emojiInput.syncCursor(event.currentTarget)}
-        onKeyDown={(event) => controller.emojiInput.handleKeyDown(event)}
-        wrapperClassName="mx-3 mt-3 rounded-lg border border-border/55 bg-muted/28 px-3.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-        iconClassName="mr-2.5 h-4 w-4 text-muted-foreground/60"
-        className="h-12 min-w-0 flex-1"
+        onKeyDown={(event) => {
+          controller.emojiInput.handleKeyDown(event)
+          // Tab cycles the kind chips; the emoji picker claims it first while open.
+          if (event.key !== 'Tab' || event.defaultPrevented || scoped) {
+            return
+          }
+          if (event.altKey || event.ctrlKey || event.metaKey) {
+            return
+          }
+          event.preventDefault()
+          controller.setKind(cyclePaletteKind(controller.kind, event.shiftKey ? -1 : 1))
+          controller.setSelectedItemId('')
+        }}
+        variant="palette"
+        className="h-[52px] min-w-0 flex-1"
         leading={
           scoped ? (
             <button
@@ -132,7 +146,10 @@ export function WorktreeJumpPaletteSurface({
           ) : null
         }
         trailing={
-          <div ref={controller.setDialogElementFromNode} className="shrink-0">
+          <div
+            ref={controller.setDialogElementFromNode}
+            className="flex shrink-0 items-center gap-2"
+          >
             <PaletteFilterMenu
               model={controller.filterModel}
               filter={controller.filter}
@@ -145,6 +162,9 @@ export function WorktreeJumpPaletteSurface({
                   : null
               }
             />
+            {paletteShortcut.keys.length > 0 ? (
+              <ShortcutKeyCombo keys={paletteShortcut.keys} size="compact" />
+            ) : null}
           </div>
         }
       />
@@ -167,6 +187,16 @@ export function WorktreeJumpPaletteSurface({
         </span>
       ) : null}
       {/* Paused while showing only bots, so nothing here can edit a filter that isn't applied. */}
+      {scoped ? null : (
+        <PaletteKindChips
+          kind={controller.kind}
+          onKindChange={(next) => {
+            controller.setKind(next)
+            controller.setSelectedItemId('')
+            controller.focusPaletteInput()
+          }}
+        />
+      )}
       {scoped ? null : (
         <PaletteFilterChips
           model={controller.filterModel}
@@ -219,72 +249,8 @@ export function WorktreeJumpPaletteSurface({
           onRetry={controller.retryTaskSearch}
         />
       </CommandList>
-      <div className="flex items-center justify-end border-t border-border/60 px-3.5 py-2.5 text-[11px] text-muted-foreground/82">
-        {/* Wraps on narrow windows and long translations instead of clipping its first keys. */}
-        <div className="flex flex-wrap items-center justify-end gap-x-2 gap-y-1">
-          {selectedTask ? (
-            <>
-              <ShortcutKeyCombo keys={[modKey, 'Enter']} />
-              <span>{t('worktreeJumpPalette.taskCreate', 'Create workspace')}</span>
-            </>
-          ) : null}
-          <FooterKey>{t('auto.components.WorktreeJumpPalette.f65d992a11', 'Enter')}</FooterKey>
-          <span>{t('auto.components.WorktreeJumpPalette.45def60329', 'Open')}</span>
-          <FooterKey>{t('auto.components.WorktreeJumpPalette.66b5a67bee', 'Esc')}</FooterKey>
-          <span>{t('auto.components.WorktreeJumpPalette.75499e01d9', 'Close')}</span>
-          <FooterKey>↑↓</FooterKey>
-          <span>{t('auto.components.WorktreeJumpPalette.ac037cfac2', 'Move')}</span>
-          {scoped ? (
-            <>
-              <FooterKey>⌫</FooterKey>
-              <span>{t('bots.palette.showEverything', 'Show everything')}</span>
-            </>
-          ) : (
-            <>
-              <FooterKey>{t('worktreeJumpPalette.filter.tabKey', 'Tab')}</FooterKey>
-              <span>{t('worktreeJumpPalette.filter.label', 'Filter')}</span>
-              {botsEnabled ? (
-                <>
-                  <FooterKey>@</FooterKey>
-                  <span>{t('bots.palette.footerBots', 'Bots')}</span>
-                </>
-              ) : null}
-            </>
-          )}
-        </div>
-      </div>
-      <div aria-live="polite" className="sr-only">
-        {scoped
-          ? t('bots.palette.scopedStatus', 'Showing only bots. {{count}} results found.', {
-              count: controller.selectableItems.filter((item) => item.type === 'extra').length,
-              defaultValue_one: 'Showing only bots. {{count}} result found.'
-            })
-          : null}
-        {!scoped && controller.filterActive
-          ? `${t('worktreeJumpPalette.filter.ariaActiveCount', 'Filter: {{count}} active.', {
-              count: getPaletteFilterSelectionCount(controller.filter),
-              defaultValue_one: 'Filter: {{count}} active.'
-            })} `
-          : ''}
-        {scoped
-          ? null
-          : controller.deferredQuery.trim()
-            ? t('auto.components.WorktreeJumpPalette.resultsFound', '{{count}} results found.', {
-                count: resultCount,
-                defaultValue_one: '{{count}} result found.'
-              })
-            : t(
-                'auto.components.WorktreeJumpPalette.itemsAvailable',
-                '{{count}} items available.',
-                {
-                  count: resultCount,
-                  defaultValue_one: '{{count}} item available.'
-                }
-              )}
-        {controller.showCreateAction
-          ? ` ${t('auto.components.WorktreeJumpPalette.createActionAvailable', 'Create worktree action available.')}`
-          : ''}
-      </div>
+      <WorktreeJumpPaletteFooter controller={controller} taskSelected={Boolean(selectedTask)} />
+      <WorktreeJumpPaletteLiveStatus controller={controller} />
     </CommandDialog>
   )
 

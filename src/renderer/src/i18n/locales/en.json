@@ -4954,7 +4954,6 @@
         "75499e01d9": "Close",
         "66b5a67bee": "Esc",
         "45def60329": "Open",
-        "f65d992a11": "Enter",
         "c5081f2814": "Current Worktree",
         "52404f8096": "Current Tab",
         "739bda980c": "primary",
@@ -4994,7 +4993,8 @@
         "resultsFound_other": "{{count}} results found.",
         "itemsAvailable_one": "{{count}} item available.",
         "itemsAvailable_other": "{{count}} items available.",
-        "createActionAvailable": "Create worktree action available."
+        "createActionAvailable": "Create worktree action available.",
+        "filterByType": "Filter by type"
       },
       "github": {
         "pr": {
@@ -21373,6 +21373,15 @@
           "nothingDone": "Nothing recorded.",
           "more": "+{{count}} more"
         }
+      },
+      "PaletteKindChips": {
+        "all": "All",
+        "sessions": "Sessions",
+        "worktrees": "Worktrees",
+        "files": "Files",
+        "tasks": "PRs & issues",
+        "actions": "Actions",
+        "label": "Filter by type"
       }
     },
     "i18n": {

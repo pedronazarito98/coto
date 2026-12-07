@@ -23,11 +23,12 @@ import type { WorktreeJumpPaletteLocalState } from '../state/use-worktree-jump-p
 
 import type { WorktreeJumpPaletteTaskSearch } from '../tasks/use-worktree-jump-palette-task-search'
 import type { WorktreeJumpPaletteBotScopeEntries } from '../worktree-jump-palette-bot-scope-entries'
+import { useKindNarrowedPaletteList } from '@/components/cmd-j/palette-kind-filter'
 
 type WorktreeJumpPaletteListEntriesInput = WorktreeJumpPaletteSections &
   Pick<WorktreeJumpPaletteTaskSearch, 'taskItems'> &
   Pick<WorktreeJumpPaletteWorktrees, 'hasQuery'> &
-  Pick<WorktreeJumpPaletteLocalState, 'autoSelectedItemIdRef' | 'taskSourceUrl'> &
+  Pick<WorktreeJumpPaletteLocalState, 'autoSelectedItemIdRef' | 'taskSourceUrl' | 'kind'> &
   Pick<WorktreeJumpPaletteSections, 'middleLeadsSections' | 'handleExpandSection'> &
   Omit<WorktreeJumpPaletteBotScopeEntries, 'botScopeNote'>
 
@@ -41,11 +42,12 @@ export function useWorktreeJumpPaletteListEntries({
   handleExpandSection,
   middleLeadsSections,
   taskItems,
-  botScopeEntries
+  botScopeEntries,
+  kind
 }: WorktreeJumpPaletteListEntriesInput) {
   const t = useTranslate()
   const languageRevision = useUiLanguageRevision()
-  const { listEntries, defaultSelectionStart } = useMemo(() => {
+  const allEntries = useMemo(() => {
     if (botScopeEntries) {
       return { listEntries: botScopeEntries, defaultSelectionStart: 0 }
     }
@@ -261,6 +263,9 @@ export function useWorktreeJumpPaletteListEntries({
     languageRevision,
     t
   ])
+  // A kind chip narrows the built list, so section order and caps stay the shared rule.
+  const narrowed = useKindNarrowedPaletteList(allEntries, botScopeEntries ? 'all' : kind)
+  const { listEntries, defaultSelectionStart } = narrowed
   const selectableItems = useMemo<PaletteItem[]>(
     () =>
       listEntries.filter(

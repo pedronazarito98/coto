@@ -108,7 +108,7 @@ export function PaletteCreateWorktreeRow({
                 {linearIssue?.identifier ?? linearIdentifier}
               </span>
               {linearIssue ? (
-                <span className="truncate text-[14px] font-semibold tracking-[-0.01em] text-foreground">
+                <span className="truncate text-[13px] font-medium text-foreground">
                   {linearIssue.title}
                 </span>
               ) : null}
@@ -133,7 +133,7 @@ export function PaletteCreateWorktreeRow({
               <span className="shrink-0 font-mono text-[12px] font-semibold text-muted-foreground">
                 {taskUrlPreview.identifier}
               </span>
-              <span className="truncate text-[14px] font-semibold tracking-[-0.01em] text-foreground">
+              <span className="truncate text-[13px] font-medium text-foreground">
                 {taskUrlPreview.subtitle}
               </span>
             </div>
@@ -154,7 +154,7 @@ export function PaletteCreateWorktreeRow({
             <Plus size={13} aria-hidden="true" />
           </div>
           <div className="min-w-0 flex-1">
-            <div className="text-[14px] font-semibold tracking-[-0.01em] text-foreground">
+            <div className="text-[13px] font-medium text-foreground">
               {t('auto.components.WorktreeJumpPalette.95be6587d3', 'Create worktree "{{value0}}"', {
                 value0: createWorktreeName
               })}
