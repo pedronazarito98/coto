@@ -155,18 +155,6 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforePlugins
       })),
-    openSessionGridPage: () =>
-      set((state) => ({
-        activeView: 'session-grid',
-        previousViewBeforeSessionGrid:
-          state.activeView === 'session-grid'
-            ? state.previousViewBeforeSessionGrid
-            : state.activeView
-      })),
-    closeSessionGridPage: () =>
-      set((state) => ({
-        activeView: state.previousViewBeforeSessionGrid
-      })),
     openHomePage: () =>
       set((state) => ({
         activeView: 'home',

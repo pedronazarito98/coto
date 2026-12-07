@@ -23,7 +23,6 @@ export const APP_RAIL_DESTINATION_IDS = [
   'tasks',
   'automations',
   'artifacts',
-  'session-grid',
   'skills',
   'plugins',
   'mobile'

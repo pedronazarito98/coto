@@ -10,7 +10,6 @@ const TOP_LEVEL_VIEW_LOOKUP: Record<TopLevelView, true> = {
   space: true,
   skills: true,
   plugins: true,
-  'session-grid': true,
   home: true,
   artifacts: true,
   mobile: true
