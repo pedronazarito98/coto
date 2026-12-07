@@ -3349,7 +3349,6 @@
         "f0470c7383": "고급",
         "ba64270bdb": "에이전트 구성",
         "ab63f25397": "에이전트 설정 열기",
-        "0c5d6a479c": "[선택 사항]",
         "dccd26d4e4": "프로젝트 선택",
         "d6b0a96f32": "프로젝트 추가",
         "969a8bff66": "프로젝트",
@@ -7714,7 +7713,6 @@
           "modalInstallDescription": "에이전트용 Linear 스킬을 설치합니다."
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "폴더 워크스페이스 만들기",
           "create": "워크스페이스 만들기"
         },
         "AddRepoHostSelector": {
@@ -20197,9 +20195,6 @@
           "pipelinePending": "파이프라인 대기 중",
           "pipelineUnresolved": "파이프라인 미확정"
         }
-      },
-      "NewWorkspaceComposerFooter": {
-        "create": "생성"
       },
       "NativeChatResumeToast": {
         "resuming_one": "재개하는 중: 에이전트 {{count}}개…",

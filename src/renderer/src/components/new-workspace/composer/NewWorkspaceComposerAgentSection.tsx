@@ -1,12 +1,15 @@
 import React from 'react'
-import { ChevronDown, Settings2 } from 'lucide-react'
+import { Settings2 } from 'lucide-react'
 import type AgentCombobox from '@/components/agent/AgentCombobox'
 import { AgentLaunchPicker } from '@/components/agent/AgentLaunchPicker'
 import { Button } from '@/components/ui/button'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip'
-import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NewWorkspaceComposerCardProps } from './new-workspace-composer-card-props'
+
+// Why: the picker owns its trigger; in the prompt toolbar it reads as a muted chip, not a form field.
+const AGENT_CHIP_CLASS =
+  'min-w-0 [&_[data-agent-launch-picker-trigger]]:h-7 [&_[data-agent-launch-picker-trigger]]:w-auto [&_[data-agent-launch-picker-trigger]]:max-w-full [&_[data-agent-launch-picker-trigger]]:gap-1.5 [&_[data-agent-launch-picker-trigger]]:rounded-lg [&_[data-agent-launch-picker-trigger]]:border-transparent [&_[data-agent-launch-picker-trigger]]:bg-muted [&_[data-agent-launch-picker-trigger]]:px-2.5 [&_[data-agent-launch-picker-trigger]]:text-xs [&_[data-agent-launch-picker-trigger]]:shadow-none [&_[data-agent-launch-picker-trigger]]:hover:bg-accent'
 
 type NewWorkspaceComposerAgentSectionProps = Pick<
   NewWorkspaceComposerCardProps,
@@ -19,10 +22,7 @@ type NewWorkspaceComposerAgentSectionProps = Pick<
   | 'onOpenAgentSettings'
   | 'createDisabled'
   | 'onCreate'
-  | 'advancedOpen'
-  | 'onToggleAdvanced'
 > & {
-  advancedLocked?: boolean
   visibleQuickAgents: React.ComponentProps<typeof AgentCombobox>['agents']
   defaultTuiAgent: React.ComponentProps<typeof AgentCombobox>['defaultAgent']
   handleSetDefaultAgent: (
@@ -39,42 +39,19 @@ export function NewWorkspaceComposerAgentSection({
   onOpenAgentSettings,
   createDisabled,
   onCreate,
-  advancedOpen,
-  advancedLocked = false,
-  onToggleAdvanced,
   defaultTuiAgent,
   handleSetDefaultAgent
 }: NewWorkspaceComposerAgentSectionProps): React.JSX.Element {
   const t = useTranslate()
   return (
-    <>
-      <div className="min-w-0 space-y-1" data-contextual-tour-target="workspace-creation-agent">
-        <div className="flex items-center justify-between gap-2">
-          <label className="text-xs font-medium text-muted-foreground">
-            {t('components.newWorkspace.agentOptional', 'Agent [Optional]')}
-          </label>
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="ghost"
-                size="icon-xs"
-                onClick={(event) => onOpenAgentSettings(event.currentTarget)}
-                tabIndex={-1}
-                className="size-5 shrink-0 rounded-sm text-muted-foreground hover:text-foreground"
-                aria-label={t(
-                  'auto.components.NewWorkspaceComposerCard.ab63f25397',
-                  'Open agent settings'
-                )}
-              >
-                <Settings2 className="size-3" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="top" sideOffset={6}>
-              {t('auto.components.NewWorkspaceComposerCard.ba64270bdb', 'Configure agents')}
-            </TooltipContent>
-          </Tooltip>
-        </div>
+    <div
+      className="flex min-w-0 items-center gap-1"
+      data-contextual-tour-target="workspace-creation-agent"
+    >
+      <span className="sr-only">
+        {t('components.newWorkspace.agentOptional', 'Agent [Optional]')}
+      </span>
+      <div className={AGENT_CHIP_CLASS}>
         <AgentLaunchPicker
           model={agentSurfaceRows?.model ?? { state: 'loading', placeholderCount: 2 }}
           agent={quickAgent}
@@ -89,23 +66,27 @@ export function NewWorkspaceComposerAgentSection({
           onPick={(agent, draft, entry) => onQuickAgentChange(agent, draft?.surface, draft, entry)}
         />
       </div>
-
-      <div className="!mb-2">
-        <Button
-          type="button"
-          variant="disclosure"
-          size="sm"
-          onClick={onToggleAdvanced}
-          disabled={advancedLocked}
-          aria-expanded={advancedOpen}
-          className="-ml-2"
-        >
-          {t('auto.components.NewWorkspaceComposerCard.f0470c7383', 'Advanced')}
-          <ChevronDown
-            className={cn('size-4 transition-transform', advancedOpen && 'rotate-180')}
-          />
-        </Button>
-      </div>
-    </>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            type="button"
+            variant="ghost-muted"
+            size="icon-xs"
+            onClick={(event) => onOpenAgentSettings(event.currentTarget)}
+            tabIndex={-1}
+            className="shrink-0"
+            aria-label={t(
+              'auto.components.NewWorkspaceComposerCard.ab63f25397',
+              'Open agent settings'
+            )}
+          >
+            <Settings2 className="size-3.5" />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="top" sideOffset={6}>
+          {t('auto.components.NewWorkspaceComposerCard.ba64270bdb', 'Configure agents')}
+        </TooltipContent>
+      </Tooltip>
+    </div>
   )
 }

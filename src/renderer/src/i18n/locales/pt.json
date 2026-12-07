@@ -14335,7 +14335,6 @@
           "importTitle": "Importar script de configuração"
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "Criar Espaço de Trabalho de Pasta",
           "create": "Criar espaço de trabalho"
         },
         "AddRepoStartSteps": {
@@ -19907,7 +19906,6 @@
         "f0470c7383": "Avançado",
         "ba64270bdb": "Configurar agentes",
         "ab63f25397": "Abrir configurações de agente",
-        "0c5d6a479c": "[Opcional]",
         "dccd26d4e4": "Escolher projeto",
         "d6b0a96f32": "Adicionar projeto",
         "969a8bff66": "Projeto",
@@ -22185,9 +22183,6 @@
           "pipelineUnresolved": "Pipeline não resolvido"
         }
       },
-      "NewWorkspaceComposerFooter": {
-        "create": "Criar"
-      },
       "NativeChatResumeToast": {
         "resuming_one": "Retomando {{count}} agente…",
         "resuming_many": "Retomando {{count}} agentes…",
@@ -22321,6 +22316,12 @@
           "nothingDone": "Nada registrado.",
           "more": "+{{count}} a mais"
         }
+      },
+      "newSession": {
+        "title": "O que vamos construir?",
+        "titleInProject": "O que vamos construir no {{project}}?",
+        "continueIn": "Continuar no {{project}}",
+        "viewAll": "Ver todas"
       }
     },
     "startup": {

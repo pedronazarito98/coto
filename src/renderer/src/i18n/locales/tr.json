@@ -4108,7 +4108,6 @@
         "f0470c7383": "Gelişmiş",
         "ba64270bdb": "Ajanları yapılandır",
         "ab63f25397": "Ajan ayarlarını aç",
-        "0c5d6a479c": "[İsteğe bağlı]",
         "dccd26d4e4": "Proje seçin",
         "d6b0a96f32": "Proje ekle",
         "969a8bff66": "Proje",
@@ -8518,7 +8517,6 @@
           "modalInstallDescription": "Ajanlarınız için Linear becerisini yükleyin."
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "Klasör Çalışma Alanı Oluştur",
           "create": "Çalışma alanı oluştur"
         },
         "WorkspaceKanbanDrawer": {
@@ -21016,9 +21014,6 @@
           "pipelinePending": "İşlem hattı beklemede",
           "pipelineUnresolved": "İşlem hattı sonuçlanmadı"
         }
-      },
-      "NewWorkspaceComposerFooter": {
-        "create": "Oluştur"
       }
     },
     "i18n": {

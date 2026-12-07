@@ -4251,7 +4251,6 @@
         "f0470c7383": "Advanced",
         "ba64270bdb": "Configure agents",
         "ab63f25397": "Open agent settings",
-        "0c5d6a479c": "[Optional]",
         "dccd26d4e4": "Choose project",
         "d6b0a96f32": "Add project",
         "969a8bff66": "Project",
@@ -8693,7 +8692,6 @@
           "modalInstallDescription": "Install the Linear skill for your agents."
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "Create Folder Workspace",
           "create": "Create workspace"
         },
         "WorkspaceKanbanDrawer": {
@@ -21234,9 +21232,6 @@
           "pipelineUnresolved": "Pipeline unresolved"
         }
       },
-      "NewWorkspaceComposerFooter": {
-        "create": "Create"
-      },
       "NativeChatResumeToast": {
         "resuming_one": "Resuming {{count}} agent…",
         "resuming_other": "Resuming {{count}} agents…",
@@ -21341,6 +21336,12 @@
           "nothingDone": "Nothing recorded.",
           "more": "+{{count}} more"
         }
+      },
+      "newSession": {
+        "title": "What are we building?",
+        "titleInProject": "What are we building in {{project}}?",
+        "continueIn": "Continue in {{project}}",
+        "viewAll": "View all"
       }
     },
     "i18n": {

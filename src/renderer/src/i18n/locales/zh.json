@@ -3337,7 +3337,6 @@
         "f0470c7383": "高级",
         "ba64270bdb": "配置代理",
         "ab63f25397": "打开代理设置",
-        "0c5d6a479c": "[可选]",
         "dccd26d4e4": "选择项目",
         "d6b0a96f32": "添加项目",
         "969a8bff66": "项目",
@@ -7601,7 +7600,6 @@
           "modalInstallDescription": "为你的智能体安装 Linear 技能"
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "创建文件夹工作区",
           "create": "创建工作区"
         },
         "AddRepoHostSelector": {
@@ -20013,9 +20011,6 @@
           "pipelinePending": "流水线等待中",
           "pipelineUnresolved": "流水线未解决"
         }
-      },
-      "NewWorkspaceComposerFooter": {
-        "create": "创建"
       },
       "NativeChatResumeToast": {
         "resuming_other": "正在恢复 {{count}} 个智能体…",

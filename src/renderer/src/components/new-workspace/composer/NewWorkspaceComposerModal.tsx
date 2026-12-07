@@ -21,14 +21,9 @@ import {
   DirectWorkItemSetupDialog,
   HostedAddRepoDialog
 } from './composer-lazy-dialogs'
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle
-} from '@/components/ui/dialog'
+import { Dialog, DialogContent } from '@/components/ui/dialog'
 import NewWorkspaceComposerCard from '@/components/new-workspace/composer/NewWorkspaceComposerCard'
+import { NewWorkspaceComposerRecentSessions } from './NewWorkspaceComposerRecentSessions'
 import { restoreAgentSettingsInvoker } from '@/components/agent/restore-agent-settings-invoker'
 import { useLatchedOpen } from '@/app-shell/root-surfaces/use-latched-open'
 import { useComposerHostedAddProject } from '../project-selection/use-composer-hosted-add-project'
@@ -92,7 +87,7 @@ function ComposerModalBody({
     <Dialog open onOpenChange={(open) => !open && handleDismiss()}>
       <DialogContent
         ref={dialogRef}
-        className="flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden sm:max-w-lg"
+        className="flex max-h-[calc(100vh-2rem)] flex-col overflow-hidden sm:max-w-3xl"
         onEscapeKeyDown={(event) => {
           if (dialogRef.current?.querySelector('[data-sparse-preset-editor]')) {
             event.preventDefault()
@@ -346,22 +341,6 @@ function QuickTabBody({
 
   return (
     <>
-      <DialogHeader className="gap-1">
-        <DialogTitle className="text-base font-semibold">
-          {isFolderWorkspaceTarget
-            ? t(
-                'auto.components.sidebar.FolderWorkspaceComposerDialog.title',
-                'Create Folder Workspace'
-              )
-            : primaryActionLabel}
-        </DialogTitle>
-        <DialogDescription className="sr-only">
-          {t(
-            'components.newWorkspace.createDescription',
-            'Choose the project and workspace name. Select an agent if you want to start one.'
-          )}
-        </DialogDescription>
-      </DialogHeader>
       <NewWorkspaceComposerCard
         contextualTourSource={modalData.contextualTourSource}
         // Keep focus rings and the Advanced hover highlight inside the scroll padding.
@@ -403,6 +382,11 @@ function QuickTabBody({
         onNestedDialogOpenChange={handleNestedDialogOpenChange}
         onManageProjects={handleManageProjects}
         onManageHosts={handleManageHosts}
+      />
+      <NewWorkspaceComposerRecentSessions
+        repoId={cardProps.repoId}
+        projectName={selectedProjectOption?.displayName ?? ''}
+        onOpen={onClose}
       />
       {agentSettingsMounted ? (
         <Suspense fallback={null}>

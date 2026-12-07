@@ -4056,7 +4056,6 @@
         "f0470c7383": "進階",
         "ba64270bdb": "設定代理程式",
         "ab63f25397": "開啟代理程式設定",
-        "0c5d6a479c": "[可選]",
         "dccd26d4e4": "選擇專案",
         "d6b0a96f32": "新增專案",
         "969a8bff66": "專案",
@@ -8369,7 +8368,6 @@
           "modalInstallDescription": "為代理程式安裝 Linear 技能。"
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "建立資料夾工作區",
           "create": "建立工作區"
         },
         "WorkspaceKanbanDrawer": {
@@ -20710,9 +20708,6 @@
           "pipelinePending": "管線尚未完成",
           "pipelineUnresolved": "管線結果未定"
         }
-      },
-      "NewWorkspaceComposerFooter": {
-        "create": "建立"
       },
       "NativeChatResumeToast": {
         "resuming_other": "正在恢復 {{count}} 個代理程式…",

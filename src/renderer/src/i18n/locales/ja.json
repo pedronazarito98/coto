@@ -3335,7 +3335,6 @@
         "f0470c7383": "詳細設定",
         "ba64270bdb": "Agent を構成する",
         "ab63f25397": "Agent 設定を開く",
-        "0c5d6a479c": "[オプション]",
         "dccd26d4e4": "プロジェクトを選択",
         "d6b0a96f32": "プロジェクトを追加",
         "969a8bff66": "プロジェクト",
@@ -7603,7 +7602,6 @@
           "modalInstallDescription": "Agent 用に Linear スキルをインストールします。"
         },
         "FolderWorkspaceComposerDialog": {
-          "title": "フォルダーワークスペースを作成",
           "create": "ワークスペースを作成"
         },
         "AddRepoHostSelector": {
@@ -19991,9 +19989,6 @@
           "pipelinePending": "パイプライン保留中",
           "pipelineUnresolved": "パイプラインの状態不明"
         }
-      },
-      "NewWorkspaceComposerFooter": {
-        "create": "作成"
       },
       "NativeChatResumeToast": {
         "resuming_other": "再開中：{{count}} 件の Agent…",
