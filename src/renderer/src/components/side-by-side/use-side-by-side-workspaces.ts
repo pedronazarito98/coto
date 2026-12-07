@@ -38,11 +38,12 @@ export function useSideBySideWorkspaceChoices(
 ): SideBySideWorkspaceChoice[] {
   const worktreesById = useWorktreeMap()
   const folderWorkspaces = useAppStore((state) => selectFolderWorkspaces(state))
-  const visits = useAppStore((state) => state.lastVisitedAtByWorktreeId)
   return useMemo(() => {
     if (!enabled) {
       return []
     }
+    // Read once per menu open: subscribing would re-render on every workspace visit.
+    const visits = useAppStore.getState().lastVisitedAtByWorktreeId
     const ranked: (SideBySideWorkspaceChoice & { visitedAt: number })[] = []
     for (const [id, worktree] of worktreesById) {
       if (id === activeWorkspaceId || worktree.isArchived) {
@@ -65,5 +66,5 @@ export function useSideBySideWorkspaceChoices(
       .sort((a, b) => b.visitedAt - a.visitedAt)
       .slice(0, MAX_SIDE_BY_SIDE_CHOICES)
       .map(({ id, name }) => ({ id, name }))
-  }, [activeWorkspaceId, enabled, folderWorkspaces, visits, worktreesById])
+  }, [activeWorkspaceId, enabled, folderWorkspaces, worktreesById])
 }

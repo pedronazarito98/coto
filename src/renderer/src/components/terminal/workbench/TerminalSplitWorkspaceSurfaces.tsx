@@ -54,12 +54,17 @@ export function TerminalSplitWorkspaceSurfaces({
   }
   const activeChatWorktreeId =
     activeView === 'terminal' && Boolean(effectiveActiveLayout) ? renderedActiveWorktreeId : null
+  const mountedSurfaces = workspaceSurfaces.filter((workspace) =>
+    mountedWorktreeIdsRef.current.has(workspace.id)
+  )
   // Both columns need a mounted surface; a companion still activating keeps one column.
   const columnIds =
     activeChatWorktreeId &&
     sideBySideCompanionWorktreeId &&
     sideBySideIds?.every(
-      (id) => mountedWorktreeIdsRef.current.has(id) && getEffectiveLayoutForWorktree(id)
+      (id) =>
+        mountedSurfaces.some((workspace) => workspace.id === id) &&
+        getEffectiveLayoutForWorktree(id)
     )
       ? sideBySideIds
       : null
@@ -67,7 +72,9 @@ export function TerminalSplitWorkspaceSurfaces({
   const focusColumnUnderPointer = (event: React.PointerEvent<HTMLDivElement>): void => {
     const rect = containerRef.current?.getBoundingClientRect()
     // Closing a column must not first focus it.
-    if (!columnIds || !rect || (event.target as Element).closest('[data-side-by-side-close]')) {
+    const onCloseButton =
+      event.target instanceof Element && event.target.closest('[data-side-by-side-close]')
+    if (!columnIds || !rect || onCloseButton) {
       return
     }
     focusSideBySideColumn(columnIds[event.clientX < rect.left + rect.width / 2 ? 0 : 1])
@@ -84,55 +91,52 @@ export function TerminalSplitWorkspaceSurfaces({
             : ' hidden'
       }`}
     >
-      {workspaceSurfaces
-        .filter((workspace) => mountedWorktreeIdsRef.current.has(workspace.id))
-        .map((workspace) => {
-          const layout = getEffectiveLayoutForWorktree(workspace.id)
-          if (!layout) {
-            return null
-          }
-          const column = columnIds ? columnIds.indexOf(workspace.id) : -1
-          const isVisible =
-            activeView === 'terminal' &&
-            (workspace.id === renderedActiveWorktreeId || column !== -1)
-          const shouldMeasureHiddenWorktree =
-            !isVisible && measurableBackgroundWorktreeIdsRef.current.has(workspace.id)
-          const shouldColdParkTerminalPanes =
-            !isVisible &&
-            !shouldMeasureHiddenWorktree &&
-            effectiveParkedTerminalWorktreeIds.has(workspace.id)
-          return (
-            <WorktreeSplitSurface
-              key={`tab-groups-${workspace.id}`}
-              placementClassName={SIDE_BY_SIDE_SURFACE_PLACEMENT[column] ?? 'inset-0'}
-              worktreeId={workspace.id}
-              worktreePath={workspace.path}
-              layout={layout}
-              focusedGroupId={activeGroupIdByWorktree[workspace.id]}
-              isVisible={isVisible}
-              shouldMeasureHiddenWorktree={shouldMeasureHiddenWorktree}
-              prewarmStage={
-                shouldMeasureHiddenWorktree
-                  ? (prewarmLeasesRef.current.get(workspace.id) ?? null)
-                  : null
-              }
-              shouldColdParkTerminalPanes={shouldColdParkTerminalPanes}
-              isForceParked={forceParkedTerminalWorktreeIds.has(workspace.id)}
-              activityTerminalPortals={activityTerminalPortals}
-              backgroundMountTabIds={
-                backgroundMountTabIdsByWorktreeRef.current.get(workspace.id) ?? null
-              }
-              hasPendingBackgroundMounts={hasPendingBackgroundMounts(
-                backgroundMountTabIdsByWorktreeRef.current.get(workspace.id) ?? null
-              )}
-              activationDeferredMountTabIds={selectParkedEquivalentMountTabIds(
-                activationDeferredMountTabIdsByWorktreeRef.current.get(workspace.id),
-                startupTerminalTabHold,
-                workspace.id
-              )}
-            />
-          )
-        })}
+      {mountedSurfaces.map((workspace) => {
+        const layout = getEffectiveLayoutForWorktree(workspace.id)
+        if (!layout) {
+          return null
+        }
+        const column = columnIds ? columnIds.indexOf(workspace.id) : -1
+        const isVisible =
+          activeView === 'terminal' && (workspace.id === renderedActiveWorktreeId || column !== -1)
+        const shouldMeasureHiddenWorktree =
+          !isVisible && measurableBackgroundWorktreeIdsRef.current.has(workspace.id)
+        const shouldColdParkTerminalPanes =
+          !isVisible &&
+          !shouldMeasureHiddenWorktree &&
+          effectiveParkedTerminalWorktreeIds.has(workspace.id)
+        return (
+          <WorktreeSplitSurface
+            key={`tab-groups-${workspace.id}`}
+            placementClassName={SIDE_BY_SIDE_SURFACE_PLACEMENT[column] ?? 'inset-0'}
+            worktreeId={workspace.id}
+            worktreePath={workspace.path}
+            layout={layout}
+            focusedGroupId={activeGroupIdByWorktree[workspace.id]}
+            isVisible={isVisible}
+            shouldMeasureHiddenWorktree={shouldMeasureHiddenWorktree}
+            prewarmStage={
+              shouldMeasureHiddenWorktree
+                ? (prewarmLeasesRef.current.get(workspace.id) ?? null)
+                : null
+            }
+            shouldColdParkTerminalPanes={shouldColdParkTerminalPanes}
+            isForceParked={forceParkedTerminalWorktreeIds.has(workspace.id)}
+            activityTerminalPortals={activityTerminalPortals}
+            backgroundMountTabIds={
+              backgroundMountTabIdsByWorktreeRef.current.get(workspace.id) ?? null
+            }
+            hasPendingBackgroundMounts={hasPendingBackgroundMounts(
+              backgroundMountTabIdsByWorktreeRef.current.get(workspace.id) ?? null
+            )}
+            activationDeferredMountTabIds={selectParkedEquivalentMountTabIds(
+              activationDeferredMountTabIdsByWorktreeRef.current.get(workspace.id),
+              startupTerminalTabHold,
+              workspace.id
+            )}
+          />
+        )
+      })}
       {columnIds?.map((id, column) => (
         <SideBySideColumnHeader
           key={`side-by-side-header-${id}`}
