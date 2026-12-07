@@ -1,8 +1,10 @@
-import { useMemo } from 'react'
 import { useAppStore } from '@/store'
 import type { AppState } from '@/store/types'
-import { useWorktreeMap } from '@/store/slices/worktrees/listing/use-worktree-catalog'
-import { selectFolderWorkspaces } from '@/store/workspaces/catalog/workspace-record-fields'
+import { getIndexedWorktreeMap } from '@/store/slices/worktrees/listing/worktree-catalog-index'
+import {
+  selectFolderWorkspaces,
+  selectWorktreesByRepo
+} from '@/store/workspaces/catalog/workspace-record-fields'
 import { selectKnownWorktreeById } from '@/store/workspaces/selection/known-worktree-selection'
 import { resolveWorktreeDisplayName } from '@/lib/workspace/display/worktree-default-display-name'
 import { getWorktreeVisitTimestamp } from '@/lib/workspace/activation/worktree-visit-recency'
@@ -32,39 +34,31 @@ export function useSideBySideWorkspaceName(workspaceId: string): string | null {
 }
 
 /** Recently visited workspaces that can open beside the active one, most recent first. */
-export function useSideBySideWorkspaceChoices(
-  activeWorkspaceId: string,
-  enabled: boolean
+export function collectSideBySideWorkspaceChoices(
+  state: AppState,
+  activeWorkspaceId: string
 ): SideBySideWorkspaceChoice[] {
-  const worktreesById = useWorktreeMap()
-  const folderWorkspaces = useAppStore((state) => selectFolderWorkspaces(state))
-  return useMemo(() => {
-    if (!enabled) {
-      return []
+  const visits = state.lastVisitedAtByWorktreeId
+  const ranked: (SideBySideWorkspaceChoice & { visitedAt: number })[] = []
+  for (const [id, worktree] of getIndexedWorktreeMap(selectWorktreesByRepo(state))) {
+    if (id === activeWorkspaceId || worktree.isArchived) {
+      continue
     }
-    // Read once per menu open: subscribing would re-render on every workspace visit.
-    const visits = useAppStore.getState().lastVisitedAtByWorktreeId
-    const ranked: (SideBySideWorkspaceChoice & { visitedAt: number })[] = []
-    for (const [id, worktree] of worktreesById) {
-      if (id === activeWorkspaceId || worktree.isArchived) {
-        continue
-      }
-      ranked.push({
-        id,
-        name: resolveWorktreeDisplayName(worktree),
-        visitedAt: getWorktreeVisitTimestamp(visits, worktree) ?? 0
-      })
+    ranked.push({
+      id,
+      name: resolveWorktreeDisplayName(worktree),
+      visitedAt: getWorktreeVisitTimestamp(visits, worktree) ?? 0
+    })
+  }
+  for (const folder of selectFolderWorkspaces(state)) {
+    const id = folderWorkspaceKey(folder.id)
+    if (id === activeWorkspaceId || folder.isArchived) {
+      continue
     }
-    for (const folder of folderWorkspaces) {
-      const id = folderWorkspaceKey(folder.id)
-      if (id === activeWorkspaceId || folder.isArchived) {
-        continue
-      }
-      ranked.push({ id, name: folder.name, visitedAt: visits[id] ?? folder.lastActivityAt })
-    }
-    return ranked
-      .sort((a, b) => b.visitedAt - a.visitedAt)
-      .slice(0, MAX_SIDE_BY_SIDE_CHOICES)
-      .map(({ id, name }) => ({ id, name }))
-  }, [activeWorkspaceId, enabled, folderWorkspaces, worktreesById])
+    ranked.push({ id, name: folder.name, visitedAt: visits[id] ?? folder.lastActivityAt })
+  }
+  return ranked
+    .sort((a, b) => b.visitedAt - a.visitedAt)
+    .slice(0, MAX_SIDE_BY_SIDE_CHOICES)
+    .map(({ id, name }) => ({ id, name }))
 }

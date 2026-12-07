@@ -13,7 +13,10 @@ import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store'
 import { openWorkspaceSideBySide } from '@/lib/workspace/side-by-side/side-by-side-actions'
 import { selectSideBySideCompanionId } from '@/lib/workspace/side-by-side/side-by-side-workspaces'
-import { useSideBySideWorkspaceChoices } from './use-side-by-side-workspaces'
+import {
+  collectSideBySideWorkspaceChoices,
+  type SideBySideWorkspaceChoice
+} from './use-side-by-side-workspaces'
 
 /** Chat header action: pick another workspace to show beside this one. */
 export function OpenSideBySideHeaderButton({
@@ -26,13 +29,23 @@ export function OpenSideBySideHeaderButton({
   const shown = useAppStore(
     (state) => state.activeWorktreeId === workspaceId && selectSideBySideCompanionId(state) === null
   )
-  const choices = useSideBySideWorkspaceChoices(workspaceId, open)
+  const [choices, setChoices] = useState<SideBySideWorkspaceChoice[]>([])
   if (!shown) {
     return null
   }
   const label = t('components.sideBySide.open', 'Open side by side')
   return (
-    <DropdownMenu open={open} onOpenChange={setOpen} modal={false}>
+    <DropdownMenu
+      open={open}
+      onOpenChange={(next) => {
+        // Snapshot on open: subscribing would re-render on every workspace visit.
+        if (next) {
+          setChoices(collectSideBySideWorkspaceChoices(useAppStore.getState(), workspaceId))
+        }
+        setOpen(next)
+      }}
+      modal={false}
+    >
       <Tooltip>
         <TooltipTrigger asChild>
           <DropdownMenuTrigger asChild>
