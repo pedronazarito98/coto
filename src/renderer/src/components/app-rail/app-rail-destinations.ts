@@ -2,7 +2,6 @@ import type { AppState } from '@/store/types'
 import { useAppStore } from '@/store/index'
 import {
   shouldShowArtifactsButton,
-  shouldShowSessionGridButton,
   shouldShowAutomationsButton,
   shouldShowHomeButton,
   shouldShowMobileButton,
@@ -23,7 +22,6 @@ const DESTINATION_VISIBLE: Record<
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
   artifacts: shouldShowArtifactsButton,
-  'session-grid': shouldShowSessionGridButton,
   skills: shouldShowSkillsButton,
   plugins: shouldShowPluginsRailPage,
   mobile: shouldShowMobileButton
@@ -36,7 +34,6 @@ const DESTINATION_SETTING: Record<
   | 'showTasksButton'
   | 'showAutomationsButton'
   | 'showArtifactsButton'
-  | 'showSessionGridButton'
   | 'showSkillsButton'
   | 'showPluginsButton'
   | 'showMobileButton'
@@ -45,7 +42,6 @@ const DESTINATION_SETTING: Record<
   tasks: 'showTasksButton',
   automations: 'showAutomationsButton',
   artifacts: 'showArtifactsButton',
-  'session-grid': 'showSessionGridButton',
   skills: 'showSkillsButton',
   plugins: 'showPluginsButton',
   mobile: 'showMobileButton'
@@ -61,7 +57,6 @@ const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> 
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),
   artifacts: (state) => state.openArtifactsPage(),
-  'session-grid': (state) => state.openSessionGridPage(),
   skills: (state) => state.openSkillsPage(),
   plugins: (state) => state.openPluginsPage(),
   mobile: (state) => state.openMobilePage()

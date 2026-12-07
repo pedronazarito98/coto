@@ -29,7 +29,8 @@ export const WorktreeSplitSurface = React.memo(function WorktreeSplitSurface({
   activityTerminalPortals,
   backgroundMountTabIds,
   hasPendingBackgroundMounts,
-  activationDeferredMountTabIds
+  activationDeferredMountTabIds,
+  placementClassName = 'inset-0'
 }: {
   worktreeId: string
   worktreePath: string
@@ -46,6 +47,8 @@ export const WorktreeSplitSurface = React.memo(function WorktreeSplitSurface({
   /** A restriction admission still has tabs to warm; a drained one no longer holds hidden overlays unmounted. */
   hasPendingBackgroundMounts: boolean
   activationDeferredMountTabIds: ReadonlySet<string> | null
+  /** Where the surface sits in the workbench: the whole area, or one side-by-side column. */
+  placementClassName?: string
 }): React.JSX.Element {
   const browserPageIds = useWorktreeBrowserPageIds(worktreeId)
   const needsBrowserGuestPaint = useBrowserGuestPaintRetention(browserPageIds)
@@ -72,13 +75,9 @@ export const WorktreeSplitSurface = React.memo(function WorktreeSplitSurface({
 
   return (
     <div
-      className={
-        isVisible
-          ? 'absolute inset-0 flex'
-          : shouldKeepPaintable
-            ? 'absolute inset-0 flex opacity-0 pointer-events-none'
-            : 'absolute inset-0 hidden'
-      }
+      className={`absolute ${placementClassName} ${
+        isVisible ? 'flex' : shouldKeepPaintable ? 'flex opacity-0 pointer-events-none' : 'hidden'
+      }`}
       inert={!isVisible}
       aria-hidden={!isVisible}
       data-workspace-surface-id={worktreeId}

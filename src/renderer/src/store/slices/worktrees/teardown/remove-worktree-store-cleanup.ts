@@ -5,6 +5,7 @@ import { forgetDiffCommentFailureOwners } from '../../diff-comments/diff-comment
 import type { ExecutionHostId } from '../../../../../../shared/execution-host/execution-host'
 import type { WorktreeSliceSet } from '../listing/worktree-slice-types'
 import { removeDeleteStatesForWorktreeIds } from './worktree-delete-state'
+import { dropRemovedSideBySideWorkspaces } from '@/lib/workspace/side-by-side/side-by-side-workspaces'
 import { removeWorktreeVisitEntries } from '@/lib/workspace/activation/worktree-visit-recency'
 import { forgetAmbiguousOwnerWarnings } from '@/lib/workspace/ownership/ambiguous-owner-warning'
 import { omitRecordKeys } from './record-key-omission'
@@ -99,6 +100,10 @@ export function applyRemoveWorktreeSuccessState(
         s.defaultTerminalTabsAppliedByWorktreeId
       ),
       activeWorktreeId: removedActiveWorktree ? null : s.activeWorktreeId,
+      sideBySideWorkspaceIds: dropRemovedSideBySideWorkspaces(
+        s.sideBySideWorkspaceIds,
+        (id) => id === worktreeId
+      ),
       activeWorkspaceExecutionHostId: removedActiveWorktree
         ? null
         : s.activeWorkspaceExecutionHostId,

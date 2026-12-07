@@ -1,14 +1,5 @@
 import React from 'react'
-import {
-  BookOpen,
-  CalendarClock,
-  EyeOff,
-  Files,
-  House,
-  LayoutGrid,
-  Search,
-  Smartphone
-} from 'lucide-react'
+import { BookOpen, CalendarClock, EyeOff, Files, House, Search, Smartphone } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -44,12 +35,6 @@ export function shouldShowArtifactsButton(
   settings: Partial<Pick<GlobalSettings, 'showArtifactsButton'>> | null | undefined
 ): boolean {
   return settings?.showArtifactsButton === true
-}
-
-export function shouldShowSessionGridButton(
-  settings: Partial<Pick<GlobalSettings, 'showSessionGridButton'>> | null | undefined
-): boolean {
-  return settings?.showSessionGridButton !== false
 }
 
 export function shouldShowHomeButton(
@@ -91,7 +76,6 @@ const SidebarNav = React.memo(function SidebarNav() {
   const openMobilePage = useAppStore((s) => s.openMobilePage)
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
-  const openSessionGridPage = useAppStore((s) => s.openSessionGridPage)
   const openHomePage = useAppStore((s) => s.openHomePage)
   const openModal = useAppStore((s) => s.openModal)
   const updateSettings = useAppStore((s) => s.updateSettings)
@@ -101,7 +85,6 @@ const SidebarNav = React.memo(function SidebarNav() {
   const showMobileButton = useAppStore((s) => shouldShowMobileButton(s.settings))
   const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
   const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
-  const showSessionGridButton = useAppStore((s) => shouldShowSessionGridButton(s.settings))
   const showHomeButton = useAppStore((s) => shouldShowHomeButton(s.settings))
   const automationsActive = activeView === 'automations'
   // With the experimental rail on, Tasks, Automations, Artifacts, Skills and Orca Mobile live on the rail instead.
@@ -125,9 +108,6 @@ const SidebarNav = React.memo(function SidebarNav() {
   }, [updateSettings])
   const hideHomeButton = React.useCallback(() => {
     void updateSettings({ showHomeButton: false })
-  }, [updateSettings])
-  const hideSessionGridButton = React.useCallback(() => {
-    void updateSettings({ showSessionGridButton: false })
   }, [updateSettings])
 
   return (
@@ -190,15 +170,6 @@ const SidebarNav = React.memo(function SidebarNav() {
           active={artifactsActive}
           onOpen={openArtifactsPage}
           onHide={hideArtifactsButton}
-        />
-      ) : null}
-      {showSessionGridButton && !appRailVisible ? (
-        <SidebarPageNavButton
-          icon={LayoutGrid}
-          label={t('auto.components.sidebar.SidebarNav.sessionGrid', 'Side by side')}
-          active={activeView === 'session-grid'}
-          onOpen={openSessionGridPage}
-          onHide={hideSessionGridButton}
         />
       ) : null}
       {showSkillsButton && !appRailVisible ? (

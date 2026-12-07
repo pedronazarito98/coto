@@ -13993,7 +13993,6 @@
           "d599269755": "Ocultar da barra lateral",
           "artifacts": "Artefatos",
           "skills": "Skills",
-          "sessionGrid": "Lado a lado",
           "home": "Início"
         },
         "AddRepoHostSelector": {
@@ -22296,12 +22295,6 @@
         "startFailedShort": "O agente não iniciou.",
         "commandNotRunnableShort": "O comando nas Configurações não iniciou o agente."
       },
-      "sessionGrid": {
-        "title": "Lado a lado",
-        "hint": "Escolha até {{count}} sessões para acompanhar ao mesmo tempo",
-        "noAgents": "Nenhum agente rodando. Inicie um em qualquer espaço de trabalho e ele aparece aqui.",
-        "empty": "Escolha sessões à esquerda para acompanhá-las lado a lado. Você pode digitar em cada uma."
-      },
       "home": {
         "state": {
           "attention": "Esperando você",
@@ -25947,6 +25940,11 @@
         "sentNotesStillListed": "Notas enviadas, mas ainda estão na lista.",
         "removeSentNotes": "Remover"
       }
+    },
+    "sideBySide": {
+      "open": "Abrir lado a lado",
+      "closeColumn": "Fechar coluna",
+      "noOtherWorkspaces": "Nenhum outro espaço de trabalho"
     }
   },
   "csv": {

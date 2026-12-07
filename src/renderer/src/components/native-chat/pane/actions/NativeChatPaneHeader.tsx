@@ -17,6 +17,7 @@ import { isHostedBotChatTab } from '../../../../../../shared/bots/bot-home-tab'
 import { hostlessChatsAreLocal } from '@/lib/workspace/ownership/recorded-workspace-owner'
 import { useBotHomeRuleApplies } from '@/lib/bot-host-status'
 import { NativeChatSettingsButton } from '../../appearance/NativeChatSettingsButton'
+import { OpenSideBySideHeaderButton } from '../../../side-by-side/OpenSideBySideHeaderButton'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
 import type { NativeChatHandOff } from './use-native-chat-hand-off'
 
@@ -147,6 +148,7 @@ export function NativeChatPaneHeader({
             </span>
           </TooltipContent>
         </Tooltip>
+        {onBotPage ? null : <OpenSideBySideHeaderButton workspaceId={worktreeId} />}
         <NativeChatSettingsButton />
       </div>
     </div>

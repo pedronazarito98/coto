@@ -9,7 +9,7 @@ import {
 } from '../../../../../../shared/execution-host/execution-host'
 import type { Tab, TabGroup } from '../../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { useAppStore } from '@/store'
-import { createNativeChatSurfaceEntriesSelector } from './NativeChatSurfaceHost'
+import { createNativeChatSurfaceEntriesSelector } from './native-chat-surface-entries'
 
 type AppStoreState = ReturnType<typeof useAppStore.getState>
 

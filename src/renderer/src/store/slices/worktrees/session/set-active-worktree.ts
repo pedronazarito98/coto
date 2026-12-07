@@ -24,6 +24,7 @@ import {
   pendingActivationTerminalPrepCancels,
   shouldDeferActivationTerminalPrep
 } from './activation-terminal-prep'
+import { followActiveWorkspaceIntoSideBySide } from '@/lib/workspace/side-by-side/side-by-side-workspaces'
 import type { WorktreeSlice } from '../worktree-slice-contract'
 import type { WorktreeSliceGet, WorktreeSliceSet } from '../listing/worktree-slice-types'
 
@@ -158,6 +159,11 @@ export function createSetActiveWorktree(
         activeWorkspaceKey: nextActiveWorkspaceKey,
         activeWorkspaceExecutionHostId: executionHostId ?? null,
         activePendingCreationId: null,
+        sideBySideWorkspaceIds: followActiveWorkspaceIntoSideBySide(
+          s.sideBySideWorkspaceIds,
+          s.activeWorktreeId,
+          worktreeId
+        ),
         activeFileId,
         activeBrowserTabId,
         activeTabType,

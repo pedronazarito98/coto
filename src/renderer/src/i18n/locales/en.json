@@ -8029,7 +8029,6 @@
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
           "skills": "Skills",
-          "sessionGrid": "Side by side",
           "home": "Home"
         },
         "SidebarRepositoryFilterSection": {
@@ -21319,12 +21318,6 @@
         "wslDistro": "WSL distro",
         "wslDistroHint": "A Linux distro on this PC"
       },
-      "sessionGrid": {
-        "title": "Side by side",
-        "hint": "Pick up to {{count}} sessions to watch at once",
-        "noAgents": "No agents running. Start one in any workspace and it shows up here.",
-        "empty": "Choose sessions on the left to follow them side by side. You can type into each one."
-      },
       "home": {
         "state": {
           "attention": "Waiting for you",
@@ -25042,6 +25035,11 @@
         "sentNotesStillListed": "Notes sent, but they're still in the list.",
         "removeSentNotes": "Remove"
       }
+    },
+    "sideBySide": {
+      "open": "Open side by side",
+      "closeColumn": "Close column",
+      "noOtherWorkspaces": "No other workspaces"
     }
   },
   "dashboardPopout": {

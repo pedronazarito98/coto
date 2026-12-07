@@ -16,7 +16,6 @@ const RIGHT_SIDEBAR_SUPPRESSED_VIEWS = new Set<ActiveView>([
   'artifacts',
   'mobile',
   'plugins',
-  'session-grid',
   'home'
 ])
 

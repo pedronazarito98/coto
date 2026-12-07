@@ -5,6 +5,8 @@ import { appendAutomationsPageEntry } from './automations-page-history'
 
 export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
+    sideBySideWorkspaceIds: null,
+    setSideBySideWorkspaceIds: (ids) => set({ sideBySideWorkspaceIds: ids }),
     openActivityPage: () => {
       set((state) => ({
         activeView: 'activity',
@@ -154,18 +156,6 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
     closePluginsPage: () =>
       set((state) => ({
         activeView: state.previousViewBeforePlugins
-      })),
-    openSessionGridPage: () =>
-      set((state) => ({
-        activeView: 'session-grid',
-        previousViewBeforeSessionGrid:
-          state.activeView === 'session-grid'
-            ? state.previousViewBeforeSessionGrid
-            : state.activeView
-      })),
-    closeSessionGridPage: () =>
-      set((state) => ({
-        activeView: state.previousViewBeforeSessionGrid
       })),
     openHomePage: () =>
       set((state) => ({

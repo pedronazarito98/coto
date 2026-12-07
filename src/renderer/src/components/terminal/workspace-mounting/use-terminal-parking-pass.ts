@@ -32,6 +32,7 @@ export function useTerminalParkingPass(controller: TerminalParkingFoundation): v
     setEvictionExemptTerminalTabIds,
     setForceParkedTerminalWorktreeIds,
     setParkedTerminalWorktreeIds,
+    sideBySideCompanionWorktreeId,
     tabsByWorktree,
     terminalParkingEnabled,
     terminalProviderSnapshotCapabilityRevision,
@@ -63,13 +64,18 @@ export function useTerminalParkingPass(controller: TerminalParkingFoundation): v
     if (previous) {
       if (
         previous.activeView !== activeView ||
-        previous.renderedActiveWorktreeId !== renderedActiveWorktreeId
+        previous.renderedActiveWorktreeId !== renderedActiveWorktreeId ||
+        previous.sideBySideCompanionWorktreeId !== sideBySideCompanionWorktreeId
       ) {
-        if (previous.renderedActiveWorktreeId) {
-          dirty.add(previous.renderedActiveWorktreeId)
-        }
-        if (renderedActiveWorktreeId) {
-          dirty.add(renderedActiveWorktreeId)
+        for (const id of [
+          previous.renderedActiveWorktreeId,
+          renderedActiveWorktreeId,
+          previous.sideBySideCompanionWorktreeId,
+          sideBySideCompanionWorktreeId
+        ]) {
+          if (id) {
+            dirty.add(id)
+          }
         }
       }
       if (previous.activityTerminalPortals !== activityTerminalPortals) {
@@ -293,6 +299,7 @@ export function useTerminalParkingPass(controller: TerminalParkingFoundation): v
     setEvictionExemptTerminalTabIds,
     setForceParkedTerminalWorktreeIds,
     setParkedTerminalWorktreeIds,
+    sideBySideCompanionWorktreeId,
     tabsByWorktree,
     terminalParkingEnabled,
     terminalProviderSnapshotCapabilityRevision,
