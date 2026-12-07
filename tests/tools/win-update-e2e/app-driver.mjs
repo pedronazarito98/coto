@@ -14,6 +14,7 @@ const NEW_WORKSPACE_BUTTON = { role: 'button', name: 'New workspace' }
 const SORTABLE_TAB = '[data-testid="sortable-tab"]'
 // Target :visible because hidden duplicate panes must not receive focus or measurements.
 const TERMINAL_SURFACE_VISIBLE = '[data-terminal-tab-id]:visible'
+const ACTIVE_WORKSPACE_ROW = '[data-worktree-id][aria-current="page"]:visible'
 const XTERM_CONTAINER_VISIBLE = '.xterm:visible'
 const XTERM_INPUT = '.xterm-helper-textarea'
 const RESTRICTED_E2E_ENV_KEYS = new Set([
@@ -198,6 +199,15 @@ export async function ensureTerminal(page, { allowCreate = true, timeoutMs = 60_
   // Dismiss late feature tips without Escape so restored terminal receives no unsolicited keystroke.
   await dismissKnownOverlays(page)
   const visibleTerminal = page.locator(TERMINAL_SURFACE_VISIBLE).first()
+  // The app opens on Home; the restored workspace is still the active row, so open it rather than create one.
+  const activeWorkspace = page.locator(ACTIVE_WORKSPACE_ROW).first()
+  if (
+    !(await visibleTerminal.isVisible().catch(() => false)) &&
+    (await activeWorkspace.isVisible().catch(() => false))
+  ) {
+    await activeWorkspace.click()
+    await visibleTerminal.waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {})
+  }
   if (await visibleTerminal.isVisible().catch(() => false)) {
     await waitForTerminalReady(page, timeoutMs)
     return
