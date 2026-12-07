@@ -1,4 +1,4 @@
-import { useEffect, useMemo } from 'react'
+import { useMemo } from 'react'
 import { Plus } from 'lucide-react'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
 import { cn } from '@/lib/class-names'
@@ -13,6 +13,7 @@ import { HomeNeedsYou, HomeSessions } from './HomeSessionCards'
 import { HomeDaySection } from './HomeDaySection'
 import { HomePullRequestsCard } from './HomePullRequestsCard'
 import { HomeUsageCard } from './HomeUsageCard'
+import { SetupPreflightNotices } from '../onboarding/landing/SetupPreflightNotices'
 
 function greeting(hour: number, t: Translate): string {
   if (hour < 12) {
@@ -70,7 +71,6 @@ function HomeGreeting({
 
 export default function HomePage(): React.JSX.Element {
   const t = useTranslate()
-  const closePage = useAppStore((s) => s.closeHomePage)
   const snapshot = useLiveDashboardSnapshot()
   const cards = useMemo(
     () => [...snapshot.cards].sort((a, b) => b.stateChangedAt - a.stateChangedAt),
@@ -80,37 +80,14 @@ export default function HomePage(): React.JSX.Element {
   const others = cards.filter((card) => homeSessionState(card) !== 'attention')
   const working = cards.filter((card) => homeSessionState(card) === 'working').length
 
-  useEffect(() => {
-    function onKeyDown(event: KeyboardEvent): void {
-      const target = event.target
-      if (
-        event.key !== 'Escape' ||
-        event.defaultPrevented ||
-        (target instanceof HTMLElement && target.closest('[role="dialog"]'))
-      ) {
-        return
-      }
-      event.preventDefault()
-      closePage()
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [closePage])
-
   return (
     <RailPage as="main" tabIndex={-1} className="outline-none">
-      <RailPageHeader
-        title={t('auto.components.sidebar.SidebarNav.home', 'Home')}
-        close={{
-          label: t('auto.components.home.close', 'Close Home'),
-          tooltip: t('auto.components.home.close', 'Close Home'),
-          onClose: closePage
-        }}
-      />
+      <RailPageHeader title={t('auto.components.sidebar.SidebarNav.home', 'Home')} />
       <RailPageScroll className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex w-full max-w-[76rem] flex-col gap-8 px-(--rail-page-gutter) py-8 @min-[64rem]/rail-page:flex-row">
           <div className="flex min-w-0 flex-1 flex-col gap-8">
             <HomeGreeting working={working} waiting={attention.length} />
+            <SetupPreflightNotices />
             <HomeNeedsYou cards={attention} />
             <HomeSessions cards={others} />
             <HomeDaySection cards={cards} />
