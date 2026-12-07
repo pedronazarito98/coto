@@ -5,7 +5,6 @@ import {
   CalendarClock,
   Files,
   House,
-  Layers,
   LayoutGrid,
   List,
   Smartphone
@@ -55,8 +54,9 @@ export function AppRail({
   style?: React.CSSProperties
 }): React.JSX.Element {
   const t = useTranslate()
-  const { workspacesActive, activityActive, listShowsWorkspaces, activityInbox } =
-    decodeRailListState(useAppStore(selectRailListState))
+  const { activityActive, listShowsWorkspaces, activityInbox } = decodeRailListState(
+    useAppStore(selectRailListState)
+  )
   const settingsActive = useAppStore((s) => s.activeView === 'settings')
   const shownDestinationsKey = useAppStore(selectShownRailDestinationsKey)
   const currentDestination = useAppStore(selectCurrentRailDestination)
@@ -105,7 +105,7 @@ export function AppRail({
   )
   // Hidden destinations are left out before partitioning; hidden is never folded.
   const shownDestinations = shownRailDestinationsFromKey(shownDestinationsKey)
-  // Activity (when Activity Center is on) is fixed under Workspaces and never folds, so it takes one slot before partitioning.
+  // Activity (when Activity Center is on) is fixed at the top and never folds, so it takes one slot before partitioning.
   const partition = partitionAppRail(
     shownDestinations.length,
     activityInbox ? Math.max(0, capacity - 1) : capacity
@@ -115,7 +115,6 @@ export function AppRail({
   const destinationActive = (id: AppRailDestinationId): boolean => id === currentDestination
 
   const renderedItems: AppRailItemId[] = [
-    'workspaces',
     ...(activityInbox ? (['activity'] as const) : []),
     ...railDestinations,
     partition.more ? 'more' : 'customize',
@@ -123,17 +122,15 @@ export function AppRail({
   ]
   const shownCurrentDestination =
     currentDestination && shownDestinations.includes(currentDestination) ? currentDestination : null
-  const activeItem: AppRailItemId | null = workspacesActive
-    ? 'workspaces'
-    : activityActive
-      ? 'activity'
-      : shownCurrentDestination
-        ? railDestinations.includes(shownCurrentDestination)
-          ? shownCurrentDestination
-          : 'more'
-        : settingsActive
-          ? 'account'
-          : null
+  const activeItem: AppRailItemId | null = activityActive
+    ? 'activity'
+    : shownCurrentDestination
+      ? railDestinations.includes(shownCurrentDestination)
+        ? shownCurrentDestination
+        : 'more'
+      : settingsActive
+        ? 'account'
+        : null
   const [lastFocusedItem, setLastFocusedItem] = useState<AppRailItemId | null>(null)
   const tabStopItem =
     lastFocusedItem && renderedItems.includes(lastFocusedItem)
@@ -201,7 +198,6 @@ export function AppRail({
   const navigationLabel = t('appRail.navigationLabel', 'App navigation')
   // The toolbar inside the landmark gets its own name so screen readers don't hear "App navigation" twice.
   const toolsLabel = t('appRail.toolsLabel', 'App tools')
-  const workspacesLabel = t('appRail.workspaces', 'Workspaces')
   // The list rows' labels and icons, so the rail reads the same.
   const destinationLabel = (id: AppRailDestinationId): string => {
     switch (id) {
@@ -315,29 +311,6 @@ export function AppRail({
         onFocus={handleFocus}
       >
         <div className="flex flex-col items-center gap-2.5">
-          <RailItem tooltip={workspacesLabel}>
-            <AppRailButton
-              itemId="workspaces"
-              icon={
-                <Layers
-                  size={APP_RAIL_ICON_SIZE}
-                  strokeWidth={APP_RAIL_ICON_STROKE_WIDTH}
-                  aria-hidden
-                />
-              }
-              label={workspacesLabel}
-              active={workspacesActive}
-              // Expansion describes only the content actually in the list column.
-              aria-expanded={listShowsWorkspaces ? listVisible : undefined}
-              aria-controls={
-                listShowsWorkspaces && listRegionPresent ? WORKSPACE_LIST_REGION_ID : undefined
-              }
-              tabStop={tabStopItem === 'workspaces'}
-              onClick={() =>
-                navigateFromRail(() => activateListRailItem(useAppStore, 'workspaces'))
-              }
-            />
-          </RailItem>
           {activityInbox ? (
             <ActivityRailButton
               active={activityActive}

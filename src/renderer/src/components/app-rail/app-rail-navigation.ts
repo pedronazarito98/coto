@@ -104,13 +104,17 @@ export function isListRailItemActive(
 }
 
 /**
- * Re-clicking an active list item (Workspaces or Activity) toggles the list; from anywhere else it returns to the
- * list showing that body and never collapses it.
+ * Re-clicking an active Workspaces toggles the list and re-clicking Activity goes back to the workspace list (the
+ * rail has no Workspaces button); from anywhere else it returns to the list showing that body, never collapsed.
  */
 export function activateListRailItem(store: RailNavigationStore, item: ListRailItemId): void {
   const { getState } = store
   if (isListRailItemActive(getState(), item)) {
-    getState().toggleSidebar()
+    if (item === 'activity') {
+      getState().setSidebarBody('workspaces')
+    } else {
+      getState().toggleSidebar()
+    }
     return
   }
   returnToTerminalView(store)
