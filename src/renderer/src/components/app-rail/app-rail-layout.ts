@@ -17,7 +17,7 @@ export function selectAppRailWidth(state: AppRailSettingsState): number {
   return selectAppRailVisible(state) ? APP_RAIL_WIDTH : 0
 }
 
-/** Pages that live on the rail below Workspaces, in this order. With the rail on, each fills the page and hides the list. */
+/** Pages that live on the rail below Workspaces, in this order. With the rail on, each but Home fills the page and hides the list. */
 export const APP_RAIL_DESTINATION_IDS = [
   'home',
   'tasks',
@@ -32,10 +32,15 @@ export type AppRailDestinationId = (typeof APP_RAIL_DESTINATION_IDS)[number]
 
 type AppRailPageState = AppRailSettingsState & Pick<UISlice, 'activeView'>
 
-/** A rail destination is open with the rail on: the page fills the width and the workspace list body collapses. */
+/**
+ * A rail destination is open with the rail on: the page fills the width and the workspace list body collapses.
+ * Home is the root page, so the list stays beside it the way it does beside a workspace.
+ */
 export function selectRailPageHidesWorkspaceList(state: AppRailPageState): boolean {
   return (
-    selectAppRailVisible(state) && APP_RAIL_DESTINATION_IDS.some((id) => id === state.activeView)
+    selectAppRailVisible(state) &&
+    state.activeView !== 'home' &&
+    APP_RAIL_DESTINATION_IDS.some((id) => id === state.activeView)
   )
 }
 

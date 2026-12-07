@@ -66,7 +66,8 @@ afterEach(() => {
 })
 
 it('on a rail page the list commands return to Workspaces with the list showing before acting', () => {
-  for (const id of APP_RAIL_DESTINATION_IDS) {
+  // Home keeps the list beside it, so its list commands act in place.
+  for (const id of APP_RAIL_DESTINATION_IDS.filter((page) => page !== 'home')) {
     for (const savedOpen of [true, false]) {
       setUp(true, savedOpen)
       OPEN_PAGE[id](useAppStore.getState())
