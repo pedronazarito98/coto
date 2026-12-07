@@ -1,13 +1,9 @@
 import { useMemo } from 'react'
-import { Plus } from 'lucide-react'
 import { useIntlLocale, useTranslate, type Translate } from '@/i18n/use-translate'
-import { cn } from '@/lib/class-names'
-import { useAppStore } from '@/store'
 import { useNow } from '@/lib/window-activity/use-now'
 import { RailPage, RailPageScroll } from '@/components/rail-page/RailPage'
 import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
 import { useLiveDashboardSnapshot } from '../dashboard/snapshot/useLiveDashboardSnapshot'
-import { HOME_CARD_CLASS } from './home-card'
 import { homeSessionState } from './home-session-state'
 import { HomeNeedsYou, HomeSessions } from './HomeSessionCards'
 import { HomeDaySection } from './HomeDaySection'
@@ -34,7 +30,6 @@ function HomeGreeting({
 }): React.JSX.Element {
   const t = useTranslate()
   const intlLocale = useIntlLocale()
-  const openModal = useAppStore((s) => s.openModal)
   const now = new Date(useNow(60_000))
   const date = new Intl.DateTimeFormat(intlLocale, {
     weekday: 'long',
@@ -42,29 +37,16 @@ function HomeGreeting({
     month: 'long'
   }).format(now)
   return (
-    <div className="flex flex-col gap-4">
-      <div className="flex flex-col gap-1">
-        <h2 className="text-2xl font-semibold tracking-tight">{greeting(now.getHours(), t)}</h2>
-        <p className="text-[13px] text-muted-foreground first-letter:uppercase">
-          {date} ·{' '}
-          {t(
-            'auto.components.home.summary',
-            '{{working}} in progress · {{waiting}} waiting for you',
-            { working, waiting }
-          )}
-        </p>
-      </div>
-      <button
-        type="button"
-        onClick={() => openModal('new-workspace-composer', { telemetrySource: 'unknown' })}
-        className={cn(
-          HOME_CARD_CLASS,
-          'flex h-12 items-center gap-3 px-4 text-left text-sm text-muted-foreground shadow-xs transition-colors hover:bg-accent/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+    <div className="flex flex-col gap-1">
+      <h2 className="text-2xl font-semibold tracking-tight">{greeting(now.getHours(), t)}</h2>
+      <p className="text-[13px] text-muted-foreground first-letter:uppercase">
+        {date} ·{' '}
+        {t(
+          'auto.components.home.summary',
+          '{{working}} in progress · {{waiting}} waiting for you',
+          { working, waiting }
         )}
-      >
-        <Plus className="size-4 shrink-0" aria-hidden />
-        {t('auto.components.home.startSession', 'Start a session…')}
-      </button>
+      </p>
     </div>
   )
 }

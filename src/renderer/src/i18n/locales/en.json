@@ -21361,7 +21361,6 @@
         "goodAfternoon": "Good afternoon",
         "goodEvening": "Good evening",
         "summary": "{{working}} in progress · {{waiting}} waiting for you",
-        "startSession": "Start a session…",
         "pullRequestsFailed": "Couldn’t load pull requests.",
         "retry": "Retry",
         "noPullRequestsPartial": "No open pull requests found. Some repositories didn’t respond.",
