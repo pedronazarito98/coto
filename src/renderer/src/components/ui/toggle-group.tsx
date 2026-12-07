@@ -13,6 +13,7 @@ type ToggleGroupVariantProps = Omit<VariantProps<typeof toggleVariants>, 'varian
     | 'segmented-card'
     | 'segmented-pill'
     | 'underline'
+    | 'chip'
 }
 
 const ToggleGroupContext = React.createContext<
@@ -55,6 +56,7 @@ function ToggleGroup({
         'group/toggle-group flex w-fit items-center gap-[--spacing(var(--gap))] rounded-md data-[spacing=default]:data-[variant=outline]:shadow-xs',
         variant === 'segmented-card' && 'grid w-full grid-cols-2 rounded-md bg-muted p-0.5',
         variant === 'segmented-pill' && 'shrink-0 bg-foreground/7 p-0.5',
+        variant === 'chip' && 'flex-wrap',
         // A rail page's view row: flush tabs sharing the toolbar's bottom hairline.
         variant === 'underline' && 'h-full shrink-0 items-stretch gap-4.5 rounded-none',
         className
@@ -87,7 +89,8 @@ function ToggleGroupItem({
           variant:
             selectedVariant === 'segmented-card' ||
             selectedVariant === 'segmented-pill' ||
-            selectedVariant === 'underline'
+            selectedVariant === 'underline' ||
+            selectedVariant === 'chip'
               ? 'default'
               : selectedVariant,
           size: context.size || size
@@ -102,6 +105,9 @@ function ToggleGroupItem({
         selectedVariant === 'segmented-pill' &&
           'h-5 rounded-sm border-0 bg-transparent px-2 text-xs font-normal text-muted-foreground shadow-none hover:bg-transparent hover:text-foreground data-[state=on]:bg-card data-[state=on]:text-card-foreground data-[state=on]:inset-ring-1 data-[state=on]:inset-ring-foreground/12',
         selectedVariant === 'underline' && RAIL_UNDERLINE_ITEM_CLASS,
+        // Filled pills for a type filter row; the active one takes the primary fill.
+        selectedVariant === 'chip' &&
+          'h-6 rounded-full border-0 bg-muted px-2.5 text-xs font-normal text-foreground/80 shadow-none hover:bg-accent hover:text-foreground data-[state=on]:bg-primary data-[state=on]:text-primary-foreground',
         className
       )}
       {...props}

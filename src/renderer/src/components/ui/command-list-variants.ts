@@ -35,7 +35,7 @@ export const commandItemVariants = cva('', {
     shape: {
       default: '',
       'palette-row':
-        'group mx-0.5 flex cursor-pointer items-center gap-3 rounded-lg border border-transparent px-3 py-2.5 text-left transition-[background-color,border-color,box-shadow] data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-foreground'
+        'group flex min-h-9 cursor-pointer items-center gap-2.5 rounded-lg border border-transparent px-2.5 py-2 text-left transition-[background-color,border-color,box-shadow] data-[selected=true]:border-border data-[selected=true]:bg-accent data-[selected=true]:text-foreground'
     },
     emphasis: { default: '', pinned: 'bg-muted/35' }
   },

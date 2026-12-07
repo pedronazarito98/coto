@@ -11,6 +11,7 @@ import { getWorktreePaletteCreateActionState } from '@/lib/workspace/search/work
 import type { CmdJActiveGroupSnapshot } from '@/components/cmd-j/quick-action-context'
 import type { WorkspaceVisibleTabType } from '../../../../../shared/workspace-layout/tab-groups/tab-types'
 import type { PaletteItem } from '../worktree-jump-palette-model'
+import type { PaletteKind } from '@/components/cmd-j/palette-kind-filter'
 
 export function useWorktreeJumpPaletteLocalState({
   createLookupGuard,
@@ -56,6 +57,7 @@ export function useWorktreeJumpPaletteLocalState({
   // Create is armed by an explicit keyboard/pointer move, except for task URLs.
   const selectionMovedByUserRef = useRef(false)
   const digitShortcutItemsRef = useRef<readonly PaletteItem[]>([])
+  const [kind, setKind] = useState<PaletteKind>('all')
   const [filter, setFilter] = useState<PaletteFilterState>(() =>
     buildPaletteFilterFromSidebarScope(sidebarScope)
   )
@@ -85,6 +87,7 @@ export function useWorktreeJumpPaletteLocalState({
     setExpandedSectionCaps({})
     if (visibilityChanged && visible) {
       setFilter(buildPaletteFilterFromSidebarScope(sidebarScope))
+      setKind('all')
       setScope('all')
       setScopeHeldQuery('')
     }
@@ -110,6 +113,8 @@ export function useWorktreeJumpPaletteLocalState({
     digitShortcutItemsRef,
     filter,
     setFilter,
+    kind,
+    setKind,
     dialogElement,
     setDialogElement,
     previousWorktreeIdRef,

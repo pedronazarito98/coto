@@ -142,7 +142,7 @@ export function PaletteOpenTabPrimaryLine({
       <span
         data-slot="palette-open-tab-title"
         className={cn(
-          'truncate text-[14px] font-semibold tracking-[-0.01em] text-foreground',
+          'truncate text-[13px] font-medium text-foreground',
           showSecondary ? 'max-w-[62%] shrink-0' : 'min-w-0'
         )}
       >
@@ -239,7 +239,7 @@ export function PaletteLocationChip({
     <span
       data-slot="palette-location-chip"
       className={cn(
-        'inline-flex min-w-0 max-w-[260px] items-center gap-1.5 overflow-hidden rounded-md border border-border bg-muted px-2 py-1 text-[11px] font-semibold leading-none text-foreground',
+        'inline-flex min-w-0 max-w-[220px] items-center gap-1.5 overflow-hidden text-[12px] leading-none text-muted-foreground',
         className
       )}
     >

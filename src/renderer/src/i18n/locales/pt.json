@@ -20723,7 +20723,6 @@
         "75499e01d9": "Fechar",
         "66b5a67bee": "Esc",
         "45def60329": "Abrir",
-        "f65d992a11": "Enter",
         "c5081f2814": "Worktree Atual",
         "52404f8096": "Aba Atual",
         "739bda980c": "primária",
@@ -20765,7 +20764,8 @@
         "itemsAvailable_one": "{{count}} item disponível.",
         "itemsAvailable_other": "{{count}} itens disponíveis.",
         "itemsAvailable_many": "{{count}} itens disponíveis.",
-        "createActionAvailable": "Ação de criar worktree disponível."
+        "createActionAvailable": "Ação de criar worktree disponível.",
+        "filterByType": "Filtrar por tipo"
       },
       "floating": {
         "terminal": {
@@ -22353,6 +22353,15 @@
           "nothingDone": "Nada registrado.",
           "more": "+{{count}} a mais"
         }
+      },
+      "PaletteKindChips": {
+        "all": "Tudo",
+        "sessions": "Sessões",
+        "worktrees": "Worktrees",
+        "files": "Arquivos",
+        "tasks": "PRs e issues",
+        "actions": "Ações",
+        "label": "Filtrar por tipo"
       }
     },
     "startup": {
