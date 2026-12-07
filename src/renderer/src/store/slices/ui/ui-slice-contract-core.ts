@@ -1,3 +1,4 @@
+import type { SideBySideWorkspacePair } from '@/lib/workspace/side-by-side/side-by-side-workspaces'
 import type {
   AgentSubjectRead,
   AgentSubjectReadIntent
@@ -195,6 +196,9 @@ export type UISliceCore = {
   previousViewBeforeHome: Exclude<UiViewHistory, 'home'>
   previousViewBeforeArtifacts: Exclude<UiViewHistory, 'artifacts'>
   setActiveView: (view: UISliceCore['activeView']) => void
+  /** Transient: two workspaces shown side by side, in column order. Not persisted. */
+  sideBySideWorkspaceIds: SideBySideWorkspacePair | null
+  setSideBySideWorkspaceIds: (ids: SideBySideWorkspacePair | null) => void
   taskPageData: TaskPageData
   taskResumeState: TaskResumeState | undefined
   setTaskResumeState: (updates: Partial<TaskResumeState>) => void

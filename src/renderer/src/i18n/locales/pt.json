@@ -25940,6 +25940,11 @@
         "sentNotesStillListed": "Notas enviadas, mas ainda estão na lista.",
         "removeSentNotes": "Remover"
       }
+    },
+    "sideBySide": {
+      "open": "Abrir lado a lado",
+      "closeColumn": "Fechar coluna",
+      "noOtherWorkspaces": "Nenhum outro espaço de trabalho"
     }
   },
   "csv": {

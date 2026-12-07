@@ -5,6 +5,8 @@ import { appendAutomationsPageEntry } from './automations-page-history'
 
 export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<UISlice> {
   return {
+    sideBySideWorkspaceIds: null,
+    setSideBySideWorkspaceIds: (ids) => set({ sideBySideWorkspaceIds: ids }),
     openActivityPage: () => {
       set((state) => ({
         activeView: 'activity',
