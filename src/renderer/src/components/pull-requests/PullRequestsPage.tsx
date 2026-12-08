@@ -46,7 +46,9 @@ function useCloseOnEscape(close: () => void): void {
         event.key !== 'Escape' ||
         event.defaultPrevented ||
         (target instanceof HTMLElement &&
-          (target.closest('[role="dialog"], [role="menu"]') || target.matches('input, textarea')))
+          // A search with text clears it first; an empty one lets Escape close the page.
+          (target.closest('[role="dialog"], [role="menu"]') ||
+            target.dataset.escapeClearsValue === 'true'))
       ) {
         return
       }
