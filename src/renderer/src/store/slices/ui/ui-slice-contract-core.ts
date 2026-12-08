@@ -143,6 +143,7 @@ export type UiViewHistory =
   | 'skills'
   | 'plugins'
   | 'home'
+  | 'agent-map'
   | 'artifacts'
 
 export type DiffNotesSendMenuOpenRequest = {
@@ -192,6 +193,9 @@ export type UISliceCore = {
   previousViewBeforeSkills: Exclude<UiViewHistory, 'skills'>
   previousViewBeforePlugins: Exclude<UiViewHistory, 'plugins'>
   previousViewBeforeHome: Exclude<UiViewHistory, 'home'>
+  previousViewBeforeAgentMap: Exclude<UiViewHistory, 'agent-map'>
+  /** Project the agent map shows; null follows the active workspace's project. */
+  agentMapRepoId: string | null
   previousViewBeforeArtifacts: Exclude<UiViewHistory, 'artifacts'>
   setActiveView: (view: UISliceCore['activeView']) => void
   /** Transient: two workspaces shown side by side, in column order. Not persisted. */
@@ -255,6 +259,8 @@ export type UISliceCore = {
   closePluginsPage: () => void
   openHomePage: () => void
   closeHomePage: () => void
+  openAgentMapPage: (repoId?: string) => void
+  closeAgentMapPage: () => void
   setNewWorkspaceDraft: (draft: NonNullable<UISliceCore['newWorkspaceDraft']>) => void
   clearNewWorkspaceDraft: () => void
   pendingRevealWorktree: PendingSidebarWorktreeReveal | null

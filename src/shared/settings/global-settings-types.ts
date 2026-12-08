@@ -257,6 +257,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   showArtifactsButton?: boolean
   /** Only toggles the sidebar shortcut to the Home overview page. */
   showHomeButton?: boolean
+  /** Only toggles the sidebar shortcut to the project agent map. */
+  showAgentMapButton?: boolean
   /** Only toggles the sidebar shortcut; Skills stay reachable from Settings. */
   showSkillsButton?: boolean
   /** Pinned workspaces show in one sidebar location by default; opt in to also show them in their natural groups. */

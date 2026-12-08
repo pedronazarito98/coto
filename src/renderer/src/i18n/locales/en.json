@@ -8018,7 +8018,8 @@
           "d599269755": "Hide from sidebar",
           "artifacts": "Artifacts",
           "skills": "Skills",
-          "home": "Home"
+          "home": "Home",
+          "agentMap": "Agent map"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",
@@ -21034,6 +21035,42 @@
         "tasks": "PRs & issues",
         "actions": "Actions",
         "label": "Filter by type"
+      },
+      "agentMap": {
+        "bornFrom": "Branched from",
+        "branch": "Branch",
+        "child": "child",
+        "close": "Close agent map",
+        "createdBy": "Created by {{parent}}",
+        "folder": "folder",
+        "folderTitle": "Folder",
+        "hint": "Each colored area is a worktree; child worktrees sit inside their parent.",
+        "host": "Host",
+        "lastMessage": "Last message",
+        "main": "main checkout",
+        "name": "Name",
+        "newWorktree": "New worktree",
+        "noProject": "No project",
+        "noSessions": "no sessions",
+        "openActive": "Open active side by side",
+        "openSession": "Open session",
+        "pickProject": "Choose project",
+        "pickSession": "Select a session on the map to see it here.",
+        "pullRequest": "PR #{{number}}",
+        "question": "Question",
+        "review": "Review",
+        "selectedSession": "Selected session",
+        "sessionCount_one": "{{count}} session",
+        "sessionCount_other": "{{count}} sessions",
+        "sideBySide": "Side by side",
+        "started": "Started",
+        "subagentCount_one": "{{count}} subagent",
+        "subagentCount_other": "{{count}} subagents",
+        "subagents": "Subagents",
+        "worktree": "worktree",
+        "worktreeCount_one": "{{count}} worktree",
+        "worktreeCount_other": "{{count}} worktrees",
+        "worktreeTitle": "Worktree"
       }
     },
     "i18n": {

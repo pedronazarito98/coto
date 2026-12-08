@@ -13,6 +13,7 @@ import { createAppCommandHandlers, type AppShortcutState } from './app-command-h
 
 const OPEN_PAGE: Record<(typeof APP_RAIL_DESTINATION_IDS)[number], (s: AppState) => void> = {
   home: (s) => s.openHomePage(),
+  'agent-map': (s) => s.openAgentMapPage(),
   tasks: (s) => s.openTaskPage(),
   automations: (s) => s.openAutomationsPage(),
   artifacts: (s) => s.openArtifactsPage(),

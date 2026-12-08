@@ -157,6 +157,17 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforeHome
       })),
+    openAgentMapPage: (repoId) =>
+      set((state) => ({
+        activeView: 'agent-map',
+        agentMapRepoId: repoId ?? state.agentMapRepoId,
+        previousViewBeforeAgentMap:
+          state.activeView === 'agent-map' ? state.previousViewBeforeAgentMap : state.activeView
+      })),
+    closeAgentMapPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforeAgentMap
+      })),
     setNewWorkspaceDraft: (draft) => set({ newWorkspaceDraft: draft }),
     clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })
   }
