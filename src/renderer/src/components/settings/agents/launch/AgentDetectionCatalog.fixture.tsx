@@ -127,6 +127,8 @@ function AgentLists({ short = false }: { short?: boolean }): React.JSX.Element {
           <div className="mx-auto max-w-[720px] space-y-8">
             <h2 className="text-xl font-semibold">Agents</h2>
             <AgentDetectionCatalog
+              defaultsGroup={null}
+              defaultAgent={null}
               detectedAgents={shown.filter((agent) => installed.has(agent.id))}
               undetectedAgents={shown.filter((agent) => !installed.has(agent.id))}
               detectionPending={false}

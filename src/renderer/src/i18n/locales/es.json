@@ -1298,7 +1298,6 @@
         "worktrees": "Worktrees de otras herramientas"
       },
       "folder": {
-        "oneFolder": "Una carpeta",
         "perProject": "Una carpeta por proyecto"
       },
       "search": {
@@ -1364,11 +1363,7 @@
       },
       "worktrees": {
         "addFolder": "Agregar carpeta…",
-        "customRules": "Reglas personalizadas",
-        "cancelAdd": "Cancelar",
-        "hidden": "Todos ocultos",
-        "description": "Claude Code, GSD y otras ubicaciones",
-        "shown": "Visibles de forma predeterminada"
+        "cancelAdd": "Cancelar"
       },
       "openIn": {
         "none": "No hay apps agregadas",

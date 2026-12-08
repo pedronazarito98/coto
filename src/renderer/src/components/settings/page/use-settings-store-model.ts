@@ -43,6 +43,7 @@ import {
 import { resolveSettingsHostScope } from '../host-scope/settings-host-scope'
 import { useSettingsHostNavigation } from '../host-scope/use-settings-host-navigation'
 import { defaultScopeHost } from '@/runtime/hosts/selection/default-creation-host'
+import { useAgentSettingsRequest } from '../agents/layout/use-agent-settings-request'
 import {
   blockRemovalForUnsavedFiles,
   projectRemovalTargets
@@ -67,6 +68,8 @@ export function useSettingsStoreModel() {
   const updateRepo = useAppStore((s) => s.updateRepo)
   const removeProject = useAppStore((s) => s.removeProject)
   const settingsNavigationTarget = useAppStore((s) => s.settingsNavigationTarget)
+  const [agentSettingsRequest, setAgentSettingsRequest] =
+    useAgentSettingsRequest(settingsNavigationTarget)
   const clearSettingsTarget = useAppStore((s) => s.clearSettingsTarget)
   const settingsProjectHostSelection = useAppStore((s) => s.settingsProjectHostSelection)
   const settingsProjectSetupSelection = useAppStore((s) => s.settingsProjectSetupSelection)
@@ -211,9 +214,12 @@ export function useSettingsStoreModel() {
   )
 
   return {
+    defaultScope,
     hookSettingsGroups,
     generalSubPage,
     setGeneralSubPage,
+    agentSettingsRequest,
+    setAgentSettingsRequest,
     mcpServerSubPage,
     setMcpServerSubPage,
     settings,

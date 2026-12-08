@@ -1686,16 +1686,11 @@
         }
       },
       "folder": {
-        "perProject": "Proje başına klasör",
-        "oneFolder": "Tek klasör"
+        "perProject": "Proje başına klasör"
       },
       "worktrees": {
         "addFolder": "Klasör ekle…",
-        "cancelAdd": "İptal",
-        "customRules": "Özel kurallar",
-        "shown": "Varsayılan olarak gösterilir",
-        "hidden": "Tümü gizli",
-        "description": "Claude Code, GSD ve diğer konumlar"
+        "cancelAdd": "İptal"
       },
       "tabs": {
         "title": "Sekmeler"

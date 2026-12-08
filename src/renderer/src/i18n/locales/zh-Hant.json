@@ -2125,7 +2125,6 @@
         "worktrees": "來自其他工具的工作樹"
       },
       "folder": {
-        "oneFolder": "單一資料夾",
         "perProject": "每個專案一個資料夾"
       },
       "search": {
@@ -2191,11 +2190,7 @@
       },
       "worktrees": {
         "addFolder": "新增資料夾…",
-        "customRules": "自訂規則",
-        "cancelAdd": "取消",
-        "hidden": "全部隱藏",
-        "description": "Claude Code、GSD 與其他位置",
-        "shown": "預設顯示"
+        "cancelAdd": "取消"
       },
       "openIn": {
         "none": "尚未新增應用程式",

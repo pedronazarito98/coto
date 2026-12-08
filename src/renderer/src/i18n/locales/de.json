@@ -1397,7 +1397,6 @@
         "worktrees": "Worktrees aus anderen Tools"
       },
       "folder": {
-        "oneFolder": "Ein Ordner",
         "perProject": "Ordner pro Projekt"
       },
       "search": {
@@ -1463,11 +1462,7 @@
       },
       "worktrees": {
         "addFolder": "Ordner hinzufügen…",
-        "customRules": "Benutzerdefinierte Regeln",
-        "cancelAdd": "Abbrechen",
-        "hidden": "Alle ausgeblendet",
-        "description": "Claude Code, GSD und andere Speicherorte",
-        "shown": "Standardmäßig angezeigt"
+        "cancelAdd": "Abbrechen"
       },
       "openIn": {
         "none": "Keine Apps hinzugefügt",

@@ -1,18 +1,15 @@
 import type React from 'react'
 import { useEffect, useRef } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { useAppStore } from '../../../store/index'
 import { CliSection } from '../cli/install/CliSection'
 import { GeneralEditorSettingsSection } from '../editor/GeneralEditorSettingsSection'
 import { GeneralAutoSaveSetting } from '../editor/GeneralAutoSaveSetting'
 import { GeneralSupportStarAction } from './GeneralSupportSection'
 import { GeneralUpdateSettingsSection } from '../updates/GeneralUpdateSettingsSection'
-import {
-  GeneralWorkspaceSettingsSection,
-  useNestWorkspacesSetting
-} from './GeneralWorkspaceSettingsSection'
+import { GeneralWorkspaceSettingsSection } from './GeneralWorkspaceSettingsSection'
 import type { SettingsHostScope } from '../host-scope/settings-host-scope'
-import { LOCAL_SETTINGS_HOST_SCOPE } from '../host-scope/settings-host-scope'
 import {
   getGeneralCliSearchEntries,
   getGeneralNavigationSearchEntries,
@@ -27,7 +24,7 @@ import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
 import { useTranslate } from '@/i18n/use-translate'
 import { DefaultWindowsProjectRuntimeSetting } from './project-runtime/DefaultWindowsProjectRuntimeSetting'
-import { defaultScopeHost } from '@/runtime/hosts/selection/default-creation-host'
+import { useWorktreeVisibilityDefaultsSupport } from './use-worktree-visibility-defaults-support'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { GeneralConfirmationsSection } from './GeneralConfirmationsSection'
 import { GeneralSearchResults } from './GeneralSearchResults'
@@ -63,6 +60,8 @@ const EMPTY_WSL_DISTROS: string[] = []
 
 type GeneralPaneProps = {
   settings: GlobalSettings
+  /** The host new worktrees and their visibility defaults go to. */
+  defaultScope: RuntimeClientTarget
   updateSettings: (updates: Partial<GlobalSettings>) => void
   updateSettingsOrThrow?: (updates: Partial<GlobalSettings>) => void | Promise<void>
   fontSuggestions: string[]
@@ -100,16 +99,9 @@ function GeneralPaneView({
   const t = useTranslate()
   // This owner survives search presentation changes, but ends when its selected page is left.
   const openInDraft = useOpenInMenuDraft(props.settings.openInApplications)
-  const sourceRuntimeId = useAppStore(
-    (state) => state.worktreeVisibilitySourceDefaultsSupportedRuntimeEnvironmentId
+  const { defaultsSupported, sourceDefaultsSupported } = useWorktreeVisibilityDefaultsSupport(
+    props.defaultScope
   )
-  const defaultsRuntimeId = useAppStore(
-    (state) => state.worktreeVisibilityDefaultsSupportedRuntimeEnvironmentId
-  )
-  const target = defaultScopeHost(props.settings)
-  const defaultsSupported = target.kind === 'local' || target.environmentId === defaultsRuntimeId
-  const sourceDefaultsSupported =
-    defaultsSupported && (target.kind === 'local' || target.environmentId === sourceRuntimeId)
   if (query.trim() === '' && subPage) {
     return subPage === 'editor' ? (
       <GeneralEditorSettingsSection {...props} />
@@ -145,11 +137,9 @@ function GeneralRootSettings({
   wslSupportedPlatform,
   wslAvailable,
   wslCapabilitiesLoading,
-  wslDistros = EMPTY_WSL_DISTROS,
-  hostScope = LOCAL_SETTINGS_HOST_SCOPE
+  wslDistros = EMPTY_WSL_DISTROS
 }: GeneralPaneProps & { query: string; showNavigation: boolean }): React.JSX.Element {
   const t = useTranslate()
-  const nestWorkspaces = useNestWorkspacesSetting(hostScope, settings, updateSettings)
   const tabsEntries = getGeneralNavigationSearchEntries()
   const runtimeEntries = getGeneralProjectRuntimeSearchEntries()
   const showRuntime = shouldShowProjectRuntimeSection(wslSupportedPlatform, query, runtimeEntries)
@@ -157,15 +147,6 @@ function GeneralRootSettings({
     .filter((descriptor) => descriptor.page === null)
     .map(({ entry }) => entry)
   const aboutMatches = matchesSettingsSearch(query, getGeneralUpdatesCardSearchEntries())
-  const worktreeDefaults = settings.worktreeVisibilityDefaults
-  const visibilitySummary =
-    Object.keys(worktreeDefaults?.sourcePreferences?.builtIn ?? {}).length ||
-    Object.keys(worktreeDefaults?.sourcePreferences?.custom ?? {}).length ||
-    worktreeDefaults?.customSources?.length
-      ? t('settings.general.worktrees.customRules', 'Custom rules')
-      : worktreeDefaults?.external === 'show'
-        ? t('settings.general.worktrees.shown', 'Shown by default')
-        : t('settings.general.worktrees.hidden', 'All hidden')
   return (
     <>
       {matchesSettingsSearch(query, tabsEntries) ? (
@@ -216,25 +197,15 @@ function GeneralRootSettings({
           {showNavigation ? (
             <>
               <SettingsNavigationRow
-                title={getGeneralSubPageTitle('folder', t)}
-                description={settings.workspaceDir}
-                value={
-                  nestWorkspaces.setting.state !== 'ready'
-                    ? undefined
-                    : nestWorkspaces.setting.value
-                      ? t('settings.general.folder.perProject', 'Folder per project')
-                      : t('settings.general.folder.oneFolder', 'One folder')
-                }
-                onClick={() => onSelectSubPage('folder')}
-              />
-              <SettingsNavigationRow
-                title={getGeneralSubPageTitle('worktrees', t)}
+                title={t('auto.components.settings.worktrees.title', 'Worktrees')}
                 description={t(
-                  'settings.general.worktrees.description',
-                  'Claude Code, GSD and other locations'
+                  'auto.components.settings.worktrees.generalRowDescription',
+                  'Folder, branches, cleanup and worktrees from other tools'
                 )}
-                value={visibilitySummary}
-                onClick={() => onSelectSubPage('worktrees')}
+                value={settings.workspaceDir}
+                onClick={() =>
+                  useAppStore.getState().openSettingsTarget({ pane: 'worktrees', repoId: null })
+                }
               />
               <SettingsNavigationRow
                 title={getGeneralSubPageTitle('open-in', t)}

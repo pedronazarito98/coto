@@ -16,6 +16,7 @@ import type { Translate } from '@/i18n/use-translate'
 import { getSettingsHostServerName, type SettingsRenderContext } from './settings-render-context'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { WorkspaceCleanupSettingsPane } from '../workspace-cleanup/WorkspaceCleanupSettingsPane'
+import { WorktreesSettingsPane } from '../worktrees/WorktreesSettingsPane'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 
 export function renderOrcaAccountSettingsSection(
@@ -110,6 +111,7 @@ export function renderGeneralSettingsSection(
             interactions.contentScrollRef.current?.scrollTo({ top: 0 })
           }}
           settings={model.settings}
+          defaultScope={model.defaultScope}
           updateSettings={model.updateSettings}
           updateSettingsOrThrow={model.updateSettingsOrThrow}
           hostScope={model.settingsHostScope}
@@ -250,6 +252,36 @@ export function renderSessionHistorySettingsSection(
         <SessionHistorySettingsPane
           settings={model.settings}
           updateSettings={model.updateSettingsOrThrow}
+        />
+      ) : null}
+    </SettingsSection>
+  )
+}
+
+export function renderWorktreesSettingsSection(
+  context: SettingsRenderContext,
+  t: Translate = translate
+): React.JSX.Element {
+  const { model, navigation, view } = context
+  return (
+    <SettingsSection
+      id="worktrees"
+      title={t('auto.components.settings.worktrees.title', 'Worktrees')}
+      description={t(
+        'auto.components.settings.worktrees.description',
+        'Where new worktrees are created, how their branches start, and when they are cleaned up.'
+      )}
+      searchEntries={navigation.getSectionSearchEntries('worktrees')}
+    >
+      {view.isSectionMounted('worktrees') ? (
+        <WorktreesSettingsPane
+          settings={model.settings}
+          defaultScope={model.defaultScope}
+          updateSettings={model.updateSettings}
+          updateSettingsOrThrow={model.updateSettingsOrThrow}
+          displayedGitUsername={navigation.displayedGitUsername}
+          hostScope={model.settingsHostScope}
+          showCleanup={model.showDesktopOnlySettings}
         />
       ) : null}
     </SettingsSection>

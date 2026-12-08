@@ -690,7 +690,6 @@
         "worktrees": "他のツールのワークツリー"
       },
       "folder": {
-        "oneFolder": "1 つのフォルダー",
         "perProject": "プロジェクトごとのフォルダー"
       },
       "search": {
@@ -756,11 +755,7 @@
       },
       "worktrees": {
         "addFolder": "フォルダーを追加…",
-        "customRules": "カスタムルール",
-        "cancelAdd": "キャンセル",
-        "hidden": "すべて非表示",
-        "description": "Claude Code、GSD などの場所",
-        "shown": "デフォルトで表示"
+        "cancelAdd": "キャンセル"
       },
       "openIn": {
         "none": "追加されたアプリはありません",

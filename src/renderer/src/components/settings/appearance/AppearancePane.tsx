@@ -5,6 +5,9 @@ import type { GlobalSettings } from '../../../../../shared/settings/global-setti
 
 import { AppearanceInterfaceSection } from './AppearanceInterfaceSection'
 import { AppearanceWindowSidebarSection } from './AppearanceWindowSidebarSection'
+import { AppearanceColorModeTiles } from './themes/AppearanceColorModeTiles'
+import { BrowseThemesButton } from './themes/AppearanceThemeControl'
+import { AppearanceThemeSection } from './themes/AppearanceThemeSection'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch } from '../search/settings-search'
@@ -100,6 +103,9 @@ export function AppearancePane({
       cancelAnimationFrame(frameId)
     }
   }, [appearanceAccordionDeepLink, clearAppearanceAccordionDeepLink])
+  const colorModeTitle = t('auto.components.settings.appearanceColorMode.title', 'Color mode')
+  const themeTitle = t('auto.components.settings.AppearancePane.932ff1fbff', 'Theme')
+  const themeEntry = getThemeEntries()[0]
   const interfaceTitle = t('auto.components.settings.AppearancePane.interfaceTitle', 'Interface')
   const terminalTitle = t('auto.components.settings.AppearancePane.terminalTitle', 'Terminal')
   const windowSidebarTitle = t(
@@ -113,8 +119,6 @@ export function AppearancePane({
 
   const interfaceSearchEntries = [
     { title: interfaceTitle },
-    ...getThemeEntries(),
-    ...getCodeEditorThemeEntries(),
     ...getZoomEntries(),
     ...getTypographyEntries(),
     ...(SHOW_UI_LANGUAGE_SETTING ? getLanguageEntries() : []),
@@ -142,6 +146,15 @@ export function AppearancePane({
     ...(workspaceCardLayoutEntry ? [workspaceCardLayoutEntry] : [])
   ]
 
+  const colorModeMatches = matchesSettingsSearch(searchQuery, [
+    { title: colorModeTitle },
+    ...getThemeEntries()
+  ])
+  const themeMatches = matchesSettingsSearch(searchQuery, [
+    { title: themeTitle },
+    ...getThemeEntries(),
+    ...getCodeEditorThemeEntries()
+  ])
   const interfaceMatches = matchesSettingsSearch(searchQuery, interfaceSearchEntries)
   const terminalMatches = matchesSettingsSearch(searchQuery, terminalSearchEntries)
   const windowMatches = matchesSettingsSearch(searchQuery, windowSearchEntries)
@@ -155,12 +168,46 @@ export function AppearancePane({
 
   return (
     <>
+      {colorModeMatches ? (
+        <SettingsGroup title={colorModeTitle}>
+          <SearchableSetting
+            title={themeTitle}
+            description={themeEntry?.description}
+            keywords={themeEntry?.keywords ?? ['dark', 'light', 'system']}
+            forceVisible={matchesSettingsSearch(searchQuery, { title: colorModeTitle })}
+          >
+            <AppearanceColorModeTiles
+              label={colorModeTitle}
+              settings={settings}
+              updateSettings={updateSettings}
+              applyTheme={applyTheme}
+            />
+          </SearchableSetting>
+        </SettingsGroup>
+      ) : null}
+
+      {themeMatches ? (
+        <SettingsGroup
+          title={themeTitle}
+          description={t(
+            'auto.components.settings.appearanceColorMode.themeDescription',
+            'The colors each mode paints. Switching modes switches between them.'
+          )}
+          action={<BrowseThemesButton />}
+        >
+          <AppearanceThemeSection
+            settings={settings}
+            updateSettings={updateSettings}
+            forceVisiblePrimary={matchesSettingsSearch(searchQuery, { title: themeTitle })}
+          />
+        </SettingsGroup>
+      ) : null}
+
       {interfaceMatches ? (
         <SettingsGroup title={interfaceTitle}>
           <AppearanceInterfaceSection
             settings={settings}
             updateSettings={updateSettings}
-            applyTheme={applyTheme}
             fontSuggestions={fontSuggestions}
             onRequestFontSuggestions={onRequestFontSuggestions}
             isDesktopMac={isDesktopMac}

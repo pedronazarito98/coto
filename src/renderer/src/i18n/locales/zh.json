@@ -916,7 +916,6 @@
         "worktrees": "来自其他工具的工作树"
       },
       "folder": {
-        "oneFolder": "单一文件夹",
         "perProject": "按项目分文件夹"
       },
       "search": {
@@ -982,11 +981,7 @@
       },
       "worktrees": {
         "addFolder": "添加文件夹…",
-        "customRules": "自定义规则",
-        "cancelAdd": "取消",
-        "hidden": "全部隐藏",
-        "description": "Claude Code、GSD 及其他位置",
-        "shown": "默认显示"
+        "cancelAdd": "取消"
       },
       "openIn": {
         "none": "未添加应用",

@@ -11,6 +11,7 @@ import { OrcaLogoSettingsIcon } from '@/components/settings/page/orca-logo-setti
 import { getOrchestrationPaneSearchEntries } from '@/components/settings/orchestration/orchestration-search'
 import { getVoicePaneSearchEntries } from '@/components/settings/voice/voice-pane-search'
 import { getWorkspaceCleanupSettingsSearchEntries } from '@/components/settings/workspace-cleanup/workspace-cleanup-settings-search'
+import { getWorktreesSettingsSearchEntries } from '@/components/settings/worktrees/worktrees-settings-search'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
 import type { SettingsNavSection } from '@/components/settings/navigation/settings-navigation-types'
@@ -19,6 +20,7 @@ import {
   Bot,
   BrushCleaning,
   CircleUserRound,
+  GitBranch,
   Mic,
   MousePointerClick,
   Network,
@@ -196,6 +198,17 @@ export function buildSetupSettingsSections(
       ),
       icon: SlidersHorizontal,
       searchEntries: getGeneralPaneSearchEntries({ includeProjectRuntime: isLocalWindowsHost }),
+      group: 'setup'
+    },
+    {
+      id: 'worktrees',
+      title: t('auto.components.settings.worktrees.title', 'Worktrees'),
+      description: t(
+        'auto.components.settings.worktrees.description',
+        'Where new worktrees are created, how their branches start, and when they are cleaned up.'
+      ),
+      icon: GitBranch,
+      searchEntries: getWorktreesSettingsSearchEntries(),
       group: 'setup'
     },
     ...(showDesktopOnlySettings

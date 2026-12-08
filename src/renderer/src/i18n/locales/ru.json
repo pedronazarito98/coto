@@ -1954,7 +1954,6 @@
         "worktrees": "Рабочие деревья из других инструментов"
       },
       "folder": {
-        "oneFolder": "Одна папка",
         "perProject": "Папка для каждого проекта"
       },
       "search": {
@@ -2020,11 +2019,7 @@
       },
       "worktrees": {
         "addFolder": "Добавить папку…",
-        "customRules": "Свои правила",
-        "cancelAdd": "Отмена",
-        "hidden": "Все скрыты",
-        "description": "Claude Code, GSD и другие расположения",
-        "shown": "Показываются по умолчанию"
+        "cancelAdd": "Отмена"
       },
       "openIn": {
         "none": "Приложения не добавлены",
