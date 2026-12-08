@@ -4,11 +4,6 @@ import { MOBILE_MANAGED_SERVER_RPC_METHODS } from './runtime-rpc-mobile-host-upd
 /** Phone methods the relaying Mac always answers itself, even when the call names a server. */
 export const PAIRED_DESKTOP_METHODS = [
   // Device and pairing concerns of the phone's own pairing.
-  'mobileWeb.bundle.brotliRange',
-  'mobileWeb.bundle.chunk',
-  'mobileWeb.bundle.localeCatalog',
-  'mobileWeb.bundle.manifest',
-  'mobileWeb.bundle.range',
   'notifications.getMissedSince',
   'notifications.registerPush',
   'notifications.subscribe',
@@ -24,8 +19,6 @@ export const PAIRED_DESKTOP_METHODS = [
   'mobileRelay.hosts.list',
   'mobileRelay.hosts.worktrees',
   'mobileRelay.hosts.unwatchRows',
-  // The sidebar's Project grouping inputs, as the desktop window last published them.
-  'mobileRelay.projectSections',
   'speech.dictation.cancel',
   'speech.dictation.chunk',
   'speech.dictation.finish',

@@ -218,7 +218,6 @@ jobs:
           (async () => { await getIconsToolsetPath(); await linux.getFpmPath();
           await linux.getAppImageTools(toolsets.appimage, Arch.x64) })().catch((error) => { console.error(error); process.exit(1) })"
 
-  # Mobile verify restores this bundle on pull requests without saving.
   warm-mobile-bundle:
     if: github.event_name != 'pull_request'
     concurrency:

@@ -1,5 +1,5 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Blocks, BookOpen, CalendarClock, Files, House, List, Smartphone } from 'lucide-react'
+import { Blocks, BookOpen, CalendarClock, Files, House, List } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
@@ -204,8 +204,6 @@ export function AppRail({
         return t('auto.components.sidebar.SidebarNav.skills', 'Skills')
       case 'plugins':
         return t('auto.components.settings.PluginsSettingsSection.title', 'Plugins')
-      case 'mobile':
-        return t('auto.components.sidebar.SidebarNav.1b5c41caee', 'Coto Mobile')
     }
   }
   const destinationIcon = (
@@ -228,8 +226,6 @@ export function AppRail({
         return <BookOpen {...props} />
       case 'plugins':
         return <Blocks {...props} />
-      case 'mobile':
-        return <Smartphone {...props} />
     }
   }
   const shownDestinationSet = new Set<AppRailDestinationId>(shownDestinations)

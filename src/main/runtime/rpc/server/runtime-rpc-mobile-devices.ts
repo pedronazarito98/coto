@@ -1,7 +1,4 @@
-import type {
-  RelayDeviceBinding,
-  RelayRevokeOutboxItem
-} from '../../mobile-cloud-relay/pairing/relay-revoke-outbox'
+import type { RelayDeviceBinding, RelayRevokeOutboxItem } from './pairing/relay-revoke-outbox'
 import type { DeviceEntry, DeviceOrcaAccount, PairedDeviceTypist } from './pairing/device-entry'
 import type { DeviceSelfRpcContext } from '../core'
 import { pairedDeviceTypistOf } from './pairing/paired-device-typist'

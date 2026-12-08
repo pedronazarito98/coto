@@ -72,8 +72,6 @@ import {
   TERMINAL_PERSISTENCE_UNAVAILABLE_CODE,
   TERMINAL_PERSISTENCE_UNAVAILABLE_MESSAGE
 } from '../../../shared/remote-runtime/protocol/runtime-capability-degradation'
-import { MOBILE_WEB_BUNDLE_CAPABILITY } from '../../../shared/mobile-web-bundle/mobile-web-bundle-capability'
-import { hasValidBundledMobileWebBundle } from '../rpc/methods/mobile-delivery/bundled-mobile-web-bundle'
 import { runtimeTerminalDegradation } from '../terminal/launch/native-terminal-availability'
 import { isWindowsProcessStartTimeAvailable } from '../../windows/windows-process-table'
 import { WORKTREE_CREATE_MIN_RETENTION_MS } from '../workspaces/creation/worktree-create-idempotency'
@@ -134,7 +132,6 @@ export abstract class OrcaRuntimeWithGetStatus extends RuntimeWorkspaceChangeEve
     const hasRecipeVmWaker = Boolean(getRecipeVmWaker())
     const desktopBrowserBridge = isDesktopBrowserBridgeHostEnabled()
     const olderUnreadHost = process.env.ORCA_E2E_OLDER_UNREAD_HOST === '1'
-    const mobileWebBundle = hasValidBundledMobileWebBundle()
 
     const capabilitiesMask =
       (hasRenderer ? 1 : 0) |
@@ -158,8 +155,7 @@ export abstract class OrcaRuntimeWithGetStatus extends RuntimeWorkspaceChangeEve
       (hasManagedServer ? 1 << 18 : 0) |
       (hasRecipeVmWaker ? 1 << 19 : 0) |
       (desktopBrowserBridge ? 1 << 20 : 0) |
-      (olderUnreadHost ? 1 << 21 : 0) |
-      (mobileWebBundle ? 1 << 22 : 0)
+      (olderUnreadHost ? 1 << 21 : 0)
 
     let capabilities = this.cachedCapabilities
     if (capabilities === null || capabilitiesMask !== this.cachedCapabilitiesMask) {
@@ -237,10 +233,6 @@ export abstract class OrcaRuntimeWithGetStatus extends RuntimeWorkspaceChangeEve
         capabilities.push(DESKTOP_BROWSER_BRIDGE_RUNTIME_CAPABILITY)
       }
       capabilities.push(...darkSwitchRuntimeCapabilities())
-      // Dev/serve installs may lack or have a partial out/mobile-web; advertise only when manifest.json validates.
-      if (mobileWebBundle) {
-        capabilities.push(MOBILE_WEB_BUNDLE_CAPABILITY)
-      }
       Object.freeze(capabilities)
       this.cachedCapabilitiesMask = capabilitiesMask
       this.cachedCapabilities = capabilities

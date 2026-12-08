@@ -82,7 +82,7 @@ const connected: RuntimeHostDetails = {
 function stubActiveLinks(count: number | null): () => void {
   return () => {
     let activeCount = count
-    window.api.mobile.onDevicesChanged = (callback) => {
+    window.api.runtimePairing.onGrantsChanged = (callback) => {
       const listener = (event: Event): void => {
         if (
           event instanceof CustomEvent &&
@@ -95,7 +95,7 @@ function stubActiveLinks(count: number | null): () => void {
       window.addEventListener('fixture-runtime-grants-change', listener)
       return () => window.removeEventListener('fixture-runtime-grants-change', listener)
     }
-    window.api.mobile.listRuntimeAccessGrants = async () => {
+    window.api.runtimePairing.listAccessGrants = async () => {
       if (activeCount === null) {
         throw new Error('Fixture grant count unavailable')
       }

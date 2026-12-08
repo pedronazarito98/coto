@@ -14,6 +14,7 @@ const NEW_WORKSPACE_BUTTON = { role: 'button', name: 'New workspace' }
 const SORTABLE_TAB = '[data-testid="sortable-tab"]'
 // Target :visible because hidden duplicate panes must not receive focus or measurements.
 const TERMINAL_SURFACE_VISIBLE = '[data-terminal-tab-id]:visible'
+const ACTIVE_WORKSPACE_ROW = '[data-worktree-id][aria-current="page"]:visible'
 const XTERM_CONTAINER_VISIBLE = '.xterm:visible'
 const XTERM_INPUT = '.xterm-helper-textarea'
 const RESTRICTED_E2E_ENV_KEYS = new Set([
@@ -204,6 +205,7 @@ export async function ensureTerminal(page, { allowCreate = true, timeoutMs = 60_
   }
   if (!allowCreate) {
     // Restored-terminal timeout is restore failure, not an excuse to create.
+    await openRestoredWorkspaceFromHome(page, timeoutMs)
     await waitForTerminalReady(page, timeoutMs)
     return
   }
@@ -214,6 +216,23 @@ export async function ensureTerminal(page, { allowCreate = true, timeoutMs = 60_
   }
   await createWorkspaceFromSeededRepo(page, timeoutMs)
   await waitForTerminalReady(page, timeoutMs)
+}
+
+// The app opens on Home, so once restore lands open the still-active workspace; late tips can cover it meanwhile.
+async function openRestoredWorkspaceFromHome(page, timeoutMs) {
+  const deadline = Date.now() + timeoutMs
+  const visibleTerminal = page.locator(TERMINAL_SURFACE_VISIBLE).first()
+  const activeWorkspace = page.locator(ACTIVE_WORKSPACE_ROW).first()
+  while (Date.now() < deadline) {
+    if (await visibleTerminal.isVisible().catch(() => false)) {
+      return
+    }
+    await dismissKnownOverlays(page)
+    if (await activeWorkspace.isVisible().catch(() => false)) {
+      await activeWorkspace.click({ timeout: 3_000 }).catch(() => {})
+    }
+    await page.waitForTimeout(1_000)
+  }
 }
 
 // Use seeded-project composer’s Blank Terminal path so probes reach a shell rather than an agent/native folder dialog.

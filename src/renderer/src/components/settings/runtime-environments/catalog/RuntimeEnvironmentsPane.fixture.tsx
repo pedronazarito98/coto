@@ -135,14 +135,14 @@ function installApi(
       ? { ...baseManagedOrcad, listPendingMigrations: async () => [] }
       : undefined
   }
-  const mobile: typeof window.api.mobile = {
-    ...previousApi.mobile,
-    onDevicesChanged: () => () => {},
-    listRuntimeAccessGrants: async () => ({ grants: [] })
+  const runtimePairing: typeof window.api.runtimePairing = {
+    ...previousApi.runtimePairing,
+    onGrantsChanged: () => () => {},
+    listAccessGrants: async () => ({ grants: [] })
   }
   // The fixture bridge wraps every object read. The managed catalog depends on a stable API object.
   const nextApi: typeof window.api = Object.create(previousApi)
-  window.api = Object.assign(nextApi, { runtimeEnvironments, mobile })
+  window.api = Object.assign(nextApi, { runtimeEnvironments, runtimePairing })
   return () => {
     window.api = previousApi
     if (previousWeb) {
