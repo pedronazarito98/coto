@@ -5,6 +5,7 @@ import {
   shouldShowArtifactsButton,
   shouldShowAutomationsButton,
   shouldShowHomeButton,
+  shouldShowPullRequestsButton,
   shouldShowSkillsButton
 } from '@/components/sidebar/chrome/SidebarNav'
 import { navigateFromRail } from './app-rail-navigation'
@@ -19,6 +20,7 @@ const DESTINATION_VISIBLE: Record<
   (settings: AppState['settings']) => boolean
 > = {
   home: shouldShowHomeButton,
+  'pull-requests': shouldShowPullRequestsButton,
   'agent-map': shouldShowAgentMapButton,
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
@@ -31,6 +33,7 @@ const DESTINATION_VISIBLE: Record<
 const DESTINATION_SETTING: Record<
   AppRailDestinationId,
   | 'showHomeButton'
+  | 'showPullRequestsButton'
   | 'showAgentMapButton'
   | 'showTasksButton'
   | 'showAutomationsButton'
@@ -39,6 +42,7 @@ const DESTINATION_SETTING: Record<
   | 'showPluginsButton'
 > = {
   home: 'showHomeButton',
+  'pull-requests': 'showPullRequestsButton',
   'agent-map': 'showAgentMapButton',
   tasks: 'showTasksButton',
   automations: 'showAutomationsButton',
@@ -54,6 +58,7 @@ export function setRailDestinationShown(id: AppRailDestinationId, shown: boolean
 
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
   home: (state) => state.openHomePage(),
+  'pull-requests': (state) => state.openPullRequestsPage(),
   'agent-map': (state) => state.openAgentMapPage(),
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),

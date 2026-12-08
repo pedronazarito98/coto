@@ -143,6 +143,7 @@ export type UiViewHistory =
   | 'skills'
   | 'plugins'
   | 'home'
+  | 'pull-requests'
   | 'agent-map'
   | 'project-branches'
   | 'artifacts'
@@ -194,6 +195,7 @@ export type UISliceCore = {
   previousViewBeforeSkills: Exclude<UiViewHistory, 'skills'>
   previousViewBeforePlugins: Exclude<UiViewHistory, 'plugins'>
   previousViewBeforeHome: Exclude<UiViewHistory, 'home'>
+  previousViewBeforePullRequests: Exclude<UiViewHistory, 'pull-requests'>
   previousViewBeforeAgentMap: Exclude<UiViewHistory, 'agent-map' | 'project-branches'>
   /** Project the agent map shows; null follows the active workspace's project. */
   agentMapRepoId: string | null
@@ -263,6 +265,8 @@ export type UISliceCore = {
   closePluginsPage: () => void
   openHomePage: () => void
   closeHomePage: () => void
+  openPullRequestsPage: () => void
+  closePullRequestsPage: () => void
   openAgentMapPage: (repoId?: string) => void
   closeAgentMapPage: () => void
   openProjectBranchesPage: (repoId: string) => void

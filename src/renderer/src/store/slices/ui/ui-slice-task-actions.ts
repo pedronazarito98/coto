@@ -25,6 +25,7 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
     pendingSkillsSharedView: false,
     previousViewBeforePlugins: 'terminal',
     previousViewBeforeHome: 'terminal',
+    previousViewBeforePullRequests: 'terminal',
     previousViewBeforeAgentMap: 'terminal',
     agentMapRepoId: null,
     previousViewBeforeProjectBranches: 'terminal',

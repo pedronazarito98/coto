@@ -461,6 +461,11 @@
         "worktreeCount_one": "{{count}} worktree",
         "worktreeCount_other": "{{count}} worktrees"
       },
+      "pullRequests": {
+        "subagents": "{{count}} subagents",
+        "subagents_one": "{{count}} subagent",
+        "subagents_other": "{{count}} subagents"
+      },
       "repo": {
         "NestedRepoScanLimitNotice": {
           "folderLevels_one": "{{count}} folder level",

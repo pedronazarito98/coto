@@ -157,6 +157,18 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforeHome
       })),
+    openPullRequestsPage: () =>
+      set((state) => ({
+        activeView: 'pull-requests',
+        previousViewBeforePullRequests:
+          state.activeView === 'pull-requests'
+            ? state.previousViewBeforePullRequests
+            : state.activeView
+      })),
+    closePullRequestsPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforePullRequests
+      })),
     openAgentMapPage: (repoId) =>
       set((state) => ({
         activeView: 'agent-map',

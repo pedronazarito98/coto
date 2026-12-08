@@ -197,6 +197,7 @@ export function buildDefaultSettings(args: {
     orchestrationCoordinatorApprovalsEnabled: false,
     showArtifactsButton: true,
     showHomeButton: true,
+    showPullRequestsButton: true,
     showAgentMapButton: true,
     showSkillsButton: false,
     showPluginsButton: false,

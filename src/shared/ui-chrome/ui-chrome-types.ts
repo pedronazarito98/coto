@@ -134,6 +134,7 @@ export type TopLevelView =
   | 'skills'
   | 'plugins'
   | 'home'
+  | 'pull-requests'
   | 'agent-map'
   | 'project-branches'
   | 'artifacts'

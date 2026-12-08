@@ -13827,7 +13827,8 @@
           "artifacts": "Artefatos",
           "skills": "Skills",
           "home": "Início",
-          "agentMap": "Mapa de agentes"
+          "agentMap": "Mapa de agentes",
+          "pullRequests": "Pull requests"
         },
         "AddRepoHostSelector": {
           "host": "Host",
@@ -22090,6 +22091,66 @@
         "label": "Visualização do projeto",
         "map": "Mapa",
         "branches": "Branches"
+      },
+      "pullRequests": {
+        "assignedIssues": "Atribuídas a você",
+        "checks": {
+          "failed": "{{count}} com falha",
+          "title": "Checks"
+        },
+        "checksFailedToLoad": "Não foi possível carregar os checks.",
+        "checksOk": "{{count}} ok",
+        "checksRunning": "{{count}} rodando",
+        "checksSummaryFailed": "{{failed}} de {{total}} falharam",
+        "checksSummaryPassed": "{{passed}} de {{total}} passaram",
+        "close": "Fechar Pull requests",
+        "empty": "Nada por aqui.",
+        "emptyPartial": "Nada por aqui. Alguns repositórios não responderam.",
+        "failed": "Não foi possível acessar o GitHub.",
+        "filter": {
+          "mine": "Meus abertos",
+          "team": "Do time"
+        },
+        "filters": "Filtros",
+        "fixChecks": "Mandar a falha para o agente corrigir",
+        "group": {
+          "agents": "Agentes trabalhando",
+          "merged": "Merged esta semana",
+          "needsYou": "Precisa de você",
+          "open": "Em aberto",
+          "ready": "Prontos para merge"
+        },
+        "issues": "Issues",
+        "noReviewers": "nenhum revisor ainda",
+        "noSession": "Nenhuma sessão do Coto está ligada a este pull request.",
+        "openOnGitHub": "Abrir no GitHub",
+        "opened": "aberto {{when}}",
+        "openedBy": "aberto por {{author}}",
+        "preview": "Prévia do pull request",
+        "refresh": "Atualizar",
+        "review": "Review",
+        "reviewState": {
+          "awaiting": "Aguardando review",
+          "merged": "Merged"
+        },
+        "reviewRequestedFrom": "pedido a {{names}}",
+        "reviewedBy": "revisado por {{names}}",
+        "search": "Buscar pull requests",
+        "searchPlaceholder": "Título, branch ou label",
+        "session": "Sessão",
+        "sessionCard": "Sessão que abriu",
+        "sort": {
+          "created": "Criados",
+          "updated": "Atualizados"
+        },
+        "subagents": "{{count}} subagentes",
+        "subagents_one": "{{count}} subagente",
+        "subagents_other": "{{count}} subagentes",
+        "subagents_many": "{{count}} subagentes",
+        "updated": "atualizado {{when}}",
+        "updatedJustNow": "atualizado agora",
+        "prsTab": "PRs",
+        "github": "GitHub"
       }
     },
     "startup": {
