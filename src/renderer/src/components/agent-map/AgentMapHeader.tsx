@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { AgentStateDot, agentStateLabel } from '@/components/agent/status/AgentStateDot'
 import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
+import { ProjectViewSwitch } from '../project-views/ProjectViewSwitch'
 import type { AgentMapModel } from './agent-map-model'
 
 function ProjectPicker({
@@ -58,12 +59,14 @@ export function AgentMapHeader({
   model,
   projects,
   projectId,
+  canShowBranches,
   onProjectChange,
   onOpenActive
 }: {
   model: AgentMapModel
   projects: readonly DashboardFilterOption[]
   projectId: string | null
+  canShowBranches: boolean
   onProjectChange: (projectId: string) => void
   /** Null while fewer than two workspaces have a live session. */
   onOpenActive: (() => void) | null
@@ -106,15 +109,22 @@ export function AgentMapHeader({
         })
       ].join(' · ')}
       actions={
-        <Button
-          variant="outline"
-          size="toolbar"
-          disabled={!onOpenActive}
-          onClick={onOpenActive ?? undefined}
-        >
-          <Columns2 aria-hidden />
-          {t('auto.components.agentMap.openActive', 'Open active side by side')}
-        </Button>
+        <>
+          <ProjectViewSwitch
+            view="agent-map"
+            repoId={projectId}
+            canShowBranches={canShowBranches}
+          />
+          <Button
+            variant="outline"
+            size="toolbar"
+            disabled={!onOpenActive}
+            onClick={onOpenActive ?? undefined}
+          >
+            <Columns2 aria-hidden />
+            {t('auto.components.agentMap.openActive', 'Open active side by side')}
+          </Button>
+        </>
       }
     />
   )

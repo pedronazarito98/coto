@@ -144,6 +144,7 @@ export type UiViewHistory =
   | 'plugins'
   | 'home'
   | 'agent-map'
+  | 'project-branches'
   | 'artifacts'
 
 export type DiffNotesSendMenuOpenRequest = {
@@ -193,9 +194,12 @@ export type UISliceCore = {
   previousViewBeforeSkills: Exclude<UiViewHistory, 'skills'>
   previousViewBeforePlugins: Exclude<UiViewHistory, 'plugins'>
   previousViewBeforeHome: Exclude<UiViewHistory, 'home'>
-  previousViewBeforeAgentMap: Exclude<UiViewHistory, 'agent-map'>
+  previousViewBeforeAgentMap: Exclude<UiViewHistory, 'agent-map' | 'project-branches'>
   /** Project the agent map shows; null follows the active workspace's project. */
   agentMapRepoId: string | null
+  previousViewBeforeProjectBranches: Exclude<UiViewHistory, 'agent-map' | 'project-branches'>
+  /** Repo the Branches page shows; not persisted, so a restored Branches view falls back to terminal. */
+  projectBranchesRepoId: string | null
   previousViewBeforeArtifacts: Exclude<UiViewHistory, 'artifacts'>
   setActiveView: (view: UISliceCore['activeView']) => void
   /** Transient: two workspaces shown side by side, in column order. Not persisted. */
@@ -261,6 +265,8 @@ export type UISliceCore = {
   closeHomePage: () => void
   openAgentMapPage: (repoId?: string) => void
   closeAgentMapPage: () => void
+  openProjectBranchesPage: (repoId: string) => void
+  closeProjectBranchesPage: () => void
   setNewWorkspaceDraft: (draft: NonNullable<UISliceCore['newWorkspaceDraft']>) => void
   clearNewWorkspaceDraft: () => void
   pendingRevealWorktree: PendingSidebarWorktreeReveal | null

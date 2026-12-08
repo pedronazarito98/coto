@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import type { DashboardCard } from '../../../../shared/agent-status/presentation/dashboard-snapshot'
 import { useAppStore } from '@/store'
 import { useTranslate } from '@/i18n/use-translate'
-import { isFolderRepo } from '../../../../shared/repository/repo-kind'
+import { isFolderRepo, isGitRepoKind } from '../../../../shared/repository/repo-kind'
 import { RailPage } from '@/components/rail-page/RailPage'
 import { selectWorktreesByRepo } from '@/store/workspaces/catalog/workspace-record-fields'
 import { openHeaderCreateComposer } from '@/components/sidebar/worktree-list/rows/header-create-workspace-target'
@@ -147,6 +147,7 @@ export default function AgentMapPage(): React.JSX.Element {
         model={model}
         projects={projects}
         projectId={projectId}
+        canShowBranches={Boolean(repo && isGitRepoKind(repo))}
         onProjectChange={(id) => {
           setSelectedPaneKey(null)
           openAgentMapPage(id)

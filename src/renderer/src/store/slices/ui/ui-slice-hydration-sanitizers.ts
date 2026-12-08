@@ -145,6 +145,10 @@ export function sanitizeHydratedActiveView(
   if (value === 'plugins' && webClient) {
     return 'terminal'
   }
+  // Why: the Branches page's repo is not persisted, so there is nothing to restore it onto.
+  if (value === 'project-branches') {
+    return 'terminal'
+  }
   return value
 }
 

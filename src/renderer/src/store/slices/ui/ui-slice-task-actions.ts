@@ -27,6 +27,8 @@ export function createUiTaskActions(set: UISliceSet, get: UISliceGet): Partial<U
     previousViewBeforeHome: 'terminal',
     previousViewBeforeAgentMap: 'terminal',
     agentMapRepoId: null,
+    previousViewBeforeProjectBranches: 'terminal',
+    projectBranchesRepoId: null,
     previousViewBeforeArtifacts: 'terminal',
     setActiveView: (view) => set({ activeView: view }),
     taskPageData: {},
