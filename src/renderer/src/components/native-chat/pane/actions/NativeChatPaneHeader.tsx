@@ -20,6 +20,11 @@ import { NativeChatSettingsButton } from '../../appearance/NativeChatSettingsBut
 import { OpenSideBySideHeaderButton } from '../../../side-by-side/OpenSideBySideHeaderButton'
 import type { NativeChatStructuredViewProps } from '../../native-chat-view-types'
 import type { NativeChatHandOff } from './use-native-chat-hand-off'
+import { nativeChatHeaderButtonStyle } from './native-chat-header-button-chrome'
+import { NativeChatSessionTitle } from '../../session-view/NativeChatSessionTitle'
+import { NativeChatSessionStatusPill } from '../../session-view/NativeChatSessionStatusPill'
+import { NativeChatSessionPanelButton } from '../../session-view/NativeChatSessionPanelButton'
+import type { NativeChatSessionViewState } from '../../session-view/native-chat-session-view-types'
 
 const HEADER_STYLE: React.CSSProperties & Record<'--orca-pane-title-bg', string> = {
   '--orca-pane-title-bg': 'var(--chat-canvas)'
@@ -34,7 +39,8 @@ export function NativeChatPaneHeader({
   nativeChat,
   focused,
   colorScheme,
-  handOff
+  handOff,
+  session
 }: {
   tabId: string
   worktreeId: string
@@ -43,9 +49,11 @@ export function NativeChatPaneHeader({
   focused: boolean
   colorScheme: React.CSSProperties['colorScheme']
   handOff?: NativeChatHeaderHandOff
+  /** The live chat's state; without it the pane keeps the chromeless title strip. */
+  session?: NativeChatSessionViewState
 }): React.JSX.Element {
   const t = useTranslate()
-  const actions = useStructuredChatPaneActions(tabId, worktreeId, groupId)
+  const paneActions = useStructuredChatPaneActions(tabId, worktreeId, groupId)
   const tabHostId = useAppStore(
     (state) =>
       state.unifiedTabsByWorktree[worktreeId]?.find((entry) => entry.id === tabId)?.executionHostId
@@ -72,6 +80,110 @@ export function NativeChatPaneHeader({
     'Hand off to agent'
   )
   const homeBot = hostedChat && homeRule && bot?.chatSessionId === nativeChat.sessionId ? bot : null
+  // A bot's home chat keeps the chromeless strip its banner is drawn for.
+  const chrome = homeBot || !session ? 'overlay' : 'header'
+  const buttonStyle = nativeChatHeaderButtonStyle(chrome)
+  const agentActions = (
+    <>
+      {handOff && focused ? (
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button
+              type="button"
+              variant={buttonStyle.variant}
+              size={buttonStyle.size}
+              aria-label={handOffLabel}
+              disabled={handOff.disabled}
+              onClick={(event) => {
+                event.stopPropagation()
+                handOff.open()
+              }}
+            >
+              <MessageSquarePlus className={buttonStyle.iconClassName} />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent side="bottom" sideOffset={4}>
+            {handOffLabel}
+          </TooltipContent>
+        </Tooltip>
+      ) : null}
+      {!onBotPage && nativeChat.agent && agentForksConversations(nativeChat.agent) ? (
+        <NativeChatResumeInCliButton
+          tabId={tabId}
+          worktreeId={worktreeId}
+          nativeChat={nativeChat}
+          chrome={chrome}
+        />
+      ) : null}
+    </>
+  )
+  // Narrow panes drop these first: split and side by side live in menus too, and chat width has no room to act.
+  const layoutActions = (
+    <>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Button
+            type="button"
+            variant={buttonStyle.variant}
+            size={buttonStyle.size}
+            aria-label={split}
+            data-contextual-tour-target={focused ? 'chat-pane-split-target' : undefined}
+            onClick={(event) => {
+              event.stopPropagation()
+              paneActions.onSplitRight()
+            }}
+          >
+            <SquareSplitVertical className={buttonStyle.iconClassName} />
+          </Button>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" sideOffset={4}>
+          <span className="inline-flex items-center gap-1.5">
+            <span>
+              {split}
+              {splitShortcutCombos.length > 0 ? ': ' : null}
+            </span>
+            {splitShortcutCombos.map((shortcut, index) => (
+              <Fragment key={JSON.stringify([shortcut.keys, shortcut.doubleTap])}>
+                {index > 0 ? <span>{', '}</span> : null}
+                <ShortcutKeyCombo
+                  keys={shortcut.keys}
+                  doubleTap={shortcut.doubleTap}
+                  className="gap-0.5"
+                  keyCapClassName="min-w-0 border-background/30 bg-background/10 px-1 py-0 text-3xs text-background shadow-none"
+                  separatorClassName="mx-0 text-3xs text-background/70"
+                />
+              </Fragment>
+            ))}
+          </span>
+        </TooltipContent>
+      </Tooltip>
+      {onBotPage ? null : <OpenSideBySideHeaderButton workspaceId={worktreeId} chrome={chrome} />}
+      <NativeChatSettingsButton chrome={chrome} />
+    </>
+  )
+  if (chrome === 'header' && session) {
+    return (
+      <div
+        className="z-20 flex h-14 shrink-0 items-center gap-3 border-b border-border px-5 @max-lg:gap-2 @max-lg:px-3"
+        data-native-chat-session-header=""
+        data-active-pane={focused ? '' : undefined}
+      >
+        <NativeChatSessionTitle tabId={tabId} worktreeId={worktreeId} session={session} />
+        <div className="ml-auto flex shrink-0 items-center gap-1">
+          <NativeChatSessionStatusPill
+            isWorking={session.isWorking}
+            workingStartedAt={session.workingStartedAt}
+            waiting={session.waiting}
+          />
+          <div className="flex items-center">
+            {agentActions}
+            <div className="flex items-center @max-lg:hidden">{layoutActions}</div>
+          </div>
+          <NativeChatSessionPanelButton />
+        </div>
+      </div>
+    )
+  }
   return (
     <div
       className="pane-title-bar z-20"
@@ -82,74 +194,8 @@ export function NativeChatPaneHeader({
     >
       {homeBot ? <BotHomeBanner bot={homeBot} /> : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
-        {handOff && focused ? (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                type="button"
-                variant="pane-title"
-                size="icon-xs"
-                aria-label={handOffLabel}
-                disabled={handOff.disabled}
-                onClick={(event) => {
-                  event.stopPropagation()
-                  handOff.open()
-                }}
-              >
-                <MessageSquarePlus className="size-3" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent side="bottom" sideOffset={4}>
-              {handOffLabel}
-            </TooltipContent>
-          </Tooltip>
-        ) : null}
-        {!onBotPage && nativeChat.agent && agentForksConversations(nativeChat.agent) ? (
-          <NativeChatResumeInCliButton
-            tabId={tabId}
-            worktreeId={worktreeId}
-            nativeChat={nativeChat}
-          />
-        ) : null}
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="pane-title"
-              size="icon-xs"
-              aria-label={split}
-              data-contextual-tour-target={focused ? 'chat-pane-split-target' : undefined}
-              onClick={(event) => {
-                event.stopPropagation()
-                actions.onSplitRight()
-              }}
-            >
-              <SquareSplitVertical className="size-3" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" sideOffset={4}>
-            <span className="inline-flex items-center gap-1.5">
-              <span>
-                {split}
-                {splitShortcutCombos.length > 0 ? ': ' : null}
-              </span>
-              {splitShortcutCombos.map((shortcut, index) => (
-                <Fragment key={JSON.stringify([shortcut.keys, shortcut.doubleTap])}>
-                  {index > 0 ? <span>{', '}</span> : null}
-                  <ShortcutKeyCombo
-                    keys={shortcut.keys}
-                    doubleTap={shortcut.doubleTap}
-                    className="gap-0.5"
-                    keyCapClassName="min-w-0 border-background/30 bg-background/10 px-1 py-0 text-3xs text-background shadow-none"
-                    separatorClassName="mx-0 text-3xs text-background/70"
-                  />
-                </Fragment>
-              ))}
-            </span>
-          </TooltipContent>
-        </Tooltip>
-        {onBotPage ? null : <OpenSideBySideHeaderButton workspaceId={worktreeId} />}
-        <NativeChatSettingsButton />
+        {agentActions}
+        {layoutActions}
       </div>
     </div>
   )
@@ -168,7 +214,8 @@ export function nativeChatPaneHeader(
   >,
   worktreeId: string | null,
   colorScheme: React.CSSProperties['colorScheme'],
-  handOff?: NativeChatHandOff
+  handOff?: NativeChatHandOff,
+  session?: NativeChatSessionViewState
 ): React.JSX.Element | null {
   return view.isVisible && worktreeId && view.groupId && !view.contextMenuActions ? (
     <NativeChatPaneHeader
@@ -183,6 +230,7 @@ export function nativeChatPaneHeader(
           ? { open: handOff.open, disabled: handOff.preparing || handOff.dialog !== null }
           : undefined
       }
+      session={session}
     />
   ) : null
 }

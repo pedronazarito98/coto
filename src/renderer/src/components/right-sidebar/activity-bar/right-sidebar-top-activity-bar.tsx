@@ -50,7 +50,8 @@ export function RightSidebarTopActivityBar({
 }): React.JSX.Element {
   const contextPlugin = useActivityBarContextPlugin()
   const [contextMenuOpen, setContextMenuOpen] = useState(false)
-  const pillGap = topActivityLayout.visibleItems.some((item) => item.labeledTab) && 'gap-0.5'
+  // The tabs sit in one muted track, as a segmented control.
+  const pillGap = 'gap-0.5 rounded-lg bg-muted p-0.5'
   const tabs = (
     <SortableContext
       items={topActivityLayout.visibleItems.map((item) => item.id)}
