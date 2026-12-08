@@ -2479,7 +2479,6 @@
         "worktrees": "Worktrees de outras ferramentas"
       },
       "folder": {
-        "oneFolder": "Uma pasta",
         "perProject": "Pasta por projeto"
       },
       "search": {
@@ -2545,11 +2544,7 @@
       },
       "worktrees": {
         "addFolder": "Adicionar pasta…",
-        "customRules": "Regras personalizadas",
-        "cancelAdd": "Cancelar",
-        "hidden": "Todas ocultas",
-        "description": "Claude Code, GSD e outros locais",
-        "shown": "Exibidas por padrão"
+        "cancelAdd": "Cancelar"
       },
       "openIn": {
         "none": "Nenhum app adicionado",
@@ -11476,6 +11471,45 @@
           "off": "Desativado",
           "description": "Avança (fast-forward) o checkout na branch padrão a partir do upstream. O Coto pula o checkout se ele tiver alterações locais, arquivos não rastreados, commits locais, uma operação em andamento, alterações não salvas no editor ou um agente em execução.",
           "inherit": "Padrão"
+        },
+        "agentsLayout": {
+          "defaultBadge": "Padrão",
+          "check": "Verificar",
+          "newSessions": "Novas sessões",
+          "newSessionsDescription": "O comando, os argumentos e as permissões com que {{agent}} começa.",
+          "opensAs": "Abrir como",
+          "chatDescription": "Mensagens formatadas, etapas e prévias.",
+          "terminal": "Terminal",
+          "terminalDescription": "A CLI do próprio agente.",
+          "listLabel": "Agentes",
+          "allAgents": "Todos os agentes",
+          "allAgentsDetail": "Padrões, permissões e comportamento",
+          "installed": "Agentes instalados",
+          "addAgent": "Adicionar agente",
+          "statusOff": "Desligado",
+          "statusInstalled": "Instalado",
+          "statusChatOnly": "Só chat",
+          "availableDescription": "Agentes que o Coto conhece mas não encontrou neste host. Se um estiver instalado fora do PATH, informe o caminho."
+        },
+        "appearanceColorMode": {
+          "title": "Modo de cor",
+          "themeDescription": "As cores que cada modo usa. Trocar de modo troca entre elas.",
+          "systemDescription": "Segue o seu computador.",
+          "lightDescription": "Sempre claro.",
+          "darkDescription": "Sempre escuro."
+        },
+        "worktrees": {
+          "title": "Worktrees",
+          "generalRowDescription": "Pasta, branches, limpeza e worktrees de outras ferramentas",
+          "description": "Onde novas worktrees são criadas, como suas branches começam e quando são limpas.",
+          "branches": "Branches",
+          "cleanup": "Limpeza",
+          "cleanupDescription": "Remove worktrees mescladas, sem alterações ou inativas. O Coto verifica antes se há trabalho não salvo.",
+          "search": {
+            "worktree": "worktree",
+            "branch": "branch",
+            "folder": "pasta"
+          }
         }
       },
       "right": {

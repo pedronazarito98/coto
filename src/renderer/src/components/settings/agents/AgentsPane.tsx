@@ -34,6 +34,7 @@ import type { SettingsHostScope } from '../host-scope/settings-host-scope'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useTranslate } from '@/i18n/use-translate'
 import { AgentWorkspaceTrustSetting } from './behavior/AgentWorkspaceTrustSetting'
+import { AgentSettingsGeneralProvider } from './layout/agent-settings-layout'
 
 type AgentSettingProps = {
   settings: GlobalSettings
@@ -45,6 +46,10 @@ type AgentsPaneProps = AgentSettingProps & {
   hostScope: SettingsHostScope
   /** Settings > Agents only; the New Workspace composer's Agents dialog leaves out this destructive switch. */
   showDeleteAgentHistory?: boolean
+  /** "Open agents as", shown first among the settings every agent shares. */
+  surfaceSection?: React.ReactNode
+  /** Settings › Agents lists agents beside the picked one's settings; the dialog keeps one list. */
+  masterDetail?: boolean
   wslSupportedPlatform?: boolean
   wslAvailable?: boolean
   wslDistros?: string[]
@@ -56,20 +61,24 @@ export function AgentsPane({
   updateSettings,
   hostScope,
   showDeleteAgentHistory = false,
+  surfaceSection = null,
+  masterDetail = false,
   wslSupportedPlatform,
   wslAvailable,
   wslDistros,
   wslCapabilitiesLoading
 }: AgentsPaneProps): React.JSX.Element {
   const t = useTranslate()
-  return (
-    <div className="space-y-8">
-      <AgentLaunchSettingsSection
-        settings={settings}
-        updateSettings={updateSettings}
-        hostScope={hostScope}
-        renderPermissions={renderAgentPermissions}
-      />
+  const launch = (
+    <AgentLaunchSettingsSection
+      settings={settings}
+      updateSettings={updateSettings}
+      hostScope={hostScope}
+      renderPermissions={renderAgentPermissions}
+    />
+  )
+  const trail = (
+    <>
       <SettingsGroup>
         <CodexHistorySharingSetting
           settings={settings}
@@ -122,6 +131,20 @@ export function AgentsPane({
         ) : null}
       </SettingsGroup>
       <AgentCacheTimerSection settings={settings} updateSettings={updateSettings} />
+    </>
+  )
+  if (masterDetail) {
+    return (
+      <AgentSettingsGeneralProvider value={{ lead: surfaceSection, trail }}>
+        {launch}
+      </AgentSettingsGeneralProvider>
+    )
+  }
+  return (
+    <div className="space-y-8">
+      {surfaceSection}
+      {launch}
+      {trail}
     </div>
   )
 }

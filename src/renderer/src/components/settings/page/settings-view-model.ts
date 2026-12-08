@@ -191,6 +191,8 @@ export function buildSettingsViewModel(
     model.activeSectionId === 'setup-guide' && model.settingsSearchQuery.trim() === ''
   // Why no query check: search still shows only the active section.
   const isWidePluginsPane = model.activeSectionId === 'plugins'
+  // The agent list sits beside the picked agent's settings.
+  const isMasterDetailAgentsPane = model.activeSectionId === 'agents'
 
   return {
     generalNavGroups,
@@ -198,7 +200,8 @@ export function buildSettingsViewModel(
     isSectionMounted,
     isFocusedShortcutsPane,
     isFocusedSetupGuidePane,
-    isWidePluginsPane
+    isWidePluginsPane,
+    isMasterDetailAgentsPane
   }
 }
 

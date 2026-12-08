@@ -8,6 +8,7 @@ import {
   AgentLaunchSettingsCatalog
 } from './AgentLaunchSettingsCatalog'
 import { AgentLaunchSettingsLoading } from './AgentLaunchSettingsLoading'
+import { AgentSettingsGeneralStack } from '../layout/agent-settings-layout'
 
 import {
   mutateHostAgentLaunchSettings,
@@ -158,27 +159,29 @@ export function HostAgentLaunchSettings({
   }
   if (read.kind !== 'ready') {
     return (
-      <div
-        data-agent-settings-state={read.kind}
-        className="space-y-2 text-sm text-muted-foreground"
-      >
-        <p>
-          {read.kind === 'unsupported'
-            ? t(
-                'settings.agents.updateHost',
-                'Update this server to edit its agent launch settings.'
-              )
-            : t(
-                'settings.agents.readFailed',
-                'Couldn’t read agent settings. Check the host connection and try again.'
-              )}
-        </p>
-        {read.kind === 'failed' ? (
-          <Button type="button" variant="ghost" size="xs" onClick={() => void refresh()}>
-            {t('auto.components.settings.AgentsPane.retryDetection', 'Retry')}
-          </Button>
-        ) : null}
-      </div>
+      <AgentSettingsGeneralStack>
+        <div
+          data-agent-settings-state={read.kind}
+          className="space-y-2 text-sm text-muted-foreground"
+        >
+          <p>
+            {read.kind === 'unsupported'
+              ? t(
+                  'settings.agents.updateHost',
+                  'Update this server to edit its agent launch settings.'
+                )
+              : t(
+                  'settings.agents.readFailed',
+                  'Couldn’t read agent settings. Check the host connection and try again.'
+                )}
+          </p>
+          {read.kind === 'failed' ? (
+            <Button type="button" variant="ghost" size="xs" onClick={() => void refresh()}>
+              {t('auto.components.settings.AgentsPane.retryDetection', 'Retry')}
+            </Button>
+          ) : null}
+        </div>
+      </AgentSettingsGeneralStack>
     )
   }
   return (

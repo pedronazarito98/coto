@@ -1269,7 +1269,6 @@
         "worktrees": "다른 도구의 워크트리"
       },
       "folder": {
-        "oneFolder": "폴더 하나",
         "perProject": "프로젝트별 폴더"
       },
       "search": {
@@ -1335,11 +1334,7 @@
       },
       "worktrees": {
         "addFolder": "폴더 추가…",
-        "customRules": "사용자 지정 규칙",
-        "cancelAdd": "취소",
-        "hidden": "모두 숨김",
-        "description": "Claude Code, GSD 및 기타 위치",
-        "shown": "기본적으로 표시"
+        "cancelAdd": "취소"
       },
       "openIn": {
         "none": "추가된 앱 없음",

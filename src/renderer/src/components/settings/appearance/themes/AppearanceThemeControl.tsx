@@ -13,7 +13,6 @@ import {
   type SettingsSearchableSelectAction,
   type SettingsSearchableSelectGroup
 } from '../../form-controls/SettingsSearchableSelect'
-import { SettingsSegmentedControl } from '../../form-controls/SettingsFormControls'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
 import { usePluginTerminalThemes, usePluginThemes } from '@/store/plugins/appearance/plugin-themes'
@@ -30,8 +29,6 @@ import {
   disambiguatedContentPluginNames,
   disambiguatedPluginContentLabels
 } from '../../../plugins/presentation/plugin-name-disambiguation'
-
-type BuiltInTheme = GlobalSettings['theme']
 
 const BUILT_IN = 'built-in'
 const FOLLOW_APP = 'follow-app'
@@ -110,51 +107,17 @@ function themeOptionLabels(
   )
 }
 
-/** System, Dark or Light; the Light theme and Dark theme slots pick the colors for each. */
-export function AppearanceThemeControl({
-  label,
-  settings,
-  updateSettings,
-  applyTheme
-}: {
-  label: string
-  settings: GlobalSettings
-  updateSettings: (updates: Partial<GlobalSettings>) => void
-  applyTheme: (theme: BuiltInTheme) => void
-}): React.JSX.Element {
+/** Opens the plugin catalog on its themes; desktop only, as the web client has no catalog. */
+export function BrowseThemesButton(): React.JSX.Element | null {
   const t = useTranslate()
+  if (isWebClientLocation()) {
+    return null
+  }
   return (
-    <div className="flex items-center gap-2">
-      {/* Why desktop only: the web client has no plugin catalog to open. */}
-      {isWebClientLocation() ? null : (
-        <Button variant="outline" size="sm" onClick={() => requestPluginBrowse('themes')}>
-          <Store />
-          {browseThemesLabel(t)}
-        </Button>
-      )}
-      <SettingsSegmentedControl
-        ariaLabel={label}
-        value={settings.theme}
-        onChange={(theme) => {
-          updateSettings({ theme })
-          applyTheme(theme)
-        }}
-        options={[
-          {
-            value: 'system',
-            label: t('auto.components.settings.AppearancePane.fb0e0b4453', 'System')
-          },
-          {
-            value: 'dark',
-            label: t('auto.components.settings.AppearancePane.7d26ccabe8', 'Dark')
-          },
-          {
-            value: 'light',
-            label: t('auto.components.settings.AppearancePane.fd89b5487c', 'Light')
-          }
-        ]}
-      />
-    </div>
+    <Button variant="outline" size="sm" onClick={() => requestPluginBrowse('themes')}>
+      <Store />
+      {browseThemesLabel(t)}
+    </Button>
   )
 }
 

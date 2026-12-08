@@ -12,18 +12,13 @@ import type { TuiAgent } from '../../../../../../shared/agent-launch/catalog/tui
 import { SettingsBadge } from '../../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../../section-layout/SettingsGroup'
 import { AGENTS_INSTALLED_SECTION_ID } from '../agents-search'
+import { useAgentSettingsGeneral } from '../layout/agent-settings-layout'
+import { AgentSettingsMasterDetail } from '../layout/AgentSettingsMasterDetail'
 
-export function AgentDetectionCatalog({
-  detectedAgents,
-  undetectedAgents,
-  detectionPending,
-  detectionFailed,
-  isRefreshing,
-  activeServerEnvironmentId,
-  activeServerName,
-  onRefresh,
-  getRowProps
-}: {
+type AgentDetectionCatalogProps = {
+  /** "New agents": the default agent and permissions every agent starts with. */
+  defaultsGroup: React.ReactNode
+  defaultAgent: string | null | undefined
   detectedAgents: AgentCatalogEntry[]
   undetectedAgents: AgentCatalogEntry[]
   detectionPending: boolean
@@ -33,7 +28,32 @@ export function AgentDetectionCatalog({
   activeServerName: string | null
   onRefresh: () => void
   getRowProps: (agent: AgentCatalogEntry, isDetected: boolean) => AgentCatalogRowProps
-}): React.JSX.Element {
+}
+
+/** Settings shows agents master-detail; the composer's Agents dialog keeps one stacked list. */
+export function AgentDetectionCatalog(props: AgentDetectionCatalogProps): React.JSX.Element {
+  const general = useAgentSettingsGeneral()
+  return general ? (
+    <AgentSettingsMasterDetail {...props} general={general} />
+  ) : (
+    <>
+      {props.defaultsGroup}
+      <AgentDetectionCatalogList {...props} />
+    </>
+  )
+}
+
+function AgentDetectionCatalogList({
+  detectedAgents,
+  undetectedAgents,
+  detectionPending,
+  detectionFailed,
+  isRefreshing,
+  activeServerEnvironmentId,
+  activeServerName,
+  onRefresh,
+  getRowProps
+}: AgentDetectionCatalogProps): React.JSX.Element {
   const t = useTranslate()
   const installedBody = useRef<HTMLDivElement>(null)
   const availableBody = useRef<HTMLDivElement>(null)

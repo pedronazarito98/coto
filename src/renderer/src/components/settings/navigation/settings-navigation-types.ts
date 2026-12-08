@@ -19,6 +19,7 @@ export type SettingsNavInstallStatus =
 
 const SETTINGS_NAV_TARGETS = [
   'general',
+  'worktrees',
   'workspace-cleanup',
   'integrations',
   'accounts',

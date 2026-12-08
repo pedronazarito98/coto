@@ -1505,7 +1505,6 @@
         "worktrees": "Worktrees from other tools"
       },
       "folder": {
-        "oneFolder": "One folder",
         "perProject": "Folder per project"
       },
       "search": {
@@ -1571,11 +1570,7 @@
       },
       "worktrees": {
         "addFolder": "Add folder…",
-        "customRules": "Custom rules",
-        "cancelAdd": "Cancel",
-        "hidden": "All hidden",
-        "description": "Claude Code, GSD and other locations",
-        "shown": "Shown by default"
+        "cancelAdd": "Cancel"
       },
       "openIn": {
         "none": "No apps added",
@@ -15321,6 +15316,45 @@
           "ignoredInTheWay": "a local ignored file would be overwritten",
           "unsupportedHost": "this project's host runs an older Coto",
           "inherit": "Default"
+        },
+        "agentsLayout": {
+          "defaultBadge": "Default",
+          "check": "Check",
+          "newSessions": "New sessions",
+          "newSessionsDescription": "The command, arguments and permissions {{agent}} starts with.",
+          "opensAs": "Open as",
+          "chatDescription": "Formatted messages, steps and previews.",
+          "terminal": "Terminal",
+          "terminalDescription": "The agent’s own CLI.",
+          "listLabel": "Agents",
+          "allAgents": "All agents",
+          "allAgentsDetail": "Defaults, permissions and behavior",
+          "installed": "Installed agents",
+          "addAgent": "Add agent",
+          "statusOff": "Turned off",
+          "statusInstalled": "Installed",
+          "statusChatOnly": "Chat only",
+          "availableDescription": "Agents Coto knows but didn’t find on this host. If one is installed outside PATH, enter its path."
+        },
+        "appearanceColorMode": {
+          "title": "Color mode",
+          "themeDescription": "The colors each mode paints. Switching modes switches between them.",
+          "systemDescription": "Follows your computer.",
+          "lightDescription": "Always light.",
+          "darkDescription": "Always dark."
+        },
+        "worktrees": {
+          "title": "Worktrees",
+          "generalRowDescription": "Folder, branches, cleanup and worktrees from other tools",
+          "description": "Where new worktrees are created, how their branches start, and when they are cleaned up.",
+          "branches": "Branches",
+          "cleanup": "Cleanup",
+          "cleanupDescription": "Remove merged, unchanged or inactive worktrees. Coto checks for unsaved work first.",
+          "search": {
+            "worktree": "worktree",
+            "branch": "branch",
+            "folder": "folder"
+          }
         }
       },
       "right": {

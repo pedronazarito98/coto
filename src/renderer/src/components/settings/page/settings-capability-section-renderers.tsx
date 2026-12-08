@@ -32,26 +32,27 @@ export function renderAgentsSettingsSection(
       searchEntries={navigation.getSectionSearchEntries('agents')}
     >
       {view.isSectionMounted('agents') ? (
-        <div className="space-y-8">
-          {/* A web page's server is set from a desktop; its caption names "this computer". */}
-          {model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (
-            <AgentDefaultSurfaceSection
-              key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
-              settings={model.settings}
-              hostScope={model.settingsHostScope}
-            />
-          ) : null}
-          <AgentsPane
-            settings={model.settings}
-            updateSettings={model.updateSettings}
-            hostScope={model.settingsHostScope}
-            showDeleteAgentHistory
-            wslSupportedPlatform={terminal.localWslSupportedPlatform}
-            wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
-            wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
-            wslCapabilitiesLoading={terminal.localWindowsRuntimeCapabilities.isLoading}
-          />
-        </div>
+        <AgentsPane
+          settings={model.settings}
+          updateSettings={model.updateSettings}
+          hostScope={model.settingsHostScope}
+          showDeleteAgentHistory
+          masterDetail
+          surfaceSection={
+            // A web page's server is set from a desktop; its caption names "this computer".
+            model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (
+              <AgentDefaultSurfaceSection
+                key={runtimeTargetEnvironmentId(model.settingsHostScope.target) ?? 'local'}
+                settings={model.settings}
+                hostScope={model.settingsHostScope}
+              />
+            ) : null
+          }
+          wslSupportedPlatform={terminal.localWslSupportedPlatform}
+          wslAvailable={terminal.localWindowsRuntimeCapabilities.wslAvailable}
+          wslDistros={terminal.localWindowsRuntimeCapabilities.wslDistros}
+          wslCapabilitiesLoading={terminal.localWindowsRuntimeCapabilities.isLoading}
+        />
       ) : null}
     </SettingsSection>
   )

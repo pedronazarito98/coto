@@ -1676,7 +1676,6 @@
         "worktrees": "Worktrees d'autres outils"
       },
       "folder": {
-        "oneFolder": "Un seul dossier",
         "perProject": "Un dossier par projet"
       },
       "search": {
@@ -1742,11 +1741,7 @@
       },
       "worktrees": {
         "addFolder": "Ajouter un dossier…",
-        "customRules": "Règles personnalisées",
-        "cancelAdd": "Annuler",
-        "hidden": "Tous masqués",
-        "description": "Claude Code, GSD et autres emplacements",
-        "shown": "Affichés par défaut"
+        "cancelAdd": "Annuler"
       },
       "openIn": {
         "none": "Aucune application ajoutée",

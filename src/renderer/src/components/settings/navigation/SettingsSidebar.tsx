@@ -221,10 +221,10 @@ export function SettingsSidebar({
   }, [activeSectionId, isSearching, showSetupGuideTopRow, repoSections.length])
   const navItemClassName = (isActive: boolean): string =>
     cn(
-      'flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
+      'flex h-[30px] w-full items-center gap-2.5 rounded-lg px-2.5 text-left text-[13px] outline-none transition-colors duration-150 focus-visible:ring-[3px] focus-visible:ring-worktree-sidebar-ring/50',
       isActive
-        ? 'bg-worktree-sidebar-accent font-medium text-worktree-sidebar-accent-foreground ring-1 ring-worktree-sidebar-ring/25'
-        : 'text-worktree-sidebar-foreground/60 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
+        ? 'bg-worktree-sidebar-accent text-worktree-sidebar-accent-foreground'
+        : 'text-worktree-sidebar-foreground/80 hover:bg-worktree-sidebar-accent/60 hover:text-worktree-sidebar-foreground'
     )
   const installStatusLabel = (status: VisibleInstallStatus): string => {
     switch (status) {
@@ -242,11 +242,11 @@ export function SettingsSidebar({
 
   return (
     <aside
-      className="flex w-[280px] shrink-0 flex-col border-r border-worktree-sidebar-border bg-worktree-sidebar"
+      className="flex w-[260px] shrink-0 flex-col bg-worktree-sidebar"
       style={leftSidebarStyle}
     >
       {/* Same 48px height as SettingsHeader so both bottom borders meet in one line. */}
-      <div className="box-border flex h-12 shrink-0 items-center border-b border-worktree-sidebar-divider px-3">
+      <div className="box-border flex h-12 shrink-0 items-center px-2">
         <Button
           variant="ghost"
           size="sm"
@@ -286,7 +286,7 @@ export function SettingsSidebar({
       ) : null}
 
       {!isSearching && showSetupGuideTopRow ? (
-        <div className="border-b border-worktree-sidebar-divider px-3 py-3">
+        <div className="px-2 pb-2">
           <SettingsSetupGuideNavRow
             progress={setupGuideProgress}
             setupActive={setupActive}
@@ -299,15 +299,15 @@ export function SettingsSidebar({
       {isSearching ? null : (
         <div
           ref={navScrollRef}
-          className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek px-3 py-4"
+          className="min-h-0 flex-1 overflow-y-auto scrollbar-sleek px-2 pt-2 pb-4"
         >
-          <div className="space-y-5">
+          <div className="space-y-4">
             {generalGroups.map((group) => (
-              <div key={group.id} className="space-y-2">
-                <p className="px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+              <div key={group.id} className="space-y-1.5">
+                <p className="px-2.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
                   {group.title}
                 </p>
-                <div className="space-y-1">
+                <div className="space-y-px">
                   {group.sections
                     .filter((section) => section.id !== 'setup-guide')
                     .map((section) => {
@@ -350,13 +350,13 @@ export function SettingsSidebar({
               </div>
             ))}
 
-            <div className="space-y-2">
-              <p className="px-3 text-[11px] font-medium uppercase tracking-[0.18em] text-muted-foreground">
+            <div className="space-y-1.5">
+              <p className="px-2.5 text-2xs font-semibold uppercase tracking-wider text-muted-foreground">
                 {t('auto.components.settings.SettingsSidebar.5c9669ff9c', 'Projects')}
               </p>
 
               {repoSections.length > 0 ? (
-                <div className="space-y-1">
+                <div className="space-y-px">
                   {repoSections.map((section) => {
                     const isActive = activeSectionId === section.id
 
