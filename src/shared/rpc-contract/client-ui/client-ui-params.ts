@@ -2,6 +2,7 @@ import { GitHistoryRefName } from '../source-control/git-params'
 import * as z from 'zod'
 import { lazyZodSchema } from '../../schema/lazy-zod-schema'
 import { StatusBarItems } from './client-ui-status-bar-params'
+import { TopLevelViewSchema } from './client-ui-top-level-view-params'
 import { isFeatureTipSeenId } from '../../feature-education/feature-tips'
 import {
   WORKTREE_CARD_PROPERTIES,
@@ -93,27 +94,6 @@ export const FeatureInteractionIdParam = lazyZodSchema(() =>
   z.custom<FeatureInteractionId>(isFeatureInteractionId, {
     message: 'Unknown feature interaction id'
   })
-)
-
-export const TopLevelViewSchema = lazyZodSchema(() =>
-  z
-    .enum([
-      'terminal',
-      'settings',
-      'tasks',
-      'activity',
-      'automations',
-      'space',
-      'skills',
-      'plugins',
-      'home',
-      'agent-map',
-      // Bot templates was a view before it became a dialog; an older peer can still send it.
-      'botTemplates',
-      'artifacts',
-      'mobile'
-    ])
-    .transform((view) => (view === 'botTemplates' ? 'terminal' : view))
 )
 
 export const UiUpdateFields = lazyZodSchema(() =>

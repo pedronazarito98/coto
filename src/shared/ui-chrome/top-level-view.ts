@@ -12,6 +12,7 @@ const TOP_LEVEL_VIEW_LOOKUP: Record<TopLevelView, true> = {
   plugins: true,
   home: true,
   'agent-map': true,
+  'project-branches': true,
   artifacts: true
 }
 

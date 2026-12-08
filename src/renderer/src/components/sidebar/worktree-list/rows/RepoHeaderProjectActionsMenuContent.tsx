@@ -5,6 +5,7 @@ import {
   EyeOff,
   FolderInput,
   FolderTree,
+  GitFork,
   // `Shapes` is lucide-react's own export name; exempted in config/oxlint-anti-slop.json.
   Shapes,
   SlidersHorizontal,
@@ -20,6 +21,7 @@ import {
 } from '@/components/ui/dropdown-menu'
 import { translate } from '@/i18n/i18n'
 import { useTranslate, type Translate } from '@/i18n/use-translate'
+import { useAppStore } from '@/store'
 import { getRepositoryIconSectionId } from '@/components/settings/repository/repository-settings-targets'
 import { WslMoveProjectMenuItem } from '@/components/wsl-move/WslMoveProjectMenuItem'
 import { WslMovedRepoUseHereMenuItem } from '@/components/wsl-move/WslMovedUseHereMenuItem'
@@ -86,6 +88,12 @@ export function RepoHeaderProjectActionsMenuContent({
       onClick={stopRepoHeaderMenuEvent}
       onKeyDown={stopRepoHeaderMenuEvent}
     >
+      {isGitRepoKind(repo) ? (
+        <DropdownMenuItem onSelect={() => useAppStore.getState().openProjectBranchesPage(repo.id)}>
+          <GitFork className="size-3.5" />
+          {t('auto.components.projectBranches.open', 'Branches')}
+        </DropdownMenuItem>
+      ) : null}
       <DropdownMenuItem onSelect={() => actions.onOpenRepoSettings(repo.id)}>
         <SlidersHorizontal className="size-3.5" />
         {t('auto.components.sidebar.WorktreeList.2cdffbc728', 'Project Settings')}

@@ -168,6 +168,19 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: state.previousViewBeforeAgentMap
       })),
+    openProjectBranchesPage: (repoId) =>
+      set((state) => ({
+        activeView: 'project-branches',
+        projectBranchesRepoId: repoId,
+        previousViewBeforeProjectBranches:
+          state.activeView === 'project-branches'
+            ? state.previousViewBeforeProjectBranches
+            : state.activeView
+      })),
+    closeProjectBranchesPage: () =>
+      set((state) => ({
+        activeView: state.previousViewBeforeProjectBranches
+      })),
     setNewWorkspaceDraft: (draft) => set({ newWorkspaceDraft: draft }),
     clearNewWorkspaceDraft: () => set({ newWorkspaceDraft: null })
   }

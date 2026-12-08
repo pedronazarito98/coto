@@ -135,4 +135,5 @@ export type TopLevelView =
   | 'plugins'
   | 'home'
   | 'agent-map'
+  | 'project-branches'
   | 'artifacts'

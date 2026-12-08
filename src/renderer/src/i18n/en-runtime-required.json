@@ -453,6 +453,14 @@
         "checksPending_one": "{{count}} check pending",
         "checksPending_other": "{{count}} checks pending"
       },
+      "projectBranches": {
+        "sessions_one": "{{count}} session",
+        "sessions_other": "{{count}} sessions",
+        "subagentsLong_one": "{{count}} subagent",
+        "subagentsLong_other": "{{count}} subagents",
+        "worktreeCount_one": "{{count}} worktree",
+        "worktreeCount_other": "{{count}} worktrees"
+      },
       "repo": {
         "NestedRepoScanLimitNotice": {
           "folderLevels_one": "{{count}} folder level",
