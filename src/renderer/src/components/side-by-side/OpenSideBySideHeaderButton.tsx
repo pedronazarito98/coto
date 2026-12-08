@@ -17,14 +17,21 @@ import {
   collectSideBySideWorkspaceChoices,
   type SideBySideWorkspaceChoice
 } from './use-side-by-side-workspaces'
+import {
+  nativeChatHeaderButtonStyle,
+  type NativeChatHeaderButtonChrome
+} from '../native-chat/pane/actions/native-chat-header-button-chrome'
 
 /** Chat header action: pick another workspace to show beside this one. */
 export function OpenSideBySideHeaderButton({
-  workspaceId
+  workspaceId,
+  chrome
 }: {
   workspaceId: string
+  chrome?: NativeChatHeaderButtonChrome
 }): React.JSX.Element | null {
   const t = useTranslate()
+  const buttonStyle = nativeChatHeaderButtonStyle(chrome)
   const [open, setOpen] = useState(false)
   const shown = useAppStore(
     (state) => state.activeWorktreeId === workspaceId && selectSideBySideCompanionId(state) === null
@@ -51,12 +58,12 @@ export function OpenSideBySideHeaderButton({
           <DropdownMenuTrigger asChild>
             <Button
               type="button"
-              variant="pane-title"
-              size="icon-xs"
+              variant={buttonStyle.variant}
+              size={buttonStyle.size}
               aria-label={label}
               onClick={(event) => event.stopPropagation()}
             >
-              <Columns2 className="size-3" />
+              <Columns2 className={buttonStyle.iconClassName} />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

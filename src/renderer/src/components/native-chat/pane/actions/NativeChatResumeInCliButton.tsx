@@ -20,6 +20,10 @@ import {
   type NativeChatCliForkIdentity,
   type NativeChatTabSession
 } from '../../../tab-bar/session-actions/tab-session-history-switch'
+import {
+  nativeChatHeaderButtonStyle,
+  type NativeChatHeaderButtonChrome
+} from './native-chat-header-button-chrome'
 
 function createExecutionHostSelector(
   tabId: string,
@@ -58,13 +62,16 @@ function createExecutionHostSelector(
 export function NativeChatResumeInCliButton({
   tabId,
   worktreeId,
-  nativeChat
+  nativeChat,
+  chrome
 }: {
   tabId: string
   worktreeId: string
   nativeChat: NativeChatTabSession
+  chrome?: NativeChatHeaderButtonChrome
 }): React.JSX.Element | null {
   const t = useTranslate()
+  const buttonStyle = nativeChatHeaderButtonStyle(chrome)
   const tab = { id: tabId, worktreeId }
   const { sessionId, agent: nativeAgent } = nativeChat
   const selectExecutionHost = useMemo(
@@ -88,8 +95,8 @@ export function NativeChatResumeInCliButton({
       <TooltipTrigger asChild>
         <Button
           type="button"
-          variant="pane-title"
-          size="icon-xs"
+          variant={buttonStyle.variant}
+          size={buttonStyle.size}
           aria-label={label}
           disabled={pending}
           aria-busy={pending || undefined}
@@ -104,7 +111,7 @@ export function NativeChatResumeInCliButton({
             }
           }}
         >
-          <SquareTerminal className="size-3" />
+          <SquareTerminal className={buttonStyle.iconClassName} />
         </Button>
       </TooltipTrigger>
       <TooltipContent side="bottom" sideOffset={4}>

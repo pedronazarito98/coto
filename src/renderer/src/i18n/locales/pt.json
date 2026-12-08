@@ -22151,6 +22151,34 @@
         "updatedJustNow": "atualizado agora",
         "prsTab": "PRs",
         "github": "GitHub"
+      },
+      "sessionView": {
+        "status": {
+          "waiting": "Aguardando você",
+          "working": "Trabalhando"
+        },
+        "subagentCount_one": "{{count}} subagente",
+        "subagentCount_other": "{{count}} subagentes",
+        "subagentCount_many": "{{count}} subagentes",
+        "openPanel": "Painel",
+        "closePanel": "Fechar painel",
+        "details": "Detalhes da sessão",
+        "worktree": "Worktree",
+        "folder": "Pasta",
+        "commitAndPush": "Commit e push…",
+        "openInPanel": "Abrir no painel",
+        "changes": "Alterações",
+        "files": "Arquivos",
+        "terminal": "Terminal",
+        "browser": "Navegador",
+        "local": "local",
+        "remote": "remoto",
+        "fileCount_one": "{{count}} arquivo",
+        "fileCount_other": "{{count}} arquivos",
+        "fileCount_many": "{{count}} arquivos",
+        "subagents": "Subagentes",
+        "context": "Contexto",
+        "contextTokens": "{{used}} de {{window}} tokens"
       }
     },
     "startup": {

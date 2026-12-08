@@ -13,9 +13,18 @@ import {
 import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/tooltip'
 import { getChatWidthOptions } from '../../settings/appearance/chat/chat-appearance-search'
 import { writeNativeChatAppearance } from './native-chat-appearance-write'
+import {
+  nativeChatHeaderButtonStyle,
+  type NativeChatHeaderButtonChrome
+} from '../pane/actions/native-chat-header-button-chrome'
 
-export function NativeChatSettingsButton(): React.JSX.Element {
+export function NativeChatSettingsButton({
+  chrome
+}: {
+  chrome?: NativeChatHeaderButtonChrome
+} = {}): React.JSX.Element {
   const t = useTranslate()
+  const buttonStyle = nativeChatHeaderButtonStyle(chrome)
   const width = useAppStore((state) => state.settings?.nativeChatAppearance?.width ?? 'comfortable')
   const label = t('components.native-chat.settings', 'Chat settings')
 
@@ -26,12 +35,12 @@ export function NativeChatSettingsButton(): React.JSX.Element {
           <DropdownMenuTrigger asChild>
             <Button
               type="button"
-              variant="pane-title"
-              size="icon-xs"
+              variant={buttonStyle.variant}
+              size={buttonStyle.size}
               aria-label={label}
               onClick={(event) => event.stopPropagation()}
             >
-              <Settings className="size-3" />
+              <Settings className={buttonStyle.iconClassName} />
             </Button>
           </DropdownMenuTrigger>
         </TooltipTrigger>

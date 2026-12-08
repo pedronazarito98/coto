@@ -42,7 +42,7 @@ export function getDefaultRightSidebarActivityItems({
         : t('auto.components.right.sidebar.index.8bc2bbc3a0', 'Explorer'),
       shortcut: explorerShortcut === 'Unassigned' ? '' : explorerShortcut,
       onBotPage: true,
-      labeledTab: isBot
+      labeledTab: true
     },
     {
       id: 'bot-activity',
@@ -111,7 +111,8 @@ export function getDefaultRightSidebarActivityItems({
       icon: GitBranch,
       title: t('auto.components.right.sidebar.index.0314901467', 'Source Control'),
       shortcut: sourceControlShortcut === 'Unassigned' ? '' : sourceControlShortcut,
-      gitOnly: true
+      gitOnly: true,
+      labeledTab: true
     },
     {
       id: 'checks',
