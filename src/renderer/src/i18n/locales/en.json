@@ -21099,6 +21099,11 @@
         "sessions_other": "{{count}} sessions",
         "subagentsLong_one": "{{count}} subagent",
         "subagentsLong_other": "{{count}} subagents"
+      },
+      "projectViews": {
+        "label": "Project view",
+        "map": "Map",
+        "branches": "Branches"
       }
     },
     "i18n": {

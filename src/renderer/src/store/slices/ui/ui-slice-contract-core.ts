@@ -194,10 +194,10 @@ export type UISliceCore = {
   previousViewBeforeSkills: Exclude<UiViewHistory, 'skills'>
   previousViewBeforePlugins: Exclude<UiViewHistory, 'plugins'>
   previousViewBeforeHome: Exclude<UiViewHistory, 'home'>
-  previousViewBeforeAgentMap: Exclude<UiViewHistory, 'agent-map'>
+  previousViewBeforeAgentMap: Exclude<UiViewHistory, 'agent-map' | 'project-branches'>
   /** Project the agent map shows; null follows the active workspace's project. */
   agentMapRepoId: string | null
-  previousViewBeforeProjectBranches: Exclude<UiViewHistory, 'project-branches'>
+  previousViewBeforeProjectBranches: Exclude<UiViewHistory, 'agent-map' | 'project-branches'>
   /** Repo the Branches page shows; not persisted, so a restored Branches view falls back to terminal. */
   projectBranchesRepoId: string | null
   previousViewBeforeArtifacts: Exclude<UiViewHistory, 'artifacts'>

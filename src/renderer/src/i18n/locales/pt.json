@@ -22085,6 +22085,11 @@
         "subagentsLong_one": "{{count}} subagente",
         "subagentsLong_many": "{{count}} subagentes",
         "subagentsLong_other": "{{count}} subagentes"
+      },
+      "projectViews": {
+        "label": "Visualização do projeto",
+        "map": "Mapa",
+        "branches": "Branches"
       }
     },
     "startup": {

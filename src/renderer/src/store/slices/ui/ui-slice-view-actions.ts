@@ -161,8 +161,13 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
       set((state) => ({
         activeView: 'agent-map',
         agentMapRepoId: repoId ?? state.agentMapRepoId,
+        // Map and Branches are sibling views of one project, so switching keeps the view they both close to.
         previousViewBeforeAgentMap:
-          state.activeView === 'agent-map' ? state.previousViewBeforeAgentMap : state.activeView
+          state.activeView === 'agent-map'
+            ? state.previousViewBeforeAgentMap
+            : state.activeView === 'project-branches'
+              ? state.previousViewBeforeProjectBranches
+              : state.activeView
       })),
     closeAgentMapPage: () =>
       set((state) => ({
@@ -175,7 +180,9 @@ export function createUiViewActions(set: UISliceSet, get: UISliceGet): Partial<U
         previousViewBeforeProjectBranches:
           state.activeView === 'project-branches'
             ? state.previousViewBeforeProjectBranches
-            : state.activeView
+            : state.activeView === 'agent-map'
+              ? state.previousViewBeforeAgentMap
+              : state.activeView
       })),
     closeProjectBranchesPage: () =>
       set((state) => ({

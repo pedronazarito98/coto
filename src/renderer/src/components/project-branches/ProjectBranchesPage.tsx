@@ -10,6 +10,7 @@ import { RailPage, RailPageScroll } from '@/components/rail-page/RailPage'
 import { RailPageHeader, RailPageSecondaryButton } from '@/components/rail-page/RailPageHeader'
 import { useLiveDashboardSnapshot } from '../dashboard/snapshot/useLiveDashboardSnapshot'
 import { HomeEmptyNote } from '../home/home-card'
+import { ProjectViewSwitch } from '../project-views/ProjectViewSwitch'
 import { buildBranchLanes, visibleBranchLanes } from './project-branch-lanes'
 import { activeLaneWorktreeIds, openActiveLanesSideBySide } from './project-branch-open'
 import { ProjectBranchGraph } from './ProjectBranchGraph'
@@ -139,20 +140,27 @@ export default function ProjectBranchesPage(): React.JSX.Element {
           })
         ].join(' · ')}
         actions={
-          activeCount >= 2 ? (
-            <RailPageSecondaryButton
-              icon={<LayoutGrid className="size-4" />}
-              label={t(
-                'auto.components.projectBranches.openSideBySide',
-                'Open active side by side'
-              )}
-              aria-label={t(
-                'auto.components.projectBranches.openSideBySide',
-                'Open active side by side'
-              )}
-              onClick={() => openActiveLanesSideBySide(allLanes)}
+          <>
+            <ProjectViewSwitch
+              view="project-branches"
+              repoId={repoId}
+              canShowBranches={Boolean(repo && isGitRepoKind(repo))}
             />
-          ) : null
+            {activeCount >= 2 ? (
+              <RailPageSecondaryButton
+                icon={<LayoutGrid className="size-4" />}
+                label={t(
+                  'auto.components.projectBranches.openSideBySide',
+                  'Open active side by side'
+                )}
+                aria-label={t(
+                  'auto.components.projectBranches.openSideBySide',
+                  'Open active side by side'
+                )}
+                onClick={() => openActiveLanesSideBySide(allLanes)}
+              />
+            ) : null}
+          </>
         }
       />
       <RailPageScroll className="scrollbar-sleek min-h-0 flex-1 overflow-y-auto">
