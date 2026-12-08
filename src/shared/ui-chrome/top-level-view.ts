@@ -11,6 +11,7 @@ const TOP_LEVEL_VIEW_LOOKUP: Record<TopLevelView, true> = {
   skills: true,
   plugins: true,
   home: true,
+  'pull-requests': true,
   'agent-map': true,
   'project-branches': true,
   artifacts: true

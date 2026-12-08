@@ -16,6 +16,7 @@ type PageCloseActions = Pick<
   | 'closeSpacePage'
   | 'closePluginsPage'
   | 'closeHomePage'
+  | 'closePullRequestsPage'
   | 'closeAgentMapPage'
   | 'closeProjectBranchesPage'
 >
@@ -36,6 +37,7 @@ const CLOSE_PAGE: Record<Exclude<UISlice['activeView'], 'terminal'>, keyof PageC
   space: 'closeSpacePage',
   plugins: 'closePluginsPage',
   home: 'closeHomePage',
+  'pull-requests': 'closePullRequestsPage',
   'agent-map': 'closeAgentMapPage',
   'project-branches': 'closeProjectBranchesPage'
 }

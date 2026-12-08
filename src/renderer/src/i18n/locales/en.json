@@ -8019,7 +8019,8 @@
           "artifacts": "Artifacts",
           "skills": "Skills",
           "home": "Home",
-          "agentMap": "Agent map"
+          "agentMap": "Agent map",
+          "pullRequests": "Pull requests"
         },
         "SidebarRepositoryFilterSection": {
           "d3a9c4cea1": "Clear",
@@ -21104,6 +21105,65 @@
         "label": "Project view",
         "map": "Map",
         "branches": "Branches"
+      },
+      "pullRequests": {
+        "assignedIssues": "Assigned to you",
+        "checks": {
+          "failed": "{{count}} failed",
+          "title": "Checks"
+        },
+        "checksFailedToLoad": "Couldn’t load checks.",
+        "checksOk": "{{count}} ok",
+        "checksRunning": "{{count}} running",
+        "checksSummaryFailed": "{{failed}} of {{total}} failed",
+        "checksSummaryPassed": "{{passed}} of {{total}} passed",
+        "close": "Close Pull requests",
+        "empty": "Nothing here.",
+        "emptyPartial": "Nothing here. Some repositories didn’t respond.",
+        "failed": "Couldn’t reach GitHub.",
+        "filter": {
+          "mine": "My open",
+          "team": "Team"
+        },
+        "filters": "Filters",
+        "fixChecks": "Send the failure to an agent to fix",
+        "group": {
+          "agents": "Agents working",
+          "merged": "Merged this week",
+          "needsYou": "Needs you",
+          "open": "Open",
+          "ready": "Ready to merge"
+        },
+        "issues": "Issues",
+        "noReviewers": "no reviewers yet",
+        "noSession": "No Coto session is linked to this pull request.",
+        "openOnGitHub": "Open on GitHub",
+        "opened": "opened {{when}}",
+        "openedBy": "opened by {{author}}",
+        "preview": "Pull request preview",
+        "refresh": "Refresh",
+        "review": "Review",
+        "reviewState": {
+          "awaiting": "Awaiting review",
+          "merged": "Merged"
+        },
+        "reviewRequestedFrom": "requested from {{names}}",
+        "reviewedBy": "reviewed by {{names}}",
+        "search": "Search pull requests",
+        "searchPlaceholder": "Title, branch or label",
+        "session": "Session",
+        "sessionCard": "Session that opened it",
+        "sort": {
+          "created": "Created",
+          "updated": "Updated"
+        },
+        "subagents": "{{count}} subagents",
+        "subagents_one": "{{count}} subagent",
+        "subagents_other": "{{count}} subagents",
+        "updated": "updated {{when}}",
+        "updatedJustNow": "updated just now",
+        "prsTab": "PRs",
+        "github": "GitHub"
       }
     },
     "i18n": {

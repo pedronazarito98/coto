@@ -10,12 +10,16 @@ export function ArtifactListSearchField({
   query,
   onQueryChange,
   onClear,
+  label,
+  placeholder,
   className
 }: {
   inputRef: React.RefObject<HTMLInputElement | null>
   query: string
   onQueryChange: (query: string) => void
   onClear: () => void
+  label?: string
+  placeholder?: string
   className?: string
 }): React.JSX.Element {
   const t = useTranslate()
@@ -31,14 +35,13 @@ export function ArtifactListSearchField({
         // Shell focus recovery lands here when the page opens without its own autofocus (D1 R7).
         data-rail-page-focus-target=""
         value={query}
-        aria-label={t(
-          'auto.components.artifacts.ArtifactListSearchField.label',
-          'Search artifacts'
-        )}
-        placeholder={t(
-          'auto.components.artifacts.ArtifactListSearchField.placeholder',
-          'Search...'
-        )}
+        aria-label={
+          label ?? t('auto.components.artifacts.ArtifactListSearchField.label', 'Search artifacts')
+        }
+        placeholder={
+          placeholder ??
+          t('auto.components.artifacts.ArtifactListSearchField.placeholder', 'Search...')
+        }
         // Let the first Escape clear search without the page-level handler also blurring it.
         data-escape-clears-value={hasText ? 'true' : undefined}
         density="compact"

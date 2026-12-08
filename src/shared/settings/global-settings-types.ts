@@ -257,6 +257,8 @@ export type GlobalSettings = GlobalSettingsBase & {
   showArtifactsButton?: boolean
   /** Only toggles the sidebar shortcut to the Home overview page. */
   showHomeButton?: boolean
+  /** Only toggles the sidebar shortcut to the Pull requests page. */
+  showPullRequestsButton?: boolean
   /** Only toggles the sidebar shortcut to the project agent map. */
   showAgentMapButton?: boolean
   /** Only toggles the sidebar shortcut; Skills stay reachable from Settings. */

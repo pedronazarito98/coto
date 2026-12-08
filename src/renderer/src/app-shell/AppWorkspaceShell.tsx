@@ -39,6 +39,7 @@ const Settings = lazy(() => import('../components/settings/Settings'))
 const SkillsPage = lazy(() => import('../components/skills/SkillsPage'))
 const ArtifactsPage = lazy(() => import('../components/artifacts/ArtifactsPage'))
 const HomePage = lazy(() => import('../components/home/HomePage'))
+const PullRequestsPage = lazy(() => import('../components/pull-requests/PullRequestsPage'))
 const AgentMapPage = lazy(() => import('../components/agent-map/AgentMapPage'))
 const ProjectBranchesPage = lazy(() => import('../components/project-branches/ProjectBranchesPage'))
 const WorkspaceSpacePage = lazy(() => import('../components/workspace-space/WorkspaceSpacePage'))
@@ -160,6 +161,7 @@ function ActivePage({ layout }: { layout: AppChromeLayout }): React.JSX.Element 
       {activeView === 'space' ? <WorkspaceSpacePage /> : null}
       {activeView === 'plugins' ? <PluginsPage /> : null}
       {activeView === 'home' ? <HomePage /> : null}
+      {activeView === 'pull-requests' ? <PullRequestsPage /> : null}
       {activeView === 'agent-map' ? <AgentMapPage /> : null}
       {activeView === 'project-branches' ? <ProjectBranchesPage /> : null}
       <BotShareReceiveMount />

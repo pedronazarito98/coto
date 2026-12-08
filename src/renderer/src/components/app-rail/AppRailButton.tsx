@@ -11,6 +11,7 @@ const APP_RAIL_ITEM_IDS = [
   'workspaces',
   'activity',
   'home',
+  'pull-requests',
   'agent-map',
   'tasks',
   'automations',

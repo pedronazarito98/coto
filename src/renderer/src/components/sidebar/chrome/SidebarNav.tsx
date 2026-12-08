@@ -1,5 +1,13 @@
 import React from 'react'
-import { BookOpen, CalendarClock, Files, House, Network, Search } from 'lucide-react'
+import {
+  BookOpen,
+  CalendarClock,
+  Files,
+  GitPullRequest,
+  House,
+  Network,
+  Search
+} from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -39,6 +47,12 @@ export function shouldShowHomeButton(
   return settings?.showHomeButton !== false
 }
 
+export function shouldShowPullRequestsButton(
+  settings: Partial<Pick<GlobalSettings, 'showPullRequestsButton'>> | null | undefined
+): boolean {
+  return settings?.showPullRequestsButton !== false
+}
+
 export function shouldShowSkillsButton(
   settings: Partial<Pick<GlobalSettings, 'showSkillsButton'>> | null | undefined
 ): boolean {
@@ -72,6 +86,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
   const openHomePage = useAppStore((s) => s.openHomePage)
+  const openPullRequestsPage = useAppStore((s) => s.openPullRequestsPage)
   const openAgentMapPage = useAppStore((s) => s.openAgentMapPage)
   const openModal = useAppStore((s) => s.openModal)
   const updateSettings = useAppStore((s) => s.updateSettings)
@@ -81,6 +96,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
   const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
   const showHomeButton = useAppStore((s) => shouldShowHomeButton(s.settings))
+  const showPullRequestsButton = useAppStore((s) => shouldShowPullRequestsButton(s.settings))
   const showAgentMapButton = useAppStore((s) => shouldShowAgentMapButton(s.settings))
   const automationsActive = activeView === 'automations'
   // With the experimental rail on, Tasks, Automations, Artifacts, and Skills live on the rail instead.
@@ -98,6 +114,9 @@ const SidebarNav = React.memo(function SidebarNav() {
   }, [updateSettings])
   const hideHomeButton = React.useCallback(() => {
     void updateSettings({ showHomeButton: false })
+  }, [updateSettings])
+  const hidePullRequestsButton = React.useCallback(() => {
+    void updateSettings({ showPullRequestsButton: false })
   }, [updateSettings])
   const hideAgentMapButton = React.useCallback(() => {
     void updateSettings({ showAgentMapButton: false })
@@ -149,6 +168,15 @@ const SidebarNav = React.memo(function SidebarNav() {
           active={activeView === 'home'}
           onOpen={openHomePage}
           onHide={hideHomeButton}
+        />
+      ) : null}
+      {showPullRequestsButton && !appRailVisible ? (
+        <SidebarPageNavButton
+          icon={GitPullRequest}
+          label={t('auto.components.sidebar.SidebarNav.pullRequests', 'Pull requests')}
+          active={activeView === 'pull-requests'}
+          onOpen={openPullRequestsPage}
+          onHide={hidePullRequestsButton}
         />
       ) : null}
       {appRailVisible ? null : (

@@ -16,6 +16,7 @@ const RIGHT_SIDEBAR_SUPPRESSED_VIEWS = new Set<ActiveView>([
   'artifacts',
   'plugins',
   'home',
+  'pull-requests',
   'agent-map',
   'project-branches'
 ])
