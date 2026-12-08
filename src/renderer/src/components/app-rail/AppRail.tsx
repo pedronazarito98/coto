@@ -1,5 +1,5 @@
 import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { Blocks, BookOpen, CalendarClock, Files, House, List } from 'lucide-react'
+import { Blocks, BookOpen, CalendarClock, Files, House, List, Network } from 'lucide-react'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
 import { useHelpMenuController } from '@/components/sidebar/chrome/help-menu-controller'
@@ -194,6 +194,8 @@ export function AppRail({
     switch (id) {
       case 'home':
         return t('auto.components.sidebar.SidebarNav.home', 'Home')
+      case 'agent-map':
+        return t('auto.components.sidebar.SidebarNav.agentMap', 'Agent map')
       case 'tasks':
         return t('auto.components.sidebar.SidebarNav.fee535205b', 'Tasks')
       case 'automations':
@@ -216,6 +218,8 @@ export function AppRail({
     switch (id) {
       case 'home':
         return <House {...props} />
+      case 'agent-map':
+        return <Network {...props} />
       case 'tasks':
         return <List {...props} />
       case 'automations':

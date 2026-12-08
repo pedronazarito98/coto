@@ -1,5 +1,5 @@
 import React from 'react'
-import { BookOpen, CalendarClock, Files, House, Search } from 'lucide-react'
+import { BookOpen, CalendarClock, Files, House, Network, Search } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAppStore } from '@/store/index'
 import { cn } from '@/lib/class-names'
@@ -25,6 +25,12 @@ export function shouldShowArtifactsButton(
   settings: Partial<Pick<GlobalSettings, 'showArtifactsButton'>> | null | undefined
 ): boolean {
   return settings?.showArtifactsButton === true
+}
+
+export function shouldShowAgentMapButton(
+  settings: Partial<Pick<GlobalSettings, 'showAgentMapButton'>> | null | undefined
+): boolean {
+  return settings?.showAgentMapButton !== false
 }
 
 export function shouldShowHomeButton(
@@ -66,6 +72,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const openArtifactsPage = useAppStore((s) => s.openArtifactsPage)
   const openSkillsPage = useAppStore((s) => s.openSkillsPage)
   const openHomePage = useAppStore((s) => s.openHomePage)
+  const openAgentMapPage = useAppStore((s) => s.openAgentMapPage)
   const openModal = useAppStore((s) => s.openModal)
   const updateSettings = useAppStore((s) => s.updateSettings)
   const activeView = useAppStore((s) => s.activeView)
@@ -74,6 +81,7 @@ const SidebarNav = React.memo(function SidebarNav() {
   const showArtifactsButton = useAppStore((s) => shouldShowArtifactsButton(s.settings))
   const showSkillsButton = useAppStore((s) => shouldShowSkillsButton(s.settings))
   const showHomeButton = useAppStore((s) => shouldShowHomeButton(s.settings))
+  const showAgentMapButton = useAppStore((s) => shouldShowAgentMapButton(s.settings))
   const automationsActive = activeView === 'automations'
   // With the experimental rail on, Tasks, Automations, Artifacts, and Skills live on the rail instead.
   const appRailVisible = useAppStore(selectAppRailVisible)
@@ -90,6 +98,9 @@ const SidebarNav = React.memo(function SidebarNav() {
   }, [updateSettings])
   const hideHomeButton = React.useCallback(() => {
     void updateSettings({ showHomeButton: false })
+  }, [updateSettings])
+  const hideAgentMapButton = React.useCallback(() => {
+    void updateSettings({ showAgentMapButton: false })
   }, [updateSettings])
 
   return (
@@ -152,6 +163,15 @@ const SidebarNav = React.memo(function SidebarNav() {
           active={artifactsActive}
           onOpen={openArtifactsPage}
           onHide={hideArtifactsButton}
+        />
+      ) : null}
+      {showAgentMapButton && !appRailVisible ? (
+        <SidebarPageNavButton
+          icon={Network}
+          label={t('auto.components.sidebar.SidebarNav.agentMap', 'Agent map')}
+          active={activeView === 'agent-map'}
+          onOpen={() => openAgentMapPage()}
+          onHide={hideAgentMapButton}
         />
       ) : null}
       {showSkillsButton && !appRailVisible ? (

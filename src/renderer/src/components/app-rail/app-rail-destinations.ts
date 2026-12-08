@@ -1,6 +1,7 @@
 import type { AppState } from '@/store/types'
 import { useAppStore } from '@/store/index'
 import {
+  shouldShowAgentMapButton,
   shouldShowArtifactsButton,
   shouldShowAutomationsButton,
   shouldShowHomeButton,
@@ -18,6 +19,7 @@ const DESTINATION_VISIBLE: Record<
   (settings: AppState['settings']) => boolean
 > = {
   home: shouldShowHomeButton,
+  'agent-map': shouldShowAgentMapButton,
   tasks: (settings) => settings?.showTasksButton !== false,
   automations: shouldShowAutomationsButton,
   artifacts: shouldShowArtifactsButton,
@@ -29,6 +31,7 @@ const DESTINATION_VISIBLE: Record<
 const DESTINATION_SETTING: Record<
   AppRailDestinationId,
   | 'showHomeButton'
+  | 'showAgentMapButton'
   | 'showTasksButton'
   | 'showAutomationsButton'
   | 'showArtifactsButton'
@@ -36,6 +39,7 @@ const DESTINATION_SETTING: Record<
   | 'showPluginsButton'
 > = {
   home: 'showHomeButton',
+  'agent-map': 'showAgentMapButton',
   tasks: 'showTasksButton',
   automations: 'showAutomationsButton',
   artifacts: 'showArtifactsButton',
@@ -50,6 +54,7 @@ export function setRailDestinationShown(id: AppRailDestinationId, shown: boolean
 
 const DESTINATION_OPEN: Record<AppRailDestinationId, (state: AppState) => void> = {
   home: (state) => state.openHomePage(),
+  'agent-map': (state) => state.openAgentMapPage(),
   tasks: (state) => state.openTaskPage(),
   automations: (state) => state.openAutomationsPage(),
   artifacts: (state) => state.openArtifactsPage(),
