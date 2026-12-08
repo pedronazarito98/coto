@@ -46,7 +46,7 @@ export function NativeChatSessionTitle({
         </h1>
         {pill ? (
           <span
-            className="inline-flex h-5.5 min-w-0 shrink items-center gap-1.5 rounded-full bg-muted px-2 text-2xs text-muted-foreground"
+            className="inline-flex h-5.5 min-w-0 shrink-[4] items-center gap-1.5 rounded-full bg-muted px-2 text-2xs text-muted-foreground"
             title={workspace.path}
           >
             <PillIcon className="size-3 shrink-0" aria-hidden />

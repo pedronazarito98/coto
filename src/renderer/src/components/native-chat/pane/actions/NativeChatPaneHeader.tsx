@@ -83,7 +83,7 @@ export function NativeChatPaneHeader({
   // A bot's home chat keeps the chromeless strip its banner is drawn for.
   const chrome = homeBot || !session ? 'overlay' : 'header'
   const buttonStyle = nativeChatHeaderButtonStyle(chrome)
-  const actions = (
+  const agentActions = (
     <>
       {handOff && focused ? (
         <Tooltip>
@@ -115,6 +115,11 @@ export function NativeChatPaneHeader({
           chrome={chrome}
         />
       ) : null}
+    </>
+  )
+  // Narrow panes drop these first: split and side by side live in menus too, and chat width has no room to act.
+  const layoutActions = (
+    <>
       <Tooltip>
         <TooltipTrigger asChild>
           <Button
@@ -159,7 +164,7 @@ export function NativeChatPaneHeader({
   if (chrome === 'header' && session) {
     return (
       <div
-        className="z-20 flex h-14 shrink-0 items-center gap-3 border-b border-border px-5"
+        className="z-20 flex h-14 shrink-0 items-center gap-3 border-b border-border px-5 @max-lg:gap-2 @max-lg:px-3"
         data-native-chat-session-header=""
         data-active-pane={focused ? '' : undefined}
       >
@@ -170,7 +175,10 @@ export function NativeChatPaneHeader({
             workingStartedAt={session.workingStartedAt}
             waiting={session.waiting}
           />
-          <div className="flex items-center">{actions}</div>
+          <div className="flex items-center">
+            {agentActions}
+            <div className="flex items-center @max-lg:hidden">{layoutActions}</div>
+          </div>
           <NativeChatSessionPanelButton />
         </div>
       </div>
@@ -185,7 +193,10 @@ export function NativeChatPaneHeader({
       style={HEADER_STYLE}
     >
       {homeBot ? <BotHomeBanner bot={homeBot} /> : null}
-      <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">{actions}</div>
+      <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
+        {agentActions}
+        {layoutActions}
+      </div>
     </div>
   )
 }

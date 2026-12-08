@@ -28,16 +28,22 @@ export function NativeChatSessionStatusPill({
       : null
   return (
     <span
+      title={label}
       className={cn(
-        'inline-flex h-6.5 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap',
+        'inline-flex h-6.5 shrink-0 items-center gap-1.5 rounded-full border px-2.5 text-xs font-medium whitespace-nowrap @max-xl:px-2',
         waiting
           ? 'border-agent-question/25 bg-agent-question/5 text-agent-question-text'
           : 'border-status-warning-border bg-status-warning-background text-status-warning-text'
       )}
     >
       <AgentStateDot state={waiting ? 'waiting' : 'working'} size="sm" title={null} />
-      {label}
-      {elapsed ? <span className="tabular-nums">· {elapsed}</span> : null}
+      <span className="@max-xl:sr-only">{label}</span>
+      {elapsed ? (
+        <span className="tabular-nums @max-2xs:hidden">
+          <span className="@max-xl:hidden">· </span>
+          {elapsed}
+        </span>
+      ) : null}
     </span>
   )
 }
