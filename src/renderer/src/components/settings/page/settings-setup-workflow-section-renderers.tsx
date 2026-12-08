@@ -111,6 +111,7 @@ export function renderGeneralSettingsSection(
             interactions.contentScrollRef.current?.scrollTo({ top: 0 })
           }}
           settings={model.settings}
+          defaultScope={model.defaultScope}
           updateSettings={model.updateSettings}
           updateSettingsOrThrow={model.updateSettingsOrThrow}
           hostScope={model.settingsHostScope}
@@ -275,6 +276,7 @@ export function renderWorktreesSettingsSection(
       {view.isSectionMounted('worktrees') ? (
         <WorktreesSettingsPane
           settings={model.settings}
+          defaultScope={model.defaultScope}
           updateSettings={model.updateSettings}
           updateSettingsOrThrow={model.updateSettingsOrThrow}
           displayedGitUsername={navigation.displayedGitUsername}

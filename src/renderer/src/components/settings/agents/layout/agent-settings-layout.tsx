@@ -1,9 +1,12 @@
 import { createContext, useContext } from 'react'
+import type { AgentSettingsRequest } from './agent-settings-selection'
 
 /** Settings that apply to every agent, shown around the launch defaults in the "All agents" view. */
 export type AgentSettingsGeneralContent = {
   lead: React.ReactNode
   trail: React.ReactNode
+  /** The view a link or search result last asked for. */
+  request: AgentSettingsRequest | null
 }
 
 const GeneralContext = createContext<AgentSettingsGeneralContent | null>(null)

@@ -8,7 +8,6 @@ import { AgentCatalogRow, type AgentCatalogRowProps } from '../launch/AgentCatal
 import { getAgentSettingsRowId } from '../agent-settings-navigation'
 import { AgentChoiceProvider, type AgentSettingsGeneralContent } from './agent-settings-layout'
 import {
-  agentSettingsSelectionForTarget,
   resolveAgentSettingsSelection,
   type AgentSettingsSelection
 } from './agent-settings-selection'
@@ -40,17 +39,17 @@ export function AgentSettingsMasterDetail({
   getRowProps: (agent: AgentCatalogEntry, isDetected: boolean) => AgentCatalogRowProps
 }): React.JSX.Element {
   const query = useAppStore((state) => state.settingsSearchQuery)
-  const target = useAppStore((state) => state.settingsNavigationTarget)
+  const request = general.request
   const searching = query.trim() !== ''
-  const [picked, setPicked] = useState<AgentSettingsSelection | null>(() =>
-    target?.pane === 'agents' ? agentSettingsSelectionForTarget(target.sectionId) : null
+  const [picked, setPicked] = useState<AgentSettingsSelection | null>(
+    () => request?.selection ?? null
   )
   // Why in render: a link or a new search must change the view before its target is scrolled to.
-  const [seen, setSeen] = useState({ target, searching })
-  if (seen.target !== target || seen.searching !== searching) {
-    setSeen({ target, searching })
-    if (seen.target !== target && target?.pane === 'agents' && target.sectionId) {
-      setPicked(agentSettingsSelectionForTarget(target.sectionId))
+  const [seen, setSeen] = useState({ request, searching })
+  if (seen.request !== request || seen.searching !== searching) {
+    setSeen({ request, searching })
+    if (seen.request !== request && request) {
+      setPicked(request.selection)
     } else if (searching && !seen.searching) {
       setPicked(null)
     }

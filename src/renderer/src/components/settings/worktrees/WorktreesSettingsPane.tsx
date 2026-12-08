@@ -1,4 +1,5 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { runtimeTargetEnvironmentId } from '@/runtime/rpc/targets/runtime-client-target'
 import { useTranslate } from '@/i18n/use-translate'
 import { useAppStore } from '@/store/index'
@@ -16,6 +17,7 @@ import { formatWorkspaceCleanupRuleSummary } from '../workspace-cleanup/workspac
 /** Settings › Worktrees: where new worktrees go, how their branches start, and their cleanup. */
 export function WorktreesSettingsPane({
   settings,
+  defaultScope,
   updateSettings,
   updateSettingsOrThrow,
   displayedGitUsername,
@@ -23,6 +25,8 @@ export function WorktreesSettingsPane({
   showCleanup
 }: {
   settings: GlobalSettings
+  /** The host new worktrees and their visibility defaults go to. */
+  defaultScope: RuntimeClientTarget
   updateSettings: (updates: Partial<GlobalSettings>) => void
   updateSettingsOrThrow: (updates: Partial<GlobalSettings>) => void | Promise<void>
   displayedGitUsername: string
@@ -32,7 +36,7 @@ export function WorktreesSettingsPane({
 }): React.JSX.Element {
   const t = useTranslate()
   const openInDraft = useOpenInMenuDraft(settings.openInApplications)
-  const support = useWorktreeVisibilityDefaultsSupport(settings)
+  const support = useWorktreeVisibilityDefaultsSupport(defaultScope)
   const hostKey = runtimeTargetEnvironmentId(hostScope.target) ?? 'local'
   const shared = {
     settings,

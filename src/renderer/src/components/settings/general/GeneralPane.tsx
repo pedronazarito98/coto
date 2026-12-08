@@ -1,6 +1,7 @@
 import type React from 'react'
 import { useEffect, useRef } from 'react'
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { useAppStore } from '../../../store/index'
 import { CliSection } from '../cli/install/CliSection'
 import { GeneralEditorSettingsSection } from '../editor/GeneralEditorSettingsSection'
@@ -59,6 +60,8 @@ const EMPTY_WSL_DISTROS: string[] = []
 
 type GeneralPaneProps = {
   settings: GlobalSettings
+  /** The host new worktrees and their visibility defaults go to. */
+  defaultScope: RuntimeClientTarget
   updateSettings: (updates: Partial<GlobalSettings>) => void
   updateSettingsOrThrow?: (updates: Partial<GlobalSettings>) => void | Promise<void>
   fontSuggestions: string[]
@@ -97,7 +100,7 @@ function GeneralPaneView({
   // This owner survives search presentation changes, but ends when its selected page is left.
   const openInDraft = useOpenInMenuDraft(props.settings.openInApplications)
   const { defaultsSupported, sourceDefaultsSupported } = useWorktreeVisibilityDefaultsSupport(
-    props.settings
+    props.defaultScope
   )
   if (query.trim() === '' && subPage) {
     return subPage === 'editor' ? (

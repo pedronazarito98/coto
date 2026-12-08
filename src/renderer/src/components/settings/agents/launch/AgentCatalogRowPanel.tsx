@@ -54,7 +54,9 @@ export function AgentCatalogRowPanel({
           controlRef={permissionRef}
         />
       )}
-      {!isDetected && launchChoiceEditor?.(permissionRef)}
+      {!isDetected && launchChoiceEditor ? (
+        <LaunchChoiceEditorSlot render={launchChoiceEditor} anchor={permissionRef} />
+      ) : null}
       {!isDetected && (
         <div>
           <AgentCommandOverrideInput
@@ -81,7 +83,9 @@ export function AgentCatalogRowPanel({
             onSaveOverride={onSaveOverride}
           />
           <div className="mt-2">
-            {launchChoiceEditor?.(permissionRef) ?? (
+            {launchChoiceEditor ? (
+              <LaunchChoiceEditorSlot render={launchChoiceEditor} anchor={permissionRef} />
+            ) : (
               <AgentDefaultArgsInput
                 key={agentId}
                 defaultArgs={defaultArgs}
@@ -145,4 +149,15 @@ export function AgentCatalogRowPanel({
       )}
     </>
   )
+}
+
+/** Renders the choice editor as a component, so the permission anchor is never read during render. */
+function LaunchChoiceEditorSlot({
+  render,
+  anchor
+}: {
+  render: (permissionControlRef: React.Ref<HTMLDivElement>) => React.ReactNode
+  anchor: React.Ref<HTMLDivElement>
+}): React.ReactNode {
+  return render(anchor)
 }

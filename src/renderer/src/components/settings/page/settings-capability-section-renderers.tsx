@@ -38,6 +38,7 @@ export function renderAgentsSettingsSection(
           hostScope={model.settingsHostScope}
           showDeleteAgentHistory
           masterDetail
+          selectionRequest={model.agentSettingsRequest}
           surfaceSection={
             // A web page's server is set from a desktop; its caption names "this computer".
             model.showDesktopOnlySettings || model.settingsHostScope.target.kind === 'local' ? (

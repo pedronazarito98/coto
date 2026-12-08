@@ -1,5 +1,6 @@
 import { cancelSettingsListReveal } from '../section-layout/settings-list-scroll'
 import { useCallback } from 'react'
+import { nextAgentSettingsRequest } from '../agents/layout/agent-settings-selection'
 import type { SettingsNavGroup } from '@/components/settings/navigation/settings-navigation-types'
 import { translate } from '@/i18n/i18n'
 import type { Translate } from '@/i18n/use-translate'
@@ -19,6 +20,7 @@ export function useSettingsNavigationActions(
     | 'setHighlightedSettingsTarget'
     | 'generalSubPage'
     | 'setGeneralSubPage'
+    | 'setAgentSettingsRequest'
     | 'setMcpServerSubPage'
     | 'activeSectionId'
     | 'setActiveSectionId'
@@ -33,6 +35,7 @@ export function useSettingsNavigationActions(
     activeSectionId,
     setHighlightedSettingsTarget,
     setGeneralSubPage,
+    setAgentSettingsRequest,
     setMcpServerSubPage,
     setActiveSectionId,
     setPendingNavRequestTick,
@@ -102,6 +105,10 @@ export function useSettingsNavigationActions(
         }
         releaseNativeAccounts()
       }
+      if (sectionId === 'agents' && result.targetId !== sectionId) {
+        // Agents shows one agent at a time; open the one this result's row belongs to.
+        setAgentSettingsRequest((previous) => nextAgentSettingsRequest(previous, result.targetId))
+      }
       cancelSettingsListReveal()
       setHighlightedSettingsTarget(null)
       cancelPendingSettingsTargetFocus({ pendingFocusTargetRef, pendingFocusWatchRef })
@@ -112,6 +119,7 @@ export function useSettingsNavigationActions(
     },
     [
       activeSectionId,
+      setAgentSettingsRequest,
       confirmDiscardSourceControlAiPromptChanges,
       pendingNavSectionRef,
       pendingScrollTargetRef,

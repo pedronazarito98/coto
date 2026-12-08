@@ -46,3 +46,16 @@ export function agentSettingsSelectionForTarget(
     ? null
     : (agentFromSettingsRowId(sectionId) ?? 'general')
 }
+
+/** A Settings link or search result asking Agents for a view; a new serial repeats the same ask. */
+export type AgentSettingsRequest = { selection: AgentSettingsSelection | null; serial: number }
+
+export function nextAgentSettingsRequest(
+  previous: AgentSettingsRequest | null,
+  sectionId: string | undefined
+): AgentSettingsRequest {
+  return {
+    selection: agentSettingsSelectionForTarget(sectionId),
+    serial: (previous?.serial ?? 0) + 1
+  }
+}

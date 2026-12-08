@@ -1,9 +1,8 @@
-import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
+import type { RuntimeClientTarget } from '../../../../../shared/remote-runtime/host-catalog/runtime-client-target'
 import { useAppStore } from '../../../store/index'
-import { defaultScopeHost } from '@/runtime/hosts/selection/default-creation-host'
 
 /** Whether the default host can store external-worktree visibility defaults, and per-source ones. */
-export function useWorktreeVisibilityDefaultsSupport(settings: GlobalSettings): {
+export function useWorktreeVisibilityDefaultsSupport(target: RuntimeClientTarget): {
   defaultsSupported: boolean
   sourceDefaultsSupported: boolean
 } {
@@ -13,7 +12,6 @@ export function useWorktreeVisibilityDefaultsSupport(settings: GlobalSettings): 
   const defaultsRuntimeId = useAppStore(
     (state) => state.worktreeVisibilityDefaultsSupportedRuntimeEnvironmentId
   )
-  const target = defaultScopeHost(settings)
   const defaultsSupported = target.kind === 'local' || target.environmentId === defaultsRuntimeId
   return {
     defaultsSupported,
