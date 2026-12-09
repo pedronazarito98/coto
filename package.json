@@ -1,6 +1,6 @@
 {
   "name": "coto",
-  "version": "1.4.289",
+  "version": "1.4.290",
   "description": "Next-gen IDE for parallel agentic development",
   "author": "Coto",
   "bin": {
