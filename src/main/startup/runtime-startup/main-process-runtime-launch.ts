@@ -53,6 +53,7 @@ function installRuntimeRpc(
     orcadSidecar: isOrcadSidecarLaunch(),
     serveOptions
   })
+  const installRemoteHooks = state.core.installRemoteManagedAgentHooks
   const runtimeRpc = new OrcaRuntimeRpcServer({
     runtime,
     // Pairing must use pre-setName canonical userData or restarts can lose devices.
@@ -60,6 +61,11 @@ function installRuntimeRpc(
     enableWebSocket: true,
     // STA-2370: desktop stays loopback until pairing; serve explicitly opts into remote access and E2E needs harness-wide bind.
     exposeNetworkByDefault: Boolean(serveOptions) || isE2E,
+    onRemoteRuntimeClientReady: installRemoteHooks && {
+      notify: installRemoteHooks,
+      // A default serve link is also used by local browsers. A configured address can front a tunnel.
+      includeForwardedPairings: serveOptions === null || Boolean(serveOptions.pairingAddress)
+    },
     ...(pinnedBindHost !== undefined ? { pinnedBindHost } : {}),
     ...(serveOptions
       ? {
@@ -84,7 +90,9 @@ function installRuntimeRpc(
   })
   state.core.runtimeRpc = runtimeRpc
   runtime.setAgentSenderPeerKey(() => runtimeRpc.getE2EEPublicKey())
-  runtimeRpc.setMobileDesktopRelayHosts(createRuntimeEnvironmentMobileRelayHosts())
+  runtimeRpc.setMobileDesktopRelayHosts(
+    createRuntimeEnvironmentMobileRelayHosts(() => state.nativeSettings ?? state.store)
+  )
   registerLazyRuntimePairingHandlers(runtimeRpc)
   // Pairing and revocation complete in main with no renderer call, so push them to open lists.
   runtimeRpc.setOnPairedDevicesChanged(() => {

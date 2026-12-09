@@ -1,8 +1,12 @@
 import { OrcaAccountService } from '../orca-profiles/orca-account-service'
 import { botAccountSwitchBlocker } from '../bots/bot-account-switch-blocker'
-import { mainProcessConnectorCloud } from './cloud-startup/main-process-connector-startup'
+import {
+  mainProcessConnectorCloud,
+  refreshSharedBotHosts
+} from './cloud-startup/main-process-connector-startup'
 import { mainProcessState as state } from './main-process-state'
 import { redeclarePairedDesktopAccounts } from '../ipc/runtime-environments/connections/runtime-environment-request-connections'
+import { broadcastOrcaProfileAuthStatusChanged } from '../ipc/profiles/orca-profile-auth-status-broadcast'
 import { scheduleTeamPolicyRefresh } from '../orca-profiles/cloud-auth/team-policy-refresh'
 
 export function createDesktopOrcaAccountService(
@@ -17,12 +21,19 @@ export function createDesktopOrcaAccountService(
     hooks: {
       onAuthMutation: () => {
         mainProcessConnectorCloud()?.accountChanged()
+        refreshSharedBotHosts()
         redeclarePairedDesktopAccounts()
+        broadcastOrcaProfileAuthStatusChanged()
       },
       onSignedIn: () => mainProcessConnectorCloud()?.signedIn(),
-      onBeforeSignOut: () => mainProcessConnectorCloud()?.signOutStarted(),
+      onBeforeSignOut: () => {
+        mainProcessConnectorCloud()?.signOutStarted()
+        // Sharing hides now, not once the logout request returns.
+        refreshSharedBotHosts()
+      },
       onAfterSignOut: () => {
         mainProcessConnectorCloud()?.signOutFinished()
+        refreshSharedBotHosts()
         redeclarePairedDesktopAccounts()
       }
     }

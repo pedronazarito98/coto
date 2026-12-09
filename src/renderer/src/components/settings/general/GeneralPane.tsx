@@ -24,7 +24,6 @@ import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { SettingsNavigationRow } from '../form-controls/SettingsNavigationRow'
 import { useTranslate } from '@/i18n/use-translate'
 import { DefaultWindowsProjectRuntimeSetting } from './project-runtime/DefaultWindowsProjectRuntimeSetting'
-import { useWorktreeVisibilityDefaultsSupport } from './use-worktree-visibility-defaults-support'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { GeneralConfirmationsSection } from './GeneralConfirmationsSection'
 import { GeneralSearchResults } from './GeneralSearchResults'
@@ -63,7 +62,6 @@ type GeneralPaneProps = {
   /** The host new worktrees and their visibility defaults go to. */
   defaultScope: RuntimeClientTarget
   updateSettings: (updates: Partial<GlobalSettings>) => void
-  updateSettingsOrThrow?: (updates: Partial<GlobalSettings>) => void | Promise<void>
   fontSuggestions: string[]
   onRequestFontSuggestions?: () => void
   wslSupportedPlatform?: boolean
@@ -99,20 +97,11 @@ function GeneralPaneView({
   const t = useTranslate()
   // This owner survives search presentation changes, but ends when its selected page is left.
   const openInDraft = useOpenInMenuDraft(props.settings.openInApplications)
-  const { defaultsSupported, sourceDefaultsSupported } = useWorktreeVisibilityDefaultsSupport(
-    props.defaultScope
-  )
   if (query.trim() === '' && subPage) {
     return subPage === 'editor' ? (
       <GeneralEditorSettingsSection {...props} />
     ) : (
-      <GeneralWorkspaceSettingsSection
-        {...props}
-        page={subPage}
-        openInDraft={openInDraft}
-        defaultsSupported={defaultsSupported}
-        sourceDefaultsSupported={sourceDefaultsSupported}
-      />
+      <GeneralWorkspaceSettingsSection {...props} page={subPage} openInDraft={openInDraft} />
     )
   }
   const showNavigation = matchesSettingsSearch(query, {

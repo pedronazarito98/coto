@@ -81,8 +81,10 @@ export const getAdvancedSearchEntry = createLocalizedCatalog(
     }) satisfies Record<string, SettingsSearchEntry>
 )
 
-export const getAdvancedPaneSearchEntries = createLocalizedCatalog((): SettingsSearchEntry[] => [
-  ...getAdvancedNetworkSearchEntries(),
-  getAdvancedSearchEntry().http1Compatibility,
-  getAdvancedSearchEntry().uninstall
-])
+export function getAdvancedPaneSearchEntries(): SettingsSearchEntry[] {
+  return [
+    ...getAdvancedNetworkSearchEntries(),
+    getAdvancedSearchEntry().http1Compatibility,
+    getAdvancedSearchEntry().uninstall
+  ]
+}

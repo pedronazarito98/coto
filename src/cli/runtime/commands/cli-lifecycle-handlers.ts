@@ -50,6 +50,10 @@ async function runClaudeAgentTeams(env: Record<string, string>, args: string[]):
 }
 
 export const CORE_HANDLERS: Record<string, CommandHandler> = {
+  triage: async ({ rawArgs }) => {
+    const { runTriageCommand } = await import('../../triage/triage-command.js')
+    await runTriageCommand(rawArgs ?? [])
+  },
   'claude-teams': async ({ client, rawArgs }) => {
     if (process.platform === 'win32') {
       throw new RuntimeClientError(

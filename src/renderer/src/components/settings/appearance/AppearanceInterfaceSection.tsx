@@ -9,9 +9,8 @@ import { SettingsGroupDisclosure } from '../section-layout/SettingsGroupDisclosu
 import { useAppStore } from '../../../store/index'
 import { useShortcutKeyComboDetails } from '@/lib/keyboard/useShortcutLabel'
 import { ShortcutHintList } from './AppearanceShortcutHintList'
-import { FontAutocomplete } from './fonts/FontAutocomplete'
+import { AppFontFamilyControl } from './fonts/AppFontFamilyControl'
 import { SettingsRow, SettingsSwitchRow } from '../form-controls/SettingsFormControls'
-import { DEFAULT_APP_FONT_FAMILY } from '../../../../../shared/app-lifecycle/appearance/app-font-family'
 import { getTitlebarEntries, getTypographyEntries, getZoomEntries } from './appearance-search'
 import { getMenuBarIconEntries, getSystemTrayEntries } from './appearance-system-presence-search'
 import { SHOW_UI_LANGUAGE_SETTING } from '@/i18n/supported-languages'
@@ -101,14 +100,11 @@ export function AppearanceInterfaceSection({
         <SettingsRow
           label={t('auto.components.settings.AppearancePane.657a7230a2', 'IDE font')}
           control={
-            <FontAutocomplete
+            <AppFontFamilyControl
               value={settings.appFontFamily}
               suggestions={fontSuggestions}
-              placeholder={DEFAULT_APP_FONT_FAMILY}
+              updateSettings={updateSettings}
               onRequestSuggestions={onRequestFontSuggestions}
-              onChange={(value) =>
-                updateSettings({ appFontFamily: value.trim() || DEFAULT_APP_FONT_FAMILY })
-              }
             />
           }
         />

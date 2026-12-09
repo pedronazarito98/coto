@@ -130,7 +130,11 @@ export type IGitProvider = {
   fetchRemote(worktreePath: string, pushTarget?: GitPushTarget): Promise<void>
   syncForkDefaultBranch(
     worktreePath: string,
-    expectedUpstream: GitForkSyncExpectedUpstream
+    expectedUpstream: GitForkSyncExpectedUpstream,
+    resolveForkParent?: (
+      originPath: string,
+      signal: AbortSignal
+    ) => Promise<GitForkSyncExpectedUpstream | null>
   ): Promise<GitForkSyncResult>
   autoPullDefaultBranch(
     worktreePath: string,

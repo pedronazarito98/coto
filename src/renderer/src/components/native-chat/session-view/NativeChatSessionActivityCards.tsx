@@ -85,12 +85,14 @@ function ContextCard({
           style={{ width: `${readout.filled}%` }}
         />
       </div>
-      <div className="text-xs text-muted-foreground">
-        {t('auto.components.sessionView.contextTokens', '{{used}} of {{window}} tokens', {
-          used: readout.used,
-          window: readout.window
-        })}
-      </div>
+      {readout.tokens ? (
+        <div className="text-xs text-muted-foreground">
+          {t('auto.components.sessionView.contextTokens', '{{used}} of {{window}} tokens', {
+            used: readout.tokens.used,
+            window: readout.tokens.window
+          })}
+        </div>
+      ) : null}
     </HomeRailCard>
   )
 }

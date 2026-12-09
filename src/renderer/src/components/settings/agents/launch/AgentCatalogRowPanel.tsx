@@ -9,6 +9,7 @@ import {
 } from '../../../agent/launch-settings/AgentLaunchDefaultsEditor'
 import { AgentPermissionMenu } from '../../../agent/launch-settings/AgentPermissionMenu'
 import type { AgentCatalogRowProps } from './AgentCatalogRow'
+import { acpChatCommandIgnoringTerminal } from '../../../../../../shared/agent-launch/catalog/acp-chat-command-display'
 
 /** An agent's launch editors: its row's expanded panel, and the Settings detail view. */
 export function AgentCatalogRowPanel({
@@ -37,8 +38,18 @@ export function AgentCatalogRowPanel({
     launchChoiceEditor,
     permission,
     permissionChoice,
-    chatRuntime
+    chatRuntime,
+    opensAs
   } = row
+  const chatCommand =
+    opensAs?.value === 'chat' ? acpChatCommandIgnoringTerminal(agentId) : undefined
+  const chatCommandNote = chatCommand
+    ? t(
+        'settings.agents.chatCommandTerminalOnly',
+        'The Command setting only applies when {{agent}} opens in the CLI. Chats launch {{agent}} with {{command}}.',
+        { agent: label, command: chatCommand }
+      )
+    : undefined
   return (
     <>
       {chatRuntime}
@@ -64,6 +75,7 @@ export function AgentCatalogRowPanel({
             defaultCmd={defaultCmd}
             cmdOverride={cmdOverride}
             onSaveOverride={onSaveOverride}
+            note={chatCommandNote}
           />
           <p className="mt-2 text-[11px] text-muted-foreground">
             {t(
@@ -81,6 +93,8 @@ export function AgentCatalogRowPanel({
             defaultCmd={defaultCmd}
             cmdOverride={cmdOverride}
             onSaveOverride={onSaveOverride}
+            disabled={chatCommand !== undefined}
+            note={chatCommandNote}
           />
           <div className="mt-2">
             {launchChoiceEditor ? (

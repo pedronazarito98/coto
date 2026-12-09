@@ -1,6 +1,7 @@
 import { ghExecFileAsync } from '../../../git/command-runner/hosted-cli/gh-exec-file'
 import { acquire, release } from '../../execution/github-operation-slots'
 import { runAsDefaultWslCliUserAct } from '../../../git/command-runner/hosted-cli/default-wsl-cli-fallback'
+import { noteRateLimitSpend } from '../../api/rate-limit'
 export const ORCA_REPO = 'pedronazarito98/coto'
 
 // Bound optional star prompts more tightly than user work; failures can fall back to the browser.
@@ -21,6 +22,7 @@ export async function starOrca(): Promise<boolean> {
         timeout: STAR_GH_TIMEOUT_MS
       })
     )
+    noteRateLimitSpend('core', 1)
     return true
   } catch {
     return false

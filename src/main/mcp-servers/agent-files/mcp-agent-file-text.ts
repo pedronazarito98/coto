@@ -1,5 +1,5 @@
 // Coto's entries in an agent's own MCP file, edited as text so every other byte stays as written.
-// Grok's TOML holds them in one marker block per Coto; Cursor's and Droid's JSON can't carry a marker,
+// Grok's TOML holds them in one marker block per Coto; the other agents' JSON can't carry a marker,
 // so an entry there is Coto's only while it still holds exactly what Coto wrote (the ledger's copy).
 import { isDeepStrictEqual } from 'node:util'
 import type { McpFileAgent } from '../../../shared/mcp-servers/mcp-servers'
@@ -28,7 +28,8 @@ export type McpAgentFileFormat = 'toml' | 'json'
 const SERVERS_KEY: Record<McpFileAgent, string> = {
   grok: 'mcp_servers',
   cursor: 'mcpServers',
-  droid: 'mcpServers'
+  droid: 'mcpServers',
+  antigravity: 'mcpServers'
 }
 
 export type McpAgentFileEdit = {
