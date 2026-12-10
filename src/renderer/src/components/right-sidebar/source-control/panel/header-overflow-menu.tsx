@@ -1,5 +1,13 @@
 import React from 'react'
-import { GitGraph, MessageSquare, MoreHorizontal, RefreshCw, Settings2, Unlink } from 'lucide-react'
+import {
+  GitGraph,
+  MessageSquare,
+  MoreHorizontal,
+  RefreshCw,
+  Route,
+  Settings2,
+  Unlink
+} from 'lucide-react'
 import type { Worktree } from '../../../../../../shared/worktree/types'
 import type { SourceControlViewMode } from '../../../../../../shared/ui-chrome/ui-chrome-types'
 import { Button } from '@/components/ui/button'
@@ -28,6 +36,9 @@ export type SourceControlPanelActions = {
   /** Absent where the context has no Git history (folders). */
   onOpenGitGraph?: () => void
   gitGraphDisabled: boolean
+  /** Opens every change in the diff view and starts the guided review tour there. */
+  onOpenDiffTour?: () => void
+  diffTourDisabled?: boolean
 }
 
 export function SourceControlHeaderOverflowMenu({
@@ -79,6 +90,15 @@ export function SourceControlHeaderOverflowMenu({
               >
                 <GitGraph className="size-3.5" />
                 {t('auto.components.right.sidebar.SourceControl.gitGraphButton', 'Graph')}
+              </DropdownMenuItem>
+            ) : null}
+            {panelActions.onOpenDiffTour ? (
+              <DropdownMenuItem
+                disabled={panelActions.diffTourDisabled}
+                onSelect={panelActions.onOpenDiffTour}
+              >
+                <Route className="size-3.5" />
+                {t('components.diffTour.openShort', 'Review tour')}
               </DropdownMenuItem>
             ) : null}
             <DropdownMenuItem onSelect={panelActions.onChangeBaseRef}>

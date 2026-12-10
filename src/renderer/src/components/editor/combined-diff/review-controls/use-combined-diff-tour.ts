@@ -1,7 +1,12 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import type { DiffSection } from '../../diff/sections/diff-section-types'
 import { diffTourEditFileFromContents } from '../../../../../../shared/diff-tour/diff-tour-hunks'
 import type { NativeChatEditFile } from '../../../../../../shared/native-chat/tools/native-chat-edit-model'
+import {
+  hasDiffTourRequest,
+  subscribeDiffTourRequests,
+  takeDiffTourRequest
+} from '../../../diff-tour/diff-tour-open-request'
 
 function changeKind(status: string): NativeChatEditFile['changeKind'] {
   if (status === 'added' || status === 'untracked') {
@@ -28,21 +33,57 @@ function sectionEditFile(section: DiffSection): NativeChatEditFile {
 /** The diff view's sections as tour files, loading every section once the tour opens. */
 export function useCombinedDiffTour({
   sections,
-  ensureSectionLoaded
+  entryCount,
+  ensureSectionLoaded,
+  requestWorktreeId
 }: {
   sections: readonly DiffSection[]
+  /** Changes the view lists; sections are built from them after the first render. */
+  entryCount: number
   ensureSectionLoaded: (index: number) => void
+  /** The worktree whose Source Control tour request this view answers; null for commit diffs. */
+  requestWorktreeId: string | null
 }) {
-  const [open, setOpen] = useState(false)
+  // A view Source Control just opened for the tour starts with it open.
+  const [open, setOpen] = useState(
+    () => requestWorktreeId !== null && hasDiffTourRequest(requestWorktreeId)
+  )
   // Taken once every read settled: later section updates (collapse, reload) would restart planning.
   const [files, setFiles] = useState<NativeChatEditFile[] | null>(null)
   const openTour = useCallback(() => {
-    sections.forEach((_, index) => ensureSectionLoaded(index))
     setFiles(null)
     setOpen(true)
-  }, [ensureSectionLoaded, sections])
-  const settled = sections.every((section) => section.diffResult !== null || section.error)
-  if (open && settled && files === null) {
+  }, [])
+
+  useEffect(() => {
+    if (requestWorktreeId === null) {
+      return
+    }
+    if (open) {
+      takeDiffTourRequest(requestWorktreeId)
+    }
+    // An already open view answers a later request.
+    return subscribeDiffTourRequests(() => {
+      if (takeDiffTourRequest(requestWorktreeId)) {
+        openTour()
+      }
+    })
+  }, [open, openTour, requestWorktreeId])
+
+  const waiting = open && files === null
+  useEffect(() => {
+    if (waiting) {
+      sections.forEach((section, index) => {
+        if (section.diffResult === null && !section.error) {
+          ensureSectionLoaded(index)
+        }
+      })
+    }
+  }, [ensureSectionLoaded, sections, waiting])
+
+  const built = sections.length > 0 || entryCount === 0
+  const settled = built && sections.every((section) => section.diffResult !== null || section.error)
+  if (waiting && settled) {
     setFiles(sections.map(sectionEditFile))
   }
   return { open, setOpen, openTour, files }

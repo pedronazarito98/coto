@@ -123,7 +123,15 @@ export default function CombinedDiffViewer({
     setSections
   })
 
-  const tour = useCombinedDiffTour({ sections, ensureSectionLoaded })
+  const tour = useCombinedDiffTour({
+    sections,
+    entryCount: entrySet.entries.length,
+    ensureSectionLoaded,
+    requestWorktreeId:
+      file.diffSource === 'combined-uncommitted' || file.diffSource === 'combined-all'
+        ? file.worktreeId
+        : null
+  })
 
   // Share one incremental scan across virtualizer keys, restore signals and toolbar collapse state.
   const sectionRowKeys = useCombinedDiffSectionRowKeys({ generation, sections })

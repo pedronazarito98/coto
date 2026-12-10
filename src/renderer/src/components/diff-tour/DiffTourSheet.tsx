@@ -13,10 +13,11 @@ import { getRelativePathInsideRoot } from '@/lib/path'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatEditFile } from '../../../../shared/native-chat/tools/native-chat-edit-model'
 import type { DiffTourHunk } from '../../../../shared/diff-tour/diff-tour-types'
-import { DiffTourHunkView, diffTourHunkCommentRange, diffTourHunkExcerpt } from './DiffTourHunkView'
+import { DiffTourHunkView, diffTourHunkExcerpt } from './DiffTourHunkView'
 import { useDiffTourPlan } from './use-diff-tour-plan'
 import { diffTourKindLabel, diffTourStepCopy } from './diff-tour-step-copy'
 import { submitDiffTourComment, type DiffTourCommentTarget } from './diff-tour-comment-send'
+import { resolveDiffTourCommentRange } from './diff-tour-hunk-locate'
 
 function isTypingTarget(target: EventTarget | null): boolean {
   return (
@@ -127,7 +128,7 @@ function DiffTourContent({
       { worktreeId, commentSource, chatSessionId },
       {
         filePath: displayPath(hunk),
-        range: diffTourHunkCommentRange(hunk),
+        range: await resolveDiffTourCommentRange(hunk, { worktreeId, worktreePath }),
         body,
         excerpt: diffTourHunkExcerpt(hunk)
       }
