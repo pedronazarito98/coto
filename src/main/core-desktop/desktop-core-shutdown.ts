@@ -1,4 +1,5 @@
 import type { DesktopCore } from './desktop-core'
+import { stopAutomationBacklog } from '../automations/backlog/automation-backlog-scheduler'
 import type { DesktopCoreProfile } from './desktop-core-startup-failure'
 import type { NamedQuitTeardown } from '../startup/quit/quit-teardown-deadline'
 import { settleWithinMs } from '../startup/quit/quit-teardown-deadline'
@@ -52,6 +53,7 @@ function stopPluginsAndSessions(
   // Final stats flush closes working sessions synchronously; quit supplies no terminating hook to preserve their duration.
   core.starNag?.stop()
   core.automations?.stop()
+  stopAutomationBacklog()
   core.stopTeamPolicyRefresh?.()
   core.stopTeamPolicyRefresh = null
   core.stopTeamPluginPolicy?.()

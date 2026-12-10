@@ -1,4 +1,4 @@
-import type { BrowserWindow } from 'electron'
+import { app, type BrowserWindow } from 'electron'
 import { registerCoreHandlers } from '../../ipc/register-core-handlers/register-core-handlers'
 import { attachMainWindowServices } from '../../window/attach-main-window-services'
 import { initTccPromptNotice } from '../../macos-permissions/macos-tcc-prompt-notice'
@@ -146,6 +146,15 @@ async function installMainWindowCoreServices(
     throw new Error('Main window closed while preparing services')
   }
   automations.start()
+  void import('../../automations/backlog/automation-backlog-scheduler').then(
+    ({ startAutomationBacklog }) =>
+      startAutomationBacklog({
+        store,
+        automations,
+        readRateLimits: () => rateLimits.getState(),
+        userDataPath: app.getPath('userData')
+      })
+  )
   await attachMainWindowServices(
     window,
     store,

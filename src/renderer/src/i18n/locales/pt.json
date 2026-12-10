@@ -9092,7 +9092,32 @@
           "keywordAgent": "agente",
           "keywordRuns": "execuções",
           "d92f253d2d": "Mostrar Botão de Automações",
-          "9cb6e73d53": "Abrir Automações"
+          "9cb6e73d53": "Abrir Automações",
+          "backlog": {
+            "title": "Backlog",
+            "description": "Tarefas pequenas que rodam com a cota que seria perdida. Cada item ganha uma worktree nova e termina num pull request em rascunho.",
+            "enabled": "Rodar o backlog",
+            "enabledDescription": "Começa itens quando a janela de uso reseta em até uma hora com pelo menos 20% sobrando, ou no horário noturno. Para quando 95% de qualquer janela foi usado.",
+            "night": "Horário noturno",
+            "nightDescription": "Os itens também rodam entre estes horários. Use o mesmo horário nos dois para desligar.",
+            "nightStart": "De",
+            "to": "até",
+            "nightEnd": "Até",
+            "concurrent": "Itens ao mesmo tempo",
+            "agent": "Agente",
+            "agentDescription": "O uso do plano dele decide quando os itens rodam.",
+            "model": "Modelo",
+            "modelPlaceholder": "Padrão do agente",
+            "items": "Itens",
+            "open": "Abrir backlog",
+            "permission": "Permissões",
+            "permissionDescription": "Ninguém está lá para aprovar passos. Automático deixa o modo auto do agente decidir; Do agente pode parar o run no primeiro pedido de aprovação.",
+            "permissionAuto": "Automático",
+            "permissionOwn": "Do agente"
+          },
+          "keywordBacklog": "backlog",
+          "keywordQuota": "cota",
+          "keywordNight": "noite"
         },
         "SshPassphraseDialog": {
           "d5a234456f": "Cancelar",
@@ -16780,6 +16805,25 @@
           "attention": "Precisam de atenção",
           "active": "Ativas",
           "paused": "Pausadas"
+        },
+        "backlog": {
+          "added": "Adicionado ao backlog",
+          "title": "Backlog",
+          "description": "Tarefas pequenas que o Coto roda com a cota que você perderia. Cada uma ganha uma worktree nova e termina num pull request em rascunho.",
+          "project": "Projeto",
+          "noProject": "Nenhum projeto",
+          "prompt": "Tarefa",
+          "promptPlaceholder": "Descreva uma mudança pequena e independente",
+          "priority": "Prioridade (opcional)",
+          "priorityHelp": "Maior roda primeiro. Com a mesma prioridade, a mais antiga roda primeiro.",
+          "queue": "No backlog deste projeto",
+          "running": "Rodando",
+          "queued": "Na fila",
+          "remove": "Remover",
+          "off": "O backlog está desligado, então os itens esperam até você ligá-lo.",
+          "openSettings": "Abrir configurações",
+          "close": "Fechar",
+          "add": "Adicionar ao backlog"
         }
       },
       "TaskPage": {
@@ -20268,10 +20312,15 @@
                 "newQuickCommand": "novo comando rápido",
                 "browserRight": "navegador à direita",
                 "splitBrowser": "navegador dividido",
-                "browserSplit": "divisão do navegador"
+                "browserSplit": "divisão do navegador",
+                "addBacklog": "adicionar backlog",
+                "backlog": "backlog",
+                "leftoverQuota": "cota sobrando"
               },
               "newBrowserTabSplitRight": "Nova guia do navegador na divisão direita",
-              "newBrowserTabSplitRightDescription": "Abra uma guia do navegador em uma nova divisão à direita."
+              "newBrowserTabSplitRightDescription": "Abra uma guia do navegador em uma nova divisão à direita.",
+              "addBacklogItem": "Adicionar ao Backlog",
+              "addBacklogItemDescription": "Pôr na fila uma tarefa pequena para rodar com a cota que sobra."
             }
           },
           "palette": {
@@ -22040,6 +22089,17 @@
           "nothingPlanned": "Nada agendado.",
           "nothingDone": "Nada registrado.",
           "more": "+{{count}} a mais"
+        },
+        "backlog": {
+          "failed": "Falhou",
+          "retry": "Pôr na fila de novo",
+          "noPr": "Terminou sem pull request",
+          "title": "Backlog",
+          "add": "Adicionar ao backlog",
+          "summary": "Última noite: {{ran}} rodaram · {{prs}} pull requests · {{failed}} falharam",
+          "queued": "{{count}} na fila",
+          "empty": "Coloque tarefas pequenas na fila para rodar com a cota que seria perdida.",
+          "turnOn": "Ligar nas configurações"
         }
       },
       "PaletteKindChips": {
@@ -22124,7 +22184,8 @@
       "projectViews": {
         "label": "Visualização do projeto",
         "map": "Mapa",
-        "branches": "Branches"
+        "branches": "Branches",
+        "backlog": "Backlog"
       },
       "pullRequests": {
         "assignedIssues": "Atribuídas a você",
