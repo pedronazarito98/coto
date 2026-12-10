@@ -68,6 +68,7 @@ import type { GoogleSetupApi } from './api/google-setup-api'
 import type { SlackHandOffApi } from './api/slack-hand-off-api'
 import type { AvatarGenerationApi } from '../shared/avatar-generation/avatar-generation-contract'
 import type { SpeechApi } from './api/speech/speech-api'
+import type { DiffTourApi } from './api/diff-tour/diff-tour-api'
 import type { SshApi } from './api/ssh/ssh-api'
 import type { PlainSshTerminalApi } from './api/terminal/plain-ssh-terminal-bridge'
 import type { LegacyRelayBridgeApi } from './api/legacy-relay-bridge-api'
@@ -209,6 +210,8 @@ export type PreloadApi = {
   agentStatus: AgentStatusApi
   runtimePairing: RuntimePairingApi
   speech: SpeechApi
+  /** Absent in the web client, where tours fall back to ordering by path. */
+  diffTour?: DiffTourApi
 }
 
 declare global {
