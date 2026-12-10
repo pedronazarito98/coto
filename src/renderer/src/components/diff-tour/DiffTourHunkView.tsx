@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { MessageSquarePlus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/class-names'
 import { useTranslate } from '@/i18n/use-translate'
 import { DiffLineCounts } from '../right-sidebar/source-control/listing/diff-line-counts'
@@ -79,6 +81,76 @@ function HunkRow({ line, gutter }: { line: NativeChatEditLine; gutter: number })
   )
 }
 
+const SEVERITY_CLASS = {
+  P1: 'text-destructive',
+  P2: 'text-status-warning-text',
+  P3: 'text-muted-foreground'
+} as const
+
+function FindingRow({
+  annotation,
+  onSend,
+  onDismiss
+}: {
+  annotation: DiffTourAnnotation & { finding: NonNullable<DiffTourAnnotation['finding']> }
+  onSend: () => Promise<void>
+  onDismiss: () => void
+}): React.JSX.Element {
+  const t = useTranslate()
+  const [sending, setSending] = useState(false)
+  const { finding } = annotation
+  return (
+    <li className={cn('space-y-1 text-xs', finding.outdated && 'opacity-60')}>
+      <div className="flex min-w-0 flex-wrap items-center gap-1.5">
+        {/* paneLabel takes its color from the parent. */}
+        <span className={SEVERITY_CLASS[finding.severity]}>
+          <Badge variant="paneLabel">{finding.severity}</Badge>
+        </span>
+        <span className="font-medium text-foreground">{annotation.source}</span>
+        {finding.line !== null ? (
+          <span className="tabular-nums text-muted-foreground">
+            {t('components.diffTour.secondOpinion.line', 'line {{line}}', { line: finding.line })}
+          </span>
+        ) : null}
+        {finding.outdated ? (
+          <span className="text-muted-foreground">
+            {t(
+              'components.diffTour.secondOpinion.outdated',
+              'Outdated: a later turn changed these lines'
+            )}
+          </span>
+        ) : null}
+      </div>
+      {/* Reviewer output is untrusted: plain text only, never markdown or links. */}
+      <p className="whitespace-pre-wrap break-words text-muted-foreground">{annotation.body}</p>
+      <div className="flex items-center gap-1">
+        {finding.sent ? (
+          <span className="text-muted-foreground">
+            {t('components.diffTour.secondOpinion.sent', 'Sent to the agent')}
+          </span>
+        ) : (
+          <>
+            <Button
+              variant="outline"
+              size="xs"
+              disabled={sending}
+              onClick={() => {
+                setSending(true)
+                void onSend().finally(() => setSending(false))
+              }}
+            >
+              {t('components.diffTour.secondOpinion.send', 'Send to agent')}
+            </Button>
+            <Button variant="ghost" size="xs" onClick={onDismiss}>
+              {t('components.diffTour.secondOpinion.dismiss', 'Dismiss')}
+            </Button>
+          </>
+        )}
+      </div>
+    </li>
+  )
+}
+
 export function DiffTourHunkView({
   hunk,
   displayPath,
@@ -86,7 +158,9 @@ export function DiffTourHunkView({
   commenting,
   onStartComment,
   onCancelComment,
-  onSubmitComment
+  onSubmitComment,
+  onSendFinding,
+  onDismissFinding
 }: {
   hunk: DiffTourHunk
   displayPath: string
@@ -95,6 +169,8 @@ export function DiffTourHunkView({
   onStartComment: () => void
   onCancelComment: () => void
   onSubmitComment: (body: string) => Promise<void>
+  onSendFinding?: (annotation: DiffTourAnnotation) => Promise<void>
+  onDismissFinding?: (annotation: DiffTourAnnotation) => void
 }): React.JSX.Element {
   const t = useTranslate()
   const gutter = hunk.lineNumbersKnown
@@ -133,13 +209,22 @@ export function DiffTourHunkView({
         </p>
       )}
       {annotations.length > 0 ? (
-        <ul className="space-y-1 border-t border-border px-2 py-1.5">
-          {annotations.map((annotation) => (
-            <li key={`${annotation.source}:${annotation.body}`} className="text-xs">
-              <span className="font-medium text-foreground">{annotation.source}</span>
-              <span className="text-muted-foreground">{` · ${annotation.body}`}</span>
-            </li>
-          ))}
+        <ul className="space-y-2 border-t border-border px-2 py-1.5">
+          {annotations.map((annotation) =>
+            annotation.finding ? (
+              <FindingRow
+                key={annotation.finding.id}
+                annotation={{ ...annotation, finding: annotation.finding }}
+                onSend={() => onSendFinding?.(annotation) ?? Promise.resolve()}
+                onDismiss={() => onDismissFinding?.(annotation)}
+              />
+            ) : (
+              <li key={`${annotation.source}:${annotation.body}`} className="text-xs">
+                <span className="font-medium text-foreground">{annotation.source}</span>
+                <span className="text-muted-foreground">{` · ${annotation.body}`}</span>
+              </li>
+            )
+          )}
         </ul>
       ) : null}
       {commenting ? (

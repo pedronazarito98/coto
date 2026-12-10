@@ -2578,7 +2578,13 @@
       "reviewedCount_one": "{{count}} reviewed",
       "reviewedCount_other": "{{count}} reviewed",
       "stepCount_one": "{{count}} step",
-      "stepCount_other": "{{count}} steps"
+      "stepCount_other": "{{count}} steps",
+      "secondOpinion": {
+        "findings_one": "Second opinion: {{count}} finding",
+        "findings_other": "Second opinion: {{count}} findings",
+        "stepFindings_one": "{{count}} finding",
+        "stepFindings_other": "{{count}} findings"
+      }
     },
     "native-chat": {
       "agentMessage": {
