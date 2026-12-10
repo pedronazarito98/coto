@@ -106,6 +106,12 @@ function refusalText(result: Exclude<OrcadManagedRestartResult, { outcome: 'rest
       'Coto couldn’t confirm whether terminals are running on this host, so it didn’t restart Coto’s server.'
     )
   }
+  if (result.liveRelays) {
+    return translate(
+      'auto.components.settings.restartServer.keptChatsRunning',
+      'This host still has kept chats. Close them and any running terminals, then restart Coto’s server.'
+    )
+  }
   return translate(
     'auto.components.settings.restartServer.terminalsRunning',
     '{{count}} terminals are still running on this host. Close them, then restart Coto’s server.',

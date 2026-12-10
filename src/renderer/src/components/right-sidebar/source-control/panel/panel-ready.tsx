@@ -17,6 +17,9 @@ import {
 import { useSourceControlScope } from './worktree-scope'
 import { SourceControlViewModeToggle } from './view-mode-toggle'
 import { SourceControlOperationRow } from './panel-operation-row'
+import { TaskFolderUnifiedSourceControl } from './TaskFolderUnifiedSourceControl'
+import { useTaskFolderSourceControlRoute } from './use-task-folder-source-control-route'
+import { ProjectSecretsMissingBanner } from './ProjectSecretsMissingBanner'
 import { requestDiffTour } from '../../../diff-tour/diff-tour-open-request'
 
 export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
@@ -46,11 +49,8 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
     handleSourceControlKeyDown,
     handleToggleSourceControlViewMode,
     hostedReview,
-    isCreatePrIntentInFlight,
-    isCreatingPr,
     isExecutingBulk,
     openHostedReviewInChecks,
-    prGenerating,
     isGitHistoryVisible,
     refreshBranchCompare,
     resolveSplitTargetGroupId,
@@ -74,6 +74,12 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
   const embedded = scope !== null
   // A folder card's Graph opens in the folder workspace that shows the card.
   const placementWorkspaceId = scope?.placementWorkspaceId
+  const { activeWorktree } = props
+  const taskFolderRoute = useTaskFolderSourceControlRoute(
+    activeWorktree.taskFolderRoot && (activeWorktree.taskFolderMembers?.length ?? 0) > 1
+      ? { worktreeId: activeWorktree.id, hostId: activeWorktree.hostId }
+      : null
+  )
   const openGraph = (event?: SourceControlRowOpenEvent): void => {
     void openGitGraph(
       currentWorktreeId,
@@ -149,8 +155,6 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
           {...filter}
           visibleCreatePrHeaderAction={visibleCreatePrHeaderAction}
           hostedReview={hostedReview}
-          isCreatePrIntentInFlight={isCreatePrIntentInFlight}
-          isCreatingPr={isCreatingPr || prGenerating}
           onCreatePrHeaderClick={handleCreatePrHeaderClick}
           onOpenHostedReviewInChecks={openHostedReviewInChecks}
           suppressedGitHubPRNumber={
@@ -206,7 +210,25 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
           )}
           style={{ paddingBottom: selectedKeys.size > 0 ? 50 : undefined }}
         >
-          <SourceControlPanelContent {...props} fileListHeader={fileListHeader} />
+          <ProjectSecretsMissingBanner
+            repoId={props.activeWorktree.repoId}
+            projectId={props.activeWorktree.projectId}
+            hostId={props.activeWorktree.hostId}
+          />
+          {taskFolderRoute && props.activeWorktree.taskFolderRoot ? (
+            <TaskFolderUnifiedSourceControl
+              key={props.activeWorktree.id}
+              route={taskFolderRoute}
+              taskFolderRoot={props.activeWorktree.taskFolderRoot}
+              members={props.activeWorktree.taskFolderMembers ?? []}
+              anchorCheckoutPath={worktreePath}
+              anchorContent={
+                <SourceControlPanelContent {...props} fileListHeader={fileListHeader} />
+              }
+            />
+          ) : (
+            <SourceControlPanelContent {...props} fileListHeader={fileListHeader} />
+          )}
         </div>
 
         {selectedKeys.size > 0 && (

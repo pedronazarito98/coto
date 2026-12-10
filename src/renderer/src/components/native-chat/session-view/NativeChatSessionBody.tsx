@@ -19,7 +19,24 @@ export function NativeChatSessionBody({
 }
 
 /** The details column, where the session header shows and the chat is not a bot's page. */
-export function nativeChatSessionDetails(
+/** The live chat's state the session header and details column read. */
+export function sessionViewOf(
+  controller: Pick<NativeChatSessionViewState, 'isWorking' | 'workingStartedAt' | 'subagentRoster'>,
+  transport: NativeChatSessionViewState['transport'],
+  agentLabel: string,
+  dock: { answerablePrompt: boolean }
+): NativeChatSessionViewState {
+  return {
+    transport,
+    agentLabel,
+    isWorking: controller.isWorking,
+    workingStartedAt: controller.workingStartedAt,
+    waiting: dock.answerablePrompt,
+    subagentRoster: controller.subagentRoster
+  }
+}
+
+export function sessionDetails(
   view: Pick<
     NativeChatStructuredViewProps,
     'tabId' | 'groupId' | 'isVisible' | 'contextMenuActions'

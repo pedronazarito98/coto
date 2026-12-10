@@ -13,6 +13,9 @@ import { useStructuredChatPaneActions } from './use-structured-chat-pane-actions
 import { NativeChatResumeInCliButton } from './NativeChatResumeInCliButton'
 import { useBotForChatTab } from '../../../bots/bot-workspace'
 import { BotHomeBanner } from '../../../bots/home-chat/BotHomeBanner'
+import { botHomeOfSession, botSharePersonName } from '../../../../../../shared/bots/bot-home-of'
+import { useSharedBotHostOf } from '@/runtime/hosts/shared-bot-hosts/shared-bot-host-catalog'
+import { LOCAL_EXECUTION_HOST_ID } from '../../../../../../shared/execution-host/execution-host'
 import { isHostedBotChatTab } from '../../../../../../shared/bots/bot-home-tab'
 import { hostlessChatsAreLocal } from '@/lib/workspace/ownership/recorded-workspace-owner'
 import { useBotHomeRuleApplies } from '@/lib/bot-host-status'
@@ -79,7 +82,20 @@ export function NativeChatPaneHeader({
     'components.agentSessionContinuation.handOffToAnotherAgent',
     'Hand off to agent'
   )
-  const homeBot = hostedChat && homeRule && bot?.chatSessionId === nativeChat.sessionId ? bot : null
+  // Whose Home this chat is: on a shared agent the Home slot is the viewer's own.
+  const homeOf = hostedChat && homeRule && bot ? botHomeOfSession(bot, nativeChat.sessionId) : null
+  const sharedHost = useSharedBotHostOf(bot?.hostId ?? LOCAL_EXECUTION_HOST_ID)
+  const homeNote =
+    homeOf === null || !bot
+      ? undefined
+      : homeOf !== 'owner'
+        ? t('bots.chats.personHome', '{{name}}’s Home', {
+            name: botSharePersonName(bot, homeOf.accountId)
+          })
+        : sharedHost
+          ? t('bots.share.sharedBy', 'Shared by {{name}}', { name: sharedHost.ownerName })
+          : undefined
+  const homeBot = homeOf !== null ? bot : null
   // A bot's home chat keeps the chromeless strip its banner is drawn for.
   const chrome = homeBot || !session ? 'overlay' : 'header'
   const buttonStyle = nativeChatHeaderButtonStyle(chrome)
@@ -192,7 +208,9 @@ export function NativeChatPaneHeader({
       data-pane-title-surface={light ? 'light' : 'dark'}
       style={HEADER_STYLE}
     >
-      {homeBot ? <BotHomeBanner bot={homeBot} /> : null}
+      {homeBot ? (
+        <BotHomeBanner bot={homeBot} note={homeNote} opensPage={sharedHost === null} />
+      ) : null}
       <div className="pane-title-actions ml-auto flex shrink-0 items-center gap-0">
         {agentActions}
         {layoutActions}
@@ -211,11 +229,10 @@ export function nativeChatPaneHeader(
     | 'isVisible'
     | 'isFocusedGroup'
     | 'contextMenuActions'
-  >,
+  > & { session?: NativeChatSessionViewState },
   worktreeId: string | null,
   colorScheme: React.CSSProperties['colorScheme'],
-  handOff?: NativeChatHandOff,
-  session?: NativeChatSessionViewState
+  handOff?: NativeChatHandOff
 ): React.JSX.Element | null {
   return view.isVisible && worktreeId && view.groupId && !view.contextMenuActions ? (
     <NativeChatPaneHeader
@@ -230,7 +247,7 @@ export function nativeChatPaneHeader(
           ? { open: handOff.open, disabled: handOff.preparing || handOff.dialog !== null }
           : undefined
       }
-      session={session}
+      session={view.session}
     />
   ) : null
 }

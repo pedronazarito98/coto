@@ -54,7 +54,7 @@ Lancez un même prompt sur cinq agents, chacun dans son propre worktree git isol
 
 </td>
 <td width="50%">
-  <a href="https://coto.app/docs/model/worktrees"><picture><source srcset="../site/public/docs/tab-split.gif" type="image/gif"><img src="../site/public/docs/posters/tab-split.jpg" alt="Orchestration de worktrees parallèles" width="100%" /></picture></a>
+  <a href="https://coto.app/docs/model/worktrees"><picture><source srcset="https://coto.app/whats-new/tab-split.gif" type="image/gif"><img src="https://coto.app/whats-new/posters/tab-split.jpg" alt="Orchestration de worktrees parallèles" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -82,7 +82,7 @@ Cliquez sur n'importe quel élément d'UI dans une vraie fenêtre Chromium pour 
 
 </td>
 <td width="50%">
-  <a href="https://coto.app/docs/browser/design-mode"><picture><source srcset="../site/public/docs/orca-design-mode.gif" type="image/gif"><img src="../../resources/onboarding/feature-wall/tile-05.poster.jpg" alt="Navigateur intégré et Mode Design" width="100%" /></picture></a>
+  <a href="https://coto.app/docs/browser/design-mode"><picture><source srcset="https://coto.app/whats-new/orca-design-mode.gif" type="image/gif"><img src="../../resources/onboarding/feature-wall/tile-05.poster.jpg" alt="Navigateur intégré et Mode Design" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -124,7 +124,7 @@ Posez des commentaires sur n'importe quelle ligne de diff et renvoyez-les à l'a
 
 </td>
 <td width="50%">
-  <a href="https://coto.app/docs/review/annotate-ai-diff"><picture><source srcset="../site/public/docs/annotate-ai-diff.gif" type="image/gif"><img src="../../resources/onboarding/feature-wall/tile-08.poster.jpg" alt="Annoter les diffs générés par l'IA" width="100%" /></picture></a>
+  <a href="https://coto.app/docs/review/annotate-ai-diff"><picture><source srcset="https://coto.app/whats-new/annotate-ai-diff.gif" type="image/gif"><img src="../../resources/onboarding/feature-wall/tile-08.poster.jpg" alt="Annoter les diffs générés par l'IA" width="100%" /></picture></a>
 </td>
 </tr>
 <tr>
@@ -246,7 +246,7 @@ Associez-la à l'app de bureau pour surveiller et piloter vos agents depuis votr
 - **Twitter / X :** Suivez **[@coto_app](https://github.com/pedronazarito98/coto)** pour les news et annonces.
 - **WeChat :** Scannez pour rejoindre un groupe WeChat de la communauté Coto.
 
-  <img src="../assets/wechat-qr.jpg" alt="QR code du groupe WeChat de la communauté Coto" width="160" />
+  <img src="../assets/wechat-qr.png" alt="QR code du groupe WeChat de la communauté Coto" width="160" />
 
 - **Feedback &amp; idées :** On ship vite. Il manque quelque chose ? [Demandez une feature](https://github.com/pedronazarito98/coto/issues).
 - **Confidentialité :** Voir la [doc confidentialité &amp; télémétrie](https://coto.app/docs/telemetry) pour ce qu'Coto collecte en anonyme et comment désactiver la télémétrie.

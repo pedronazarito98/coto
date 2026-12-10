@@ -323,6 +323,10 @@ export const test = base.extend<OrcaTestFixtures, OrcaWorkerFixtures>({
       if (testWorktree) {
         state.setActiveWorktree(testWorktree.id)
       }
+      // Coto opens Home over the workspace at startup; specs start in the workspace, as after a click on it.
+      if (store.getState().activeView === 'home') {
+        store.getState().closeHomePage()
+      }
     }, seededRepoId)
 
     // Seed a terminal without blocking nonterminal specs; terminal suites own their readiness wait.

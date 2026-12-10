@@ -42,6 +42,7 @@ export class DesktopCore {
   runtime: OrcaRuntimeService | null = null
   rateLimits: RateLimitService | null = null
   runtimeRpc: OrcaRuntimeRpcServer | null = null
+  installRemoteManagedAgentHooks?: () => void
   readonly serveReadinessPublisher = new ServeReadinessPublisher()
   starNag: StarNagService | null = null
   uninstallRepoMaintenanceIdleGate: (() => Promise<void>) | null = null

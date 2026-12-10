@@ -18,12 +18,14 @@ export const AUTOMATION_BACKLOG_METHODS = [
   defineMethod({
     name: 'automation.backlog.status',
     permission: 'workspace',
+    share: 'not-shared',
     params: null,
     handler: async () => requireBacklog().status()
   }),
   defineMethod({
     name: 'automation.backlog.add',
     permission: 'workspace',
+    share: 'not-shared',
     params: AutomationBacklogAdd,
     handler: async (params, { runtime }) => {
       const repo = await runtime.showRepo(params.repo)
@@ -45,12 +47,14 @@ export const AUTOMATION_BACKLOG_METHODS = [
   defineMethod({
     name: 'automation.backlog.remove',
     permission: 'workspace',
+    share: 'not-shared',
     params: AutomationBacklogItemId,
     handler: async (params) => ({ removed: requireBacklog().backlog.remove(params.id) })
   }),
   defineMethod({
     name: 'automation.backlog.retry',
     permission: 'workspace',
+    share: 'not-shared',
     params: AutomationBacklogItemId,
     handler: async (params) => {
       const item = requireBacklog().backlog.update(params.id, {

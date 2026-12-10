@@ -27,6 +27,7 @@ import { useAgentCatalogRowExpansion } from './agent-catalog-row-expansion'
 import { AgentOpensAsControl } from '../../../agent/launch-settings/AgentChatChoiceControls'
 import { AgentRowDetailsToggle } from './AgentRowDetailsToggle'
 import { AgentCatalogRowPanel } from './AgentCatalogRowPanel'
+import { acpChatCommandIgnoringTerminal } from '../../../../../../shared/agent-launch/catalog/acp-chat-command-display'
 
 const OPENS_AS_PLACEHOLDER: AgentOpensAs = { value: 'chat', cliMissing: false, onChange: () => {} }
 
@@ -98,6 +99,8 @@ export function AgentCatalogRow(props: AgentCatalogRowViewProps): React.JSX.Elem
   const { rowRef, panelRef, permissionRef, openPermission, toggleOpen } =
     useAgentCatalogRowExpansion(cmdOpen, setCmdOpen)
   const panelId = useId()
+  const chatCommand =
+    opensAs?.value === 'chat' ? acpChatCommandIgnoringTerminal(agentId) : undefined
   return (
     <div
       ref={rowRef}
@@ -130,7 +133,7 @@ export function AgentCatalogRow(props: AgentCatalogRowViewProps): React.JSX.Elem
         {/* A narrow row moves its controls to a second line rather than squeezing the name and command. */}
         <div className="min-w-32 flex-1 sm:min-w-48">
           {/* Badges overhang the name line so rows with one stay the same height; they truncate, never wrap. */}
-          <div className="flex min-w-0 items-center gap-2 [&>*+*]:-my-1 [&>*+*]:min-w-0">
+          <div className="flex min-w-0 items-center gap-2">
             <button
               type="button"
               onClick={toggleOpen}
@@ -147,7 +150,7 @@ export function AgentCatalogRow(props: AgentCatalogRowViewProps): React.JSX.Elem
               <button
                 type="button"
                 onClick={openPermission}
-                className="flex rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                className="-my-1 flex min-w-0 rounded-full outline-none focus-visible:ring-[3px] focus-visible:ring-ring/50"
               >
                 <SettingsBadge tone="accent" className="max-w-full">
                   <span className="truncate">
@@ -161,24 +164,31 @@ export function AgentCatalogRow(props: AgentCatalogRowViewProps): React.JSX.Elem
                 label={label}
                 permission={permission}
                 onSelect={openPermission}
+                className="-my-1 min-w-0"
               />
             )}
           </div>
           <div
             className={cn(
-              'mt-1 truncate font-mono text-[11px] text-muted-foreground',
+              'mt-1 truncate font-mono text-2xs text-muted-foreground',
               !isEnabled && 'opacity-45'
             )}
           >
-            {cmdOverride ? (
-              <span>
-                <span className="text-muted-foreground/60 line-through">{defaultCmd}</span>
-                <span className="ml-1.5 text-foreground/80">{cmdOverride}</span>
-              </span>
+            {chatCommand ? (
+              chatCommand
             ) : (
-              defaultCmd
+              <>
+                {cmdOverride ? (
+                  <span>
+                    <span className="text-muted-foreground/60 line-through">{defaultCmd}</span>
+                    <span className="ml-1.5 text-foreground/80">{cmdOverride}</span>
+                  </span>
+                ) : (
+                  defaultCmd
+                )}
+                {launchArgs && <span className="ml-1.5 text-foreground/70">{launchArgs}</span>}
+              </>
             )}
-            {launchArgs && <span className="ml-1.5 text-foreground/70">{launchArgs}</span>}
             {envSummary && <span className="ml-1.5 text-foreground/60">{envSummary}</span>}
           </div>
         </div>

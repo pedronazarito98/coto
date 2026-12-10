@@ -147,6 +147,7 @@ export function beginDesktopCoreShutdown(
       return false
     }
   )
+  core.rateLimits?.stop()
   native.afterPushStopped()
   const {
     pluginHostShutdown,

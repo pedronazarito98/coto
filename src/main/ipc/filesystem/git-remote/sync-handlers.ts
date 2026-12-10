@@ -11,6 +11,7 @@ import {
   type DefaultBranchAutoPullClientBlocker,
   type DefaultBranchAutoPullResult
 } from '../../../../shared/git/remotes/default-branch-auto-pull'
+import { fetchGitHubForkParent } from '../../../github/client/fetch/repo-slug-upstream'
 import { getUpstreamStatus } from '../../../git/source-control/upstream/upstream'
 import { validateGitPushTarget } from '../../../git/remotes/push-target-validation'
 import { resolveRegisteredWorktreePath } from '../../worktrees/removal/registered-worktree-roots-cache'
@@ -116,9 +117,17 @@ export function registerGitRemoteSyncHandlers(
         args.worktreePath,
         worktreePath
       )
-      return gitSyncForkDefaultBranch(worktreePath, expectedUpstream, {
+      const syncGitOptions = {
         ...gitOptions,
-        admissionTier: 'interactive'
+        admissionTier: 'interactive' as const
+      }
+      return gitSyncForkDefaultBranch(worktreePath, expectedUpstream, {
+        ...syncGitOptions,
+        resolveForkParent: (_originPath, signal) =>
+          fetchGitHubForkParent(worktreePath, null, {
+            localGitExecOptions: syncGitOptions,
+            signal
+          })
       })
     }
   )

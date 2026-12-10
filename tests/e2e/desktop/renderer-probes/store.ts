@@ -151,6 +151,11 @@ export async function waitForActiveWorktree(page: Page, timeoutMs = 30_000): Pro
           }
 
           let state = store.getState()
+          // Coto opens Home over the restored view at startup; leave it as a click on the workspace would.
+          if (state.activeView === 'home') {
+            state.closeHomePage()
+            state = store.getState()
+          }
           if (state.activeWorktreeId) {
             return state.activeWorktreeId
           }
@@ -236,6 +241,10 @@ export async function ensureTerminalVisible(page: Page, timeoutMs = 10_000): Pro
             return false
           }
           let state = store.getState()
+          if (state.activeView === 'home') {
+            state.closeHomePage()
+            state = store.getState()
+          }
           let worktreeId = state.activeWorktreeId
           if (!worktreeId) {
             const firstWorktree = Object.values(state.worktreesByRepo).flat()[0]
