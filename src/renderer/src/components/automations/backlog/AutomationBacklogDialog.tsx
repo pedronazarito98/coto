@@ -51,6 +51,25 @@ export function openAutomationBacklogDialog(repoId: string | null = null): void 
   setRequest({ repoId, key: (request?.key ?? 0) + 1 })
 }
 
+/** The error to show, or null once the item is queued. */
+async function addBacklogItemFromForm(
+  repoId: string,
+  prompt: string,
+  priority: string
+): Promise<string | null> {
+  const parsed = priority.trim() === '' ? undefined : Math.round(Number(priority))
+  try {
+    await addAutomationBacklogItem({
+      repoId,
+      prompt,
+      ...(parsed !== undefined && Number.isFinite(parsed) ? { priority: parsed } : {})
+    })
+    return null
+  } catch (caught) {
+    return caught instanceof Error ? caught.message : String(caught)
+  }
+}
+
 function subscribe(listener: () => void): () => void {
   listeners.add(listener)
   return () => listeners.delete(listener)
@@ -102,21 +121,15 @@ function AutomationBacklogDialog({
     }
     setBusy(true)
     setError(null)
-    try {
-      const parsed = priority.trim() === '' ? undefined : Math.round(Number(priority))
-      await addAutomationBacklogItem({
-        repoId,
-        prompt,
-        ...(parsed !== undefined && Number.isFinite(parsed) ? { priority: parsed } : {})
-      })
-      toast.success(t('auto.components.automations.backlog.added', 'Added to the backlog'))
-      setPrompt('')
-      setPriority('')
-    } catch (caught) {
-      setError(caught instanceof Error ? caught.message : String(caught))
-    } finally {
-      setBusy(false)
+    const failure = await addBacklogItemFromForm(repoId, prompt, priority)
+    setBusy(false)
+    if (failure) {
+      setError(failure)
+      return
     }
+    toast.success(t('auto.components.automations.backlog.added', 'Added to the backlog'))
+    setPrompt('')
+    setPriority('')
   }
 
   return (

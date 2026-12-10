@@ -146,15 +146,16 @@ async function installMainWindowCoreServices(
     throw new Error('Main window closed while preparing services')
   }
   automations.start()
-  void import('../../automations/backlog/automation-backlog-scheduler').then(
-    ({ startAutomationBacklog }) =>
+  void import('../../automations/backlog/automation-backlog-scheduler')
+    .then(({ startAutomationBacklog }) =>
       startAutomationBacklog({
         store,
         automations,
         readRateLimits: () => rateLimits.getState(),
         userDataPath: app.getPath('userData')
       })
-  )
+    )
+    .catch((error: unknown) => console.error('[automation-backlog] could not start', error))
   await attachMainWindowServices(
     window,
     store,

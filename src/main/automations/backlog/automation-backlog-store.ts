@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto'
-import { readFileSync } from 'node:fs'
+import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
 import * as z from 'zod'
 import { lazyZodSchema } from '../../../shared/schema/lazy-zod-schema'
@@ -22,10 +22,14 @@ export class AutomationBacklogStore {
   private readonly writer: AtomicSnapshotWriter
   private readonly listeners = new Set<() => void>()
 
-  constructor(userDataPath: string) {
-    const file = join(userDataPath, FILE_NAME)
-    this.items = readItems(file)
+  private constructor(file: string, items: AutomationBacklogItem[]) {
+    this.items = items
     this.writer = new AtomicSnapshotWriter(() => file)
+  }
+
+  static async open(userDataPath: string): Promise<AutomationBacklogStore> {
+    const file = join(userDataPath, FILE_NAME)
+    return new AutomationBacklogStore(file, await readItems(file))
   }
 
   list(): AutomationBacklogItem[] {
@@ -117,10 +121,10 @@ const BacklogItemSchema = lazyZodSchema(() =>
 )
 
 /** Unreadable rows are dropped one by one, so one bad row never empties the backlog. */
-function readItems(file: string): AutomationBacklogItem[] {
+async function readItems(file: string): Promise<AutomationBacklogItem[]> {
   let parsed: unknown
   try {
-    parsed = JSON.parse(readFileSync(file, 'utf8'))
+    parsed = JSON.parse(await readFile(file, 'utf8'))
   } catch {
     return []
   }

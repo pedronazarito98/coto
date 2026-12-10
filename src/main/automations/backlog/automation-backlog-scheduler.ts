@@ -192,14 +192,12 @@ export class AutomationBacklogScheduler {
 
 let active: AutomationBacklogScheduler | null = null
 
-export function startAutomationBacklog(
+export async function startAutomationBacklog(
   deps: Omit<Deps, 'backlog'> & { userDataPath: string }
-): AutomationBacklogScheduler {
+): Promise<AutomationBacklogScheduler> {
+  const backlog = await AutomationBacklogStore.open(deps.userDataPath)
   active?.stop()
-  active = new AutomationBacklogScheduler({
-    ...deps,
-    backlog: new AutomationBacklogStore(deps.userDataPath)
-  })
+  active = new AutomationBacklogScheduler({ ...deps, backlog })
   active.start()
   return active
 }
