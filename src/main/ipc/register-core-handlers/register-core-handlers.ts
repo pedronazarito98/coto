@@ -42,6 +42,7 @@ import { registerPluginHandlers } from '../plugins/plugins'
 import { registerUIHandlers, setTrustedUIRendererWebContentsId } from '../ui'
 import { registerLazyEmulatorHandlers } from '../emulator/lazy-emulator-handlers'
 import { registerLazySpeechHandlers } from '../lazy-speech-handlers'
+import { registerLazyDiffTourHandlers } from '../lazy-diff-tour-handlers'
 import { registerOrcaProfileHandlers } from '../profiles/orca-profiles'
 import { registerLazyCodexAccountHandlers } from '../accounts/lazy-codex-accounts-handlers'
 import { registerAgentHookHandlers } from '../agent-hooks/agent-hooks'
@@ -208,6 +209,7 @@ export async function registerCoreHandlers(
     })
     registerUpdaterHandlers()
     registerLazySpeechHandlers(store, commitMessageAgentEnv)
+    registerLazyDiffTourHandlers(store, commitMessageAgentEnv)
     void hostsReady.catch((error: unknown) =>
       console.warn('[startup] Host initialization failed:', error)
     )

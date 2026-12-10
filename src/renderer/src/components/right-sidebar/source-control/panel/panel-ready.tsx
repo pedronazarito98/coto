@@ -17,6 +17,7 @@ import {
 import { useSourceControlScope } from './worktree-scope'
 import { SourceControlViewModeToggle } from './view-mode-toggle'
 import { SourceControlOperationRow } from './panel-operation-row'
+import { requestDiffTour } from '../../../diff-tour/diff-tour-open-request'
 
 export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
   const { currentWorktreeId, model, worktreePath } = props
@@ -90,7 +91,16 @@ export function SourceControlPanelReady(props: SourceControlPanelReadyProps) {
     diffCommentCount,
     onExpandNotes: () => setDiffCommentsExpanded(true),
     onOpenGitGraph: isGitHistoryVisible ? () => openGraph() : undefined,
-    gitGraphDisabled: graphSupport.support !== true
+    gitGraphDisabled: graphSupport.support !== true,
+    onOpenDiffTour: worktreePath
+      ? () => {
+          requestDiffTour(currentWorktreeId)
+          model.openAllDiffs(currentWorktreeId, worktreePath, undefined, undefined, undefined, {
+            placementWorkspaceId
+          })
+        }
+      : undefined,
+    diffTourDisabled: !model.hasUncommittedEntries && model.branchEntries.length === 0
   }
   const filter = {
     filterQuery,

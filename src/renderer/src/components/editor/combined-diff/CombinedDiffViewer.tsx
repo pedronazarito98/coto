@@ -31,6 +31,8 @@ import { CombinedDiffFileTree } from './browse-files/combined-diff-file-tree'
 import { useCombinedDiffTreeNavigation } from './browse-files/use-combined-diff-tree-navigation'
 import { CombinedDiffCommitHeader } from './review-controls/combined-diff-commit-header'
 import { CombinedDiffToolbar } from './review-controls/combined-diff-toolbar'
+import { useCombinedDiffTour } from './review-controls/use-combined-diff-tour'
+import { DiffTourSheet } from '../../diff-tour/DiffTourSheet'
 import {
   CombinedDiffNoChangesEmptyState,
   CombinedDiffSkippedConflictNotice,
@@ -119,6 +121,16 @@ export default function CombinedDiffViewer({
     registry,
     setSectionHeights,
     setSections
+  })
+
+  const tour = useCombinedDiffTour({
+    sections,
+    entryCount: entrySet.entries.length,
+    ensureSectionLoaded,
+    requestWorktreeId:
+      file.diffSource === 'combined-uncommitted' || file.diffSource === 'combined-all'
+        ? file.worktreeId
+        : null
   })
 
   // Share one incremental scan across virtualizer keys, restore signals and toolbar collapse state.
@@ -284,30 +296,42 @@ export default function CombinedDiffViewer({
     ) : null
 
   const toolbar = (
-    <CombinedDiffToolbar
-      activeGroupId={activeGroupId}
-      allSectionsCollapsed={sectionRowKeys.allSectionsCollapsed}
-      branchCompare={entrySet.branchCompare}
-      commitCompare={entrySet.commitCompare}
-      commentOwner={notesView.owner}
-      diffCommentsForWorktree={notesView.comments}
-      diffShowWhitespace={diffShowWhitespace}
-      diffWordWrap={diffWordWrap}
-      file={file}
-      viewStateScopeId={viewStateScopeId}
-      fileTreeCollapsed={preferences.fileTreeCollapsed}
-      isAllMode={entrySet.isAllMode}
-      isBranchMode={entrySet.isBranchMode}
-      isCommitMode={entrySet.isCommitMode}
-      onOpenAlternateDiff={openAlternateDiff}
-      onShowFileTree={() => preferences.setFileTreeCollapsed(false)}
-      sectionCount={sections.length}
-      setAllSectionsCollapsed={preferences.setAllSectionsCollapsed}
-      sideBySide={preferences.sideBySide}
-      toggleDiffShowWhitespace={preferences.toggleDiffShowWhitespace}
-      toggleDiffWordWrap={preferences.toggleDiffWordWrap}
-      toggleSideBySide={preferences.toggleSideBySide}
-    />
+    <>
+      <CombinedDiffToolbar
+        activeGroupId={activeGroupId}
+        allSectionsCollapsed={sectionRowKeys.allSectionsCollapsed}
+        branchCompare={entrySet.branchCompare}
+        commitCompare={entrySet.commitCompare}
+        commentOwner={notesView.owner}
+        diffCommentsForWorktree={notesView.comments}
+        diffShowWhitespace={diffShowWhitespace}
+        diffWordWrap={diffWordWrap}
+        file={file}
+        viewStateScopeId={viewStateScopeId}
+        fileTreeCollapsed={preferences.fileTreeCollapsed}
+        isAllMode={entrySet.isAllMode}
+        isBranchMode={entrySet.isBranchMode}
+        isCommitMode={entrySet.isCommitMode}
+        onOpenAlternateDiff={openAlternateDiff}
+        onShowFileTree={() => preferences.setFileTreeCollapsed(false)}
+        sectionCount={sections.length}
+        setAllSectionsCollapsed={preferences.setAllSectionsCollapsed}
+        sideBySide={preferences.sideBySide}
+        toggleDiffShowWhitespace={preferences.toggleDiffShowWhitespace}
+        toggleDiffWordWrap={preferences.toggleDiffWordWrap}
+        toggleSideBySide={preferences.toggleSideBySide}
+        onOpenTour={tour.openTour}
+      />
+      <DiffTourSheet
+        open={tour.open}
+        onOpenChange={tour.setOpen}
+        files={tour.files}
+        worktreeId={file.worktreeId}
+        worktreePath={file.filePath}
+        commentSource={file}
+        chatSessionId={null}
+      />
+    </>
   )
 
   if (sections.length === 0) {

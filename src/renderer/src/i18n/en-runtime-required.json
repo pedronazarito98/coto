@@ -2574,6 +2574,12 @@
       "keywordProfile": "browser profile",
       "keywordSignIn": "sign in"
     },
+    "diffTour": {
+      "reviewedCount_one": "{{count}} reviewed",
+      "reviewedCount_other": "{{count}} reviewed",
+      "stepCount_one": "{{count}} step",
+      "stepCount_other": "{{count}} steps"
+    },
     "native-chat": {
       "agentMessage": {
         "foldedCount_one": "{{count}} messages",

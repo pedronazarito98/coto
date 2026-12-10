@@ -24891,6 +24891,48 @@
       "open": "Open side by side",
       "closeColumn": "Close column",
       "noOtherWorkspaces": "No other workspaces"
+    },
+    "diffTour": {
+      "title": "Review tour",
+      "open": "Review with tour",
+      "openShort": "Review tour",
+      "comment": "Comment",
+      "commentFile": "Note on {{path}}",
+      "noRows": "No line changes to show (rename or binary file).",
+      "noteSaved": "Note added to this diff’s notes",
+      "noteSent": "Note sent to the agent",
+      "stepCount_one": "{{count}} step",
+      "stepCount_other": "{{count}} steps",
+      "reviewedCount_one": "{{count}} reviewed",
+      "reviewedCount_other": "{{count}} reviewed",
+      "orderedBy": "Order by {{agent}}",
+      "orderedByPath": "Ordered by file type",
+      "fallback": "The agent’s reading order wasn’t available, so steps are grouped by file type. {{reason}}",
+      "steps": "Steps",
+      "reviewed": "Reviewed",
+      "loadingDiff": "Loading the diff…",
+      "planning": "Planning the reading order…",
+      "empty": "No changes to review.",
+      "stepOf": "Step {{index}} of {{total}}",
+      "previous": "Previous",
+      "next": "Next",
+      "finish": "Finish",
+      "markReviewed": "Mark reviewed",
+      "unmarkReviewed": "Mark unreviewed",
+      "kind": {
+        "core": "Start here: core of the change",
+        "callers": "Then: call sites",
+        "tests": "Tests",
+        "noise": "Noise",
+        "other": "Other changes"
+      },
+      "explain": {
+        "core": "The main logic this change adds or alters.",
+        "callers": "Code that uses or wires up the core change.",
+        "tests": "Tests and fixtures that cover the change.",
+        "noise": "Formatting, lockfiles and generated files. Skim them.",
+        "other": "Docs, config and other files."
+      }
     }
   },
   "dashboardPopout": {
