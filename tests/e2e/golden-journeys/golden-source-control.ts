@@ -214,6 +214,8 @@ export async function openGoldenSourceControl(
       throw new Error('window.__store is not available')
     }
     const state = store.getState()
+    // The app opens on Home, which has no right sidebar.
+    state.setActiveView('terminal')
     state.setRightSidebarTab('explorer')
     state.setRightSidebarOpen(true)
   })

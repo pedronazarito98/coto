@@ -25962,6 +25962,50 @@
       "open": "Abrir lado a lado",
       "closeColumn": "Fechar coluna",
       "noOtherWorkspaces": "Nenhum outro espaço de trabalho"
+    },
+    "diffTour": {
+      "title": "Tour de revisão",
+      "open": "Revisar com tour",
+      "openShort": "Tour de revisão",
+      "comment": "Comentar",
+      "commentFile": "Nota em {{path}}",
+      "noRows": "Sem linhas alteradas para mostrar (arquivo renomeado ou binário).",
+      "noteSaved": "Nota adicionada às notas deste diff",
+      "noteSent": "Nota enviada ao agente",
+      "stepCount_one": "{{count}} passo",
+      "stepCount_other": "{{count}} passos",
+      "stepCount_many": "{{count}} passos",
+      "reviewedCount_one": "{{count}} revisado",
+      "reviewedCount_other": "{{count}} revisados",
+      "reviewedCount_many": "{{count}} revisados",
+      "orderedBy": "Ordem de {{agent}}",
+      "orderedByPath": "Agrupado por tipo de arquivo",
+      "fallback": "A ordem de leitura do agente não ficou disponível, então os passos estão agrupados por tipo de arquivo. {{reason}}",
+      "steps": "Passos",
+      "reviewed": "Revisado",
+      "loadingDiff": "Carregando o diff…",
+      "planning": "Planejando a ordem de leitura…",
+      "empty": "Nenhuma mudança para revisar.",
+      "stepOf": "Passo {{index}} de {{total}}",
+      "previous": "Anterior",
+      "next": "Próximo",
+      "finish": "Concluir",
+      "markReviewed": "Marcar como revisado",
+      "unmarkReviewed": "Desmarcar revisado",
+      "kind": {
+        "core": "Comece por aqui: núcleo da mudança",
+        "callers": "Depois: chamadas",
+        "tests": "Testes",
+        "noise": "Ruído",
+        "other": "Outras mudanças"
+      },
+      "explain": {
+        "core": "A lógica principal que esta mudança adiciona ou altera.",
+        "callers": "Código que usa ou conecta a mudança principal.",
+        "tests": "Testes e fixtures que cobrem a mudança.",
+        "noise": "Formatação, lockfiles e arquivos gerados. Basta passar o olho.",
+        "other": "Docs, configuração e outros arquivos."
+      }
     }
   },
   "csv": {

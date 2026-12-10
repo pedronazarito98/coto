@@ -5,6 +5,7 @@ import { NATIVE_CHAT_TURN_DIFF_SETTING_SECTION_ID } from '../../../settings/chat
 import { DiffLineCounts } from '../../../right-sidebar/source-control/listing/diff-line-counts'
 import { NativeChatDiffCard } from './NativeChatDiffCard'
 import { warmNativeChatDiffHighlighter } from './native-chat-diff-worker-pool'
+import { NativeChatTurnDiffTourButton } from './NativeChatTurnDiffTourButton'
 import { NativeChatFileCard, nativeChatFileType } from '../../files/NativeChatFileCard'
 import { useNativeChatChangedFileOpen } from '../../files/use-native-chat-changed-file-open'
 import { useNativeChatFileOpen } from '../../links/actions/native-chat-link-click-context'
@@ -125,6 +126,8 @@ export function NativeChatTurnDiffRollup({
         {diff.truncated ? (
           <span>{t('components.native-chat.turnDiff.partial', 'Partial diff')}</span>
         ) : null}
+        <span className="flex-1" />
+        <NativeChatTurnDiffTourButton diff={diff} />
         <NativeChatCardHideButton
           updates={{ nativeChatTurnDiffSummary: false }}
           settingSectionId={NATIVE_CHAT_TURN_DIFF_SETTING_SECTION_ID}

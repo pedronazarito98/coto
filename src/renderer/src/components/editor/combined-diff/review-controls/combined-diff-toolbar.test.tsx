@@ -73,6 +73,7 @@ function renderToolbar(comments: DiffComment[]): ReturnType<typeof render> {
         toggleDiffShowWhitespace={() => undefined}
         toggleDiffWordWrap={() => undefined}
         toggleSideBySide={() => undefined}
+        onOpenTour={() => undefined}
       />
     </TooltipProvider>
   )

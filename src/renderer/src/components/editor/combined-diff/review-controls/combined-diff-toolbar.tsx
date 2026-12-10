@@ -1,5 +1,5 @@
 import type React from 'react'
-import { PanelLeftOpen, Space, WrapText } from 'lucide-react'
+import { PanelLeftOpen, Route, Space, WrapText } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useAppStore } from '@/store'
 import { editorViewTab } from '@/store/slices/editor/tabs/editor-view-placement'
@@ -61,7 +61,8 @@ export function CombinedDiffToolbar({
   sideBySide,
   toggleDiffShowWhitespace,
   toggleDiffWordWrap,
-  toggleSideBySide
+  toggleSideBySide,
+  onOpenTour
 }: {
   activeGroupId: string | undefined
   allSectionsCollapsed: boolean
@@ -85,6 +86,7 @@ export function CombinedDiffToolbar({
   toggleDiffShowWhitespace: () => void
   toggleDiffWordWrap: () => void
   toggleSideBySide: () => void
+  onOpenTour: () => void
 }): React.JSX.Element {
   const t = useTranslate()
   const openRequestTabId = useAppStore((s) => editorViewTab(s, file.id, viewStateScopeId)?.id)
@@ -140,6 +142,13 @@ export function CombinedDiffToolbar({
         </SendNotesSlot>
       </div>
       <div className={hasSections ? 'flex shrink-0 items-center gap-2' : 'hidden'}>
+        <button
+          className="inline-flex h-6 items-center gap-1 rounded border border-border px-2 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          onClick={onOpenTour}
+        >
+          <Route className="size-3.5" />
+          {t('components.diffTour.openShort', 'Review tour')}
+        </button>
         {file.combinedAlternate && (
           <button
             className="text-xs text-muted-foreground hover:text-foreground transition-colors"
