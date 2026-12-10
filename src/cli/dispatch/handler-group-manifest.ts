@@ -72,6 +72,11 @@ export const HANDLER_GROUPS: readonly HandlerGroup[] = [
     load: async () => (await import('../automations/automations.js')).AUTOMATION_HANDLERS
   },
   {
+    name: 'backlog',
+    keys: ['backlog add', 'backlog list', 'backlog remove'],
+    load: async () => (await import('../automations/automation-backlog-cli.js')).BACKLOG_HANDLERS
+  },
+  {
     name: 'project',
     keys: [
       'project list',

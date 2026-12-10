@@ -5,6 +5,7 @@ import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { useAppStore } from '@/store/index'
 import { useTranslate } from '@/i18n/use-translate'
+import { AutomationBacklogSettings } from './AutomationBacklogSettings'
 
 export function AutomationsSettingsPane({
   settings,
@@ -33,6 +34,7 @@ export function AutomationsSettingsPane({
           }
         />
       </SettingsGroup>
+      <AutomationBacklogSettings settings={settings} updateSettings={updateSettings} />
       <SettingsGroup
         title={t('auto.components.settings.automations.howItWorksTitle', 'How Automations work')}
         description={t(

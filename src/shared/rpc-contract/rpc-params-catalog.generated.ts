@@ -143,6 +143,10 @@ import {
   WriteRequest
 } from './artifacts/artifacts-params'
 import {
+  AutomationBacklogAdd,
+  AutomationBacklogItemId
+} from './automations/automation-backlog-params'
+import {
   AutomationCreate,
   AutomationId,
   AutomationList,
@@ -1316,6 +1320,10 @@ export const RPC_PARAMS_BY_METHOD = {
   'artifacts.share': WriteRequest,
   'artifacts.unshare': SourceRequest,
   'artifacts.update': WriteRequest,
+  'automation.backlog.add': AutomationBacklogAdd,
+  'automation.backlog.remove': AutomationBacklogItemId,
+  'automation.backlog.retry': AutomationBacklogItemId,
+  'automation.backlog.status': null,
   'automation.cancelRun': AutomationRunCancel,
   'automation.create': AutomationCreate,
   'automation.delete': AutomationId,
