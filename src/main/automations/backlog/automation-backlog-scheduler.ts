@@ -75,9 +75,9 @@ export class AutomationBacklogScheduler {
     void this.tick()
   }
 
-  stop(): void {
+  stop(): Promise<void> {
     this.started = false
-    this.deps.backlog.close()
+    return this.deps.backlog.close()
   }
 
   status(): AutomationBacklogStatus {
@@ -202,15 +202,19 @@ export async function startAutomationBacklog(
   deps: Omit<Deps, 'backlog'> & { userDataPath: string }
 ): Promise<AutomationBacklogScheduler> {
   const backlog = await AutomationBacklogStore.open(deps.userDataPath)
-  active?.stop()
+  void active?.stop()
   active = new AutomationBacklogScheduler({ ...deps, backlog })
   active.start()
   return active
 }
 
-export function stopAutomationBacklog(): void {
-  active?.stop()
+/** Resolves once the backlog's last state is on disk. */
+export function stopAutomationBacklog(): Promise<void> {
+  const stopping = active?.stop() ?? Promise.resolve()
   active = null
+  return stopping.catch((error: unknown) => {
+    console.error('[automation-backlog] could not save the backlog on quit', error)
+  })
 }
 
 /** The desktop's backlog; null on a host that does not run one. */

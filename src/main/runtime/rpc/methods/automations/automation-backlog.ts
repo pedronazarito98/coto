@@ -3,6 +3,7 @@ import {
   AutomationBacklogAdd,
   AutomationBacklogItemId
 } from '../../../../../shared/rpc-contract/automations/automation-backlog-params'
+import { isFolderRepo } from '../../../../../shared/repository/repo-kind'
 import { automationBacklog } from '../../../../automations/backlog/automation-backlog-scheduler'
 
 function requireBacklog() {
@@ -26,6 +27,12 @@ export const AUTOMATION_BACKLOG_METHODS = [
     params: AutomationBacklogAdd,
     handler: async (params, { runtime }) => {
       const repo = await runtime.showRepo(params.repo)
+      // Each run gets a fresh worktree and ends in a pull request; a folder workspace has neither.
+      if (isFolderRepo(repo)) {
+        throw new InvalidArgumentError(
+          'The backlog needs a git project; folder workspaces have no worktrees or pull requests.'
+        )
+      }
       return {
         item: requireBacklog().backlog.add({
           repoId: repo.id,

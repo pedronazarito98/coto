@@ -84,14 +84,23 @@ export class AutomationBacklogStore {
     return () => this.listeners.delete(listener)
   }
 
-  close(): void {
-    this.writer.close()
+  /** Publishes the last state before closing, so a quit never drops a launched item's row. */
+  async close(): Promise<void> {
+    try {
+      await this.writer.write(() => this.snapshot())
+    } finally {
+      this.writer.close()
+    }
+  }
+
+  private snapshot(): string {
+    return JSON.stringify({ version: 1, items: this.items }, null, 2)
   }
 
   private commit(next: AutomationBacklogItem[]): void {
     const cutoff = Date.now() - FINISHED_RETENTION_MS
     this.items = next.filter((item) => !item.finishedAt || item.finishedAt >= cutoff)
-    const snapshot = JSON.stringify({ version: 1, items: this.items }, null, 2)
+    const snapshot = this.snapshot()
     void this.writer
       .write(() => snapshot)
       .catch((error: unknown) => {
