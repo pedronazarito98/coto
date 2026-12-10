@@ -14,6 +14,7 @@ import {
 import { AgentStateDot, agentStateLabel } from '@/components/agent/status/AgentStateDot'
 import { RailPageHeader } from '@/components/rail-page/RailPageHeader'
 import { ProjectViewSwitch } from '../project-views/ProjectViewSwitch'
+import { ProjectBacklogButton } from '../project-views/ProjectBacklogButton'
 import type { AgentMapModel } from './agent-map-model'
 
 function ProjectPicker({
@@ -115,6 +116,7 @@ export function AgentMapHeader({
             repoId={projectId}
             canShowBranches={canShowBranches}
           />
+          <ProjectBacklogButton repoId={projectId} />
           <Button
             variant="outline"
             size="toolbar"

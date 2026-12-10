@@ -9,6 +9,7 @@ import { HomeNeedsYou, HomeSessions } from './HomeSessionCards'
 import { HomeDaySection } from './HomeDaySection'
 import { HomePullRequestsCard } from './HomePullRequestsCard'
 import { HomeUsageCard } from './HomeUsageCard'
+import { HomeBacklogCard } from './HomeBacklogCard'
 import { SetupPreflightNotices } from '../onboarding/landing/SetupPreflightNotices'
 
 function greeting(hour: number, t: Translate): string {
@@ -76,6 +77,7 @@ export default function HomePage(): React.JSX.Element {
           </div>
           <aside className="flex w-full shrink-0 flex-col gap-3 @min-[64rem]/rail-page:w-75">
             <HomeUsageCard />
+            <HomeBacklogCard />
             <HomePullRequestsCard />
           </aside>
         </div>

@@ -1,4 +1,5 @@
 import type { WorkspaceChatHistorySettings } from './workspace-chat-history-settings'
+import type { AutomationBacklogGlobalSettings } from '../automations/backlog/automation-backlog-types'
 import type { AntigravityChatAuthSettings } from '../agent-accounts/antigravity/antigravity-chat-auth-config'
 import type { EmulatorOpeningSettings } from '../emulator/emulator-opening-preferences'
 import type { BrowserExtensionGlobalSettings } from '../browser/extensions/browser-extension-settings'
@@ -91,4 +92,5 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   NewTabMenuSettings &
   UiLanguageSettings &
   ChatDeleteSettings &
-  FloatingWorkspaceRolloutSettings
+  FloatingWorkspaceRolloutSettings &
+  AutomationBacklogGlobalSettings

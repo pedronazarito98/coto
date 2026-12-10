@@ -25,6 +25,7 @@ import { JIRA_METHODS } from './integrations/jira/jira'
 import { COMPUTER_METHODS } from './computer/computer'
 import { AUTOMATION_METHODS } from './automations/automations'
 import { AUTOMATIC_WORK_METHODS } from './automations/automatic-work'
+import { AUTOMATION_BACKLOG_METHODS } from './automations/automation-backlog'
 import { ARTIFACT_METHODS } from './artifacts/artifacts'
 import { SKILL_METHODS } from './skills/skills'
 import { LINK_PREVIEW_METHODS } from './link-preview/link-preview'
@@ -143,6 +144,7 @@ const SERVICE_RPC_METHODS = [
   ...JIRA_METHODS,
   ...COMPUTER_METHODS,
   ...AUTOMATIC_WORK_METHODS,
+  ...AUTOMATION_BACKLOG_METHODS,
   ...SKILL_METHODS,
   ...LINK_PREVIEW_METHODS,
   ...DIAGNOSTICS_METHODS,

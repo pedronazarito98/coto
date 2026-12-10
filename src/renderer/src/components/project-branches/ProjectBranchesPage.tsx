@@ -11,6 +11,7 @@ import { RailPageHeader, RailPageSecondaryButton } from '@/components/rail-page/
 import { useLiveDashboardSnapshot } from '../dashboard/snapshot/useLiveDashboardSnapshot'
 import { HomeEmptyNote } from '../home/home-card'
 import { ProjectViewSwitch } from '../project-views/ProjectViewSwitch'
+import { ProjectBacklogButton } from '../project-views/ProjectBacklogButton'
 import { buildBranchLanes, visibleBranchLanes } from './project-branch-lanes'
 import { activeLaneWorktreeIds, openActiveLanesSideBySide } from './project-branch-open'
 import { ProjectBranchGraph } from './ProjectBranchGraph'
@@ -146,6 +147,7 @@ export default function ProjectBranchesPage(): React.JSX.Element {
               repoId={repoId}
               canShowBranches={Boolean(repo && isGitRepoKind(repo))}
             />
+            <ProjectBacklogButton repoId={repoId} />
             {activeCount >= 2 ? (
               <RailPageSecondaryButton
                 icon={<LayoutGrid className="size-4" />}
