@@ -16,6 +16,13 @@ export type SecondOpinionFinding = {
   body: string
 }
 
+/** The lines one hunk changed in a file; null when the turn's edit carried no positions. */
+export type SecondOpinionTouchedRange = {
+  path: string
+  oldPath: string | null
+  lines: [first: number, last: number] | null
+}
+
 /** 'auto' picks a tool-free agent other than the one that did the work. */
 export type SecondOpinionReviewerChoice = 'auto' | TuiAgent
 

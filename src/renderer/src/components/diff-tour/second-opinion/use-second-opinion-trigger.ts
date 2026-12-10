@@ -9,19 +9,15 @@ import {
 import {
   isTrivialSecondOpinionChange,
   parseSecondOpinionFindings,
-  secondOpinionFindingOutdated,
-  secondOpinionPromptHunks
+  secondOpinionPromptHunks,
+  secondOpinionTouchedRanges
 } from '../../../../../shared/diff-tour/second-opinion-review'
 import type { DiffTourHunk } from '../../../../../shared/diff-tour/diff-tour-types'
 import { nativeChatRunsSecondOpinion } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
 import type { NativeChatTurnDiff } from '../../../../../shared/native-chat/tools/native-chat-turn-diffs'
 import type { NativeChatMessage } from '../../../../../shared/native-chat/native-chat-types'
 import { useNativeChatTabSessionId } from '../../native-chat/tools/diffs/use-native-chat-tab-session-id'
-import {
-  markSecondOpinionFindingsOutdated,
-  putSecondOpinionReview,
-  useSecondOpinionStore
-} from './second-opinion-store'
+import { putSecondOpinionReview, useSecondOpinionStore } from './second-opinion-store'
 
 // A chat opened later still gets its review if its last turn ended this recently.
 const CATCH_UP_MS = 60 * 60 * 1000
@@ -48,12 +44,17 @@ async function runReview(input: {
   const { threadId, turnKey, hunks } = input
   const api = window.api.diffTour
   const at = Date.now()
-  putSecondOpinionReview(threadId, { turnKey, status: 'reviewing', findings: [], at })
-  markSecondOpinionFindingsOutdated(threadId, turnKey, (finding) =>
-    secondOpinionFindingOutdated(finding, hunks)
-  )
+  const touched = secondOpinionTouchedRanges(hunks)
+  putSecondOpinionReview(threadId, { turnKey, status: 'reviewing', findings: [], at, touched })
   const failed = (error: string): void =>
-    putSecondOpinionReview(threadId, { turnKey, status: 'failed', error, findings: [], at })
+    putSecondOpinionReview(threadId, {
+      turnKey,
+      status: 'failed',
+      error,
+      findings: [],
+      at,
+      touched
+    })
   if (!api) {
     failed('')
     return
@@ -79,7 +80,8 @@ async function runReview(input: {
       status: 'done',
       reviewerLabel: result.reviewerLabel,
       findings: findings.map((finding) => ({ ...finding, state: 'open', outdated: false })),
-      at
+      at,
+      touched
     })
   } catch (error) {
     failed(error instanceof Error ? error.message : String(error))

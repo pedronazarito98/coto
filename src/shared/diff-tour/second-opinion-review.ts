@@ -7,7 +7,8 @@ import type { DiffTourHunk, DiffTourPromptHunk } from './diff-tour-types'
 import {
   SECOND_OPINION_SEVERITIES,
   type SecondOpinionFinding,
-  type SecondOpinionSeverity
+  type SecondOpinionSeverity,
+  type SecondOpinionTouchedRange
 } from './second-opinion-types'
 
 // A review needs more of each hunk than ordering does, but the prompt stays bounded.
@@ -163,23 +164,72 @@ export function parseSecondOpinionFindings(
   )
 }
 
-/** Whether a later turn's hunks rewrote what this finding points at. */
+/** Where a turn's hunks changed each file, kept with its review to judge earlier findings later. */
+export function secondOpinionTouchedRanges(
+  hunks: readonly DiffTourHunk[]
+): SecondOpinionTouchedRange[] {
+  return hunks.map((hunk) => {
+    const numbers = hunkLineNumbers(hunk)
+    return {
+      path: hunk.path,
+      oldPath: hunk.oldPath,
+      lines: numbers.length > 0 ? [Math.min(...numbers), Math.max(...numbers)] : null
+    }
+  })
+}
+
+/** Whether a later turn's changes rewrote what this finding points at. */
 export function secondOpinionFindingOutdated(
   finding: Pick<SecondOpinionFinding, 'path' | 'line'>,
-  laterHunks: readonly DiffTourHunk[]
+  laterChanges: readonly SecondOpinionTouchedRange[]
 ): boolean {
-  return laterHunks.some((hunk) => {
-    if (hunk.path !== finding.path && hunk.oldPath !== finding.path) {
+  return laterChanges.some((range) => {
+    if (range.path !== finding.path && range.oldPath !== finding.path) {
       return false
     }
-    const numbers = hunkLineNumbers(hunk)
-    if (finding.line === null || numbers.length === 0) {
+    if (finding.line === null || range.lines === null) {
       return true
     }
-    const line = finding.line
     return (
-      line >= Math.min(...numbers) - STALE_LINE_SLACK &&
-      line <= Math.max(...numbers) + STALE_LINE_SLACK
+      finding.line >= range.lines[0] - STALE_LINE_SLACK &&
+      finding.line <= range.lines[1] + STALE_LINE_SLACK
     )
   })
+}
+
+type ReviewWithChanges<F> = {
+  at: number
+  /** Absent on reviews stored before ranges were kept: they outdate nothing. */
+  touched?: readonly SecondOpinionTouchedRange[]
+  findings: readonly F[]
+}
+
+/**
+ * Marks each finding outdated when any later-started review's turn changed its lines. Reviews finish
+ * in any order, so this runs over all of a chat's reviews whenever one is stored.
+ */
+export function withOutdatedSecondOpinionFindings<
+  F extends Pick<SecondOpinionFinding, 'path' | 'line'> & { outdated: boolean },
+  R extends ReviewWithChanges<F>
+>(reviews: Record<string, R>): Record<string, R> {
+  let changed = false
+  const entries = Object.entries(reviews).map(([key, review]): [string, R] => {
+    const later = Object.values(reviews).flatMap((other) =>
+      other.at > review.at ? (other.touched ?? []) : []
+    )
+    if (later.length === 0) {
+      return [key, review]
+    }
+    let reviewChanged = false
+    const findings = review.findings.map((finding) => {
+      if (finding.outdated || !secondOpinionFindingOutdated(finding, later)) {
+        return finding
+      }
+      reviewChanged = true
+      return { ...finding, outdated: true }
+    })
+    changed ||= reviewChanged
+    return [key, reviewChanged ? { ...review, findings } : review]
+  })
+  return changed ? Object.fromEntries(entries) : reviews
 }

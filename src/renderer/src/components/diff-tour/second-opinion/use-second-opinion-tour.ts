@@ -76,7 +76,7 @@ export function useSecondOpinionTour(
       return
     }
     // The same path a tour comment takes: saved with the diff notes, then sent to the chat's agent.
-    const kept = await submitDiffTourComment(comment, {
+    const outcome = await submitDiffTourComment(comment, {
       filePath,
       range:
         finding.line !== null
@@ -92,7 +92,8 @@ export function useSecondOpinionTour(
       ),
       excerpt: diffTourHunkExcerpt(hunk)
     })
-    if (kept) {
+    // A note saved but not delivered stays open, so the finding can still be sent.
+    if (outcome === 'sent') {
       setSecondOpinionFindingState(target.threadId, target.turnKey, finding.id, 'sent')
     }
   }

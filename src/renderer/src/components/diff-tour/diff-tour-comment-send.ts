@@ -31,17 +31,20 @@ function diffTourNotePrompt(
     : text
 }
 
+/** 'sent' reached the chat's agent; 'saved' waits in the notes list; null kept nothing. */
+export type DiffTourCommentOutcome = 'sent' | 'saved' | null
+
 /**
  * Saves the note with the workspace's diff notes, then hands it to the tour's chat. Without a chat the
- * note waits in the notes list for the usual Send. Resolves false when nothing was kept or sent.
+ * note waits in the notes list for the usual Send.
  */
 export async function submitDiffTourComment(
   target: DiffTourCommentTarget,
   note: { filePath: string; range: DiffTourCommentRange; body: string; excerpt: string }
-): Promise<boolean> {
+): Promise<DiffTourCommentOutcome> {
   const { worktreeId, chatSessionId } = target
   if (!worktreeId) {
-    return false
+    return null
   }
   const state = useAppStore.getState()
   const owner = selectDiffCommentView(state, worktreeId, target.commentSource).owner
@@ -63,7 +66,7 @@ export async function submitDiffTourComment(
         translate('auto.components.editor.diffCommentSaveFailed', 'Failed to save comment')
       )
     }
-    return Boolean(saved)
+    return saved ? 'saved' : null
   }
   const result = await sendMessageToAgent({
     worktreeId,
@@ -75,11 +78,11 @@ export async function submitDiffTourComment(
       void useAppStore.getState().clearDeliveredDiffComments(owner, [saved])
     }
     toast.success(translate('components.diffTour.noteSent', 'Note sent to the agent'))
-    return true
+    return 'sent'
   }
   toast.error(
     activeAgentNotesSendFailureMessage(result.status, { explicitTarget: true, code: result.code })
   )
   // A saved note stays in the notes list, where it can be sent again.
-  return Boolean(saved)
+  return saved ? 'saved' : null
 }

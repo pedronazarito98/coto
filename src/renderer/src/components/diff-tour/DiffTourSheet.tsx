@@ -138,7 +138,7 @@ function DiffTourContent({
     getRelativePathInsideRoot(hunk.path, worktreePath) ?? hunk.path
 
   const submitComment = async (hunk: DiffTourHunk, body: string): Promise<void> => {
-    const kept = await submitDiffTourComment(
+    const outcome = await submitDiffTourComment(
       { worktreeId, commentSource, chatSessionId },
       {
         filePath: displayPath(hunk),
@@ -147,7 +147,7 @@ function DiffTourContent({
         excerpt: diffTourHunkExcerpt(hunk)
       }
     )
-    if (kept) {
+    if (outcome) {
       setCommentingHunkId(null)
     }
   }

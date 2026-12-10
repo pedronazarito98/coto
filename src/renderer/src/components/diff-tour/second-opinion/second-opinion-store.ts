@@ -1,5 +1,9 @@
 import { create } from 'zustand'
-import type { SecondOpinionFinding } from '../../../../../shared/diff-tour/second-opinion-types'
+import { withOutdatedSecondOpinionFindings } from '../../../../../shared/diff-tour/second-opinion-review'
+import type {
+  SecondOpinionFinding,
+  SecondOpinionTouchedRange
+} from '../../../../../shared/diff-tour/second-opinion-types'
 
 export type SecondOpinionFindingState = SecondOpinionFinding & {
   state: 'open' | 'sent' | 'dismissed'
@@ -13,7 +17,10 @@ export type SecondOpinionReview = {
   reviewerLabel?: string
   error?: string
   findings: SecondOpinionFindingState[]
+  /** When the review started; a later-started review's changes can outdate this one's findings. */
   at: number
+  /** The lines this turn changed. */
+  touched?: SecondOpinionTouchedRange[]
 }
 
 export type SecondOpinionThread = {
@@ -43,6 +50,18 @@ function isStoredReview(value: unknown): value is SecondOpinionReview {
   )
 }
 
+function isTouchedRange(value: unknown): value is SecondOpinionTouchedRange {
+  return (
+    isRecord(value) &&
+    typeof value.path === 'string' &&
+    (value.oldPath === null || typeof value.oldPath === 'string') &&
+    (value.lines === null ||
+      (Array.isArray(value.lines) &&
+        value.lines.length === 2 &&
+        value.lines.every((line) => typeof line === 'number')))
+  )
+}
+
 function load(): Record<string, SecondOpinionThread> {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY)
@@ -59,7 +78,10 @@ function load(): Record<string, SecondOpinionThread> {
       const reviews: Record<string, SecondOpinionReview> = {}
       for (const [turnKey, review] of Object.entries(thread.reviews)) {
         if (isStoredReview(review) && review.status !== 'reviewing') {
-          reviews[turnKey] = review
+          const { touched, ...rest } = review
+          reviews[turnKey] = Array.isArray(touched)
+            ? { ...rest, touched: touched.filter(isTouchedRange) }
+            : rest
         }
       }
       threads[id] = {
@@ -121,7 +143,7 @@ export function setSecondOpinionThreadEnabled(threadId: string, enabled: boolean
 export function putSecondOpinionReview(threadId: string, review: SecondOpinionReview): void {
   updateThread(threadId, (thread) => ({
     ...thread,
-    reviews: { ...thread.reviews, [review.turnKey]: review }
+    reviews: withOutdatedSecondOpinionFindings({ ...thread.reviews, [review.turnKey]: review })
   }))
 }
 
@@ -149,36 +171,4 @@ export function setSecondOpinionFindingState(
       }
     }
   })
-}
-
-/** Marks earlier turns' findings outdated where `isOutdated` says a newer turn rewrote them. */
-export function markSecondOpinionFindingsOutdated(
-  threadId: string,
-  newerTurnKey: string,
-  isOutdated: (finding: SecondOpinionFindingState) => boolean
-): void {
-  const thread = useSecondOpinionStore.getState().threads[threadId]
-  if (!thread) {
-    return
-  }
-  const newerAt = thread.reviews[newerTurnKey]?.at ?? Date.now()
-  let changed = false
-  const reviews = Object.fromEntries(
-    Object.entries(thread.reviews).map(([key, review]) => {
-      if (key === newerTurnKey || review.at > newerAt) {
-        return [key, review]
-      }
-      const findings = review.findings.map((finding) => {
-        if (finding.outdated || !isOutdated(finding)) {
-          return finding
-        }
-        changed = true
-        return { ...finding, outdated: true }
-      })
-      return [key, { ...review, findings }]
-    })
-  )
-  if (changed) {
-    updateThread(threadId, (current) => ({ ...current, reviews }))
-  }
 }

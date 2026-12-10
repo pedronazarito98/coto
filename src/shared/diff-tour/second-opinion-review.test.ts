@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import { diffTourEditFileFromContents, diffTourHunksFromEditFile } from './diff-tour-hunks'
-import { parseSecondOpinionFindings, secondOpinionFindingOutdated } from './second-opinion-review'
+import {
+  parseSecondOpinionFindings,
+  secondOpinionFindingOutdated,
+  secondOpinionTouchedRanges,
+  withOutdatedSecondOpinionFindings
+} from './second-opinion-review'
 
 const source = Array.from({ length: 40 }, (_, i) => `line ${i + 1}`).join('\n')
 const hunks = diffTourHunksFromEditFile(
@@ -53,8 +58,26 @@ describe('parseSecondOpinionFindings', () => {
 
   it('marks a finding outdated only when a later hunk touches its lines', () => {
     const finding = { path: 'src/core.ts', line: 35 }
-    expect(secondOpinionFindingOutdated(finding, [hunks[0]!])).toBe(false)
-    expect(secondOpinionFindingOutdated(finding, [hunks[1]!])).toBe(true)
-    expect(secondOpinionFindingOutdated({ path: 'src/other.ts', line: 35 }, hunks)).toBe(false)
+    expect(secondOpinionFindingOutdated(finding, secondOpinionTouchedRanges([hunks[0]!]))).toBe(
+      false
+    )
+    expect(secondOpinionFindingOutdated(finding, secondOpinionTouchedRanges([hunks[1]!]))).toBe(
+      true
+    )
+    expect(
+      secondOpinionFindingOutdated(
+        { path: 'src/other.ts', line: 35 },
+        secondOpinionTouchedRanges(hunks)
+      )
+    ).toBe(false)
+  })
+  it('outdates an earlier turn’s findings even when its review finishes after the later one starts', () => {
+    const finding = { path: 'src/core.ts', line: 35, outdated: false }
+    const later = { at: 2, touched: secondOpinionTouchedRanges([hunks[1]!]), findings: [] }
+    // The earlier review lands last, as when it was still queued behind the later turn's start.
+    const earlier = { at: 1, touched: secondOpinionTouchedRanges([hunks[0]!]), findings: [finding] }
+    const marked = withOutdatedSecondOpinionFindings({ later, earlier })
+    expect(marked.earlier!.findings[0]!.outdated).toBe(true)
+    expect(marked.later).toBe(later)
   })
 })
