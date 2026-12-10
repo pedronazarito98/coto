@@ -1,4 +1,5 @@
 import type { NativeChatProviderChoices } from './native-chat-providers'
+import type { SecondOpinionReviewerChoice } from '../../diff-tour/second-opinion-types'
 
 export type NativeChatAppearanceSettings = {
   /** Absent: the system UI font while the IDE font is the default, else the IDE font. */
@@ -37,6 +38,10 @@ export type NativeChatGlobalSettings = {
   nativeChatTurnDiffSummary?: boolean
   /** Lines saying how CI went on a pull request the chat opened or pushed to. Absent means on. */
   nativeChatCiResultLines?: boolean
+  /** Another agent reviews each turn that changed code; a chat can override it. Absent means on. */
+  nativeChatSecondOpinion?: boolean
+  /** Who writes the second opinion; absent means 'auto'. */
+  nativeChatSecondOpinionReviewer?: SecondOpinionReviewerChoice
   /** A "New" line above what arrived while the reader was away. Absent follows the default below. */
   nativeChatMarkNewMessages?: boolean
   /** Markdown styled as it is typed in the chat composer; the text sent is unchanged. Absent means on. */
@@ -69,6 +74,13 @@ export function nativeChatShowsTurnDiffSummary(
   settings: { readonly nativeChatTurnDiffSummary?: unknown } | null | undefined
 ): boolean {
   return settings?.nativeChatTurnDiffSummary !== false
+}
+
+/** Only explicit OFF stops the automatic second opinion. */
+export function nativeChatRunsSecondOpinion(
+  settings: { readonly nativeChatSecondOpinion?: unknown } | null | undefined
+): boolean {
+  return settings?.nativeChatSecondOpinion !== false
 }
 
 /** Only explicit OFF hides CI result lines; the host keeps recording them either way. */

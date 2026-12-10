@@ -98,9 +98,12 @@ function TurnDiffFileRow({ file }: { file: NativeChatTurnDiffFile }): React.JSX.
 }
 
 export function NativeChatTurnDiffRollup({
-  diff
+  diff,
+  turnKey
 }: {
   diff: NativeChatTurnDiff
+  /** Keys this turn's second opinion; absent in previews. */
+  turnKey?: string
 }): React.JSX.Element {
   const t = useTranslate()
   const { open: showAll, setOpen: setShowAll } = useNativeChatDisclosure(
@@ -127,7 +130,7 @@ export function NativeChatTurnDiffRollup({
           <span>{t('components.native-chat.turnDiff.partial', 'Partial diff')}</span>
         ) : null}
         <span className="flex-1" />
-        <NativeChatTurnDiffTourButton diff={diff} />
+        <NativeChatTurnDiffTourButton diff={diff} turnKey={turnKey} />
         <NativeChatCardHideButton
           updates={{ nativeChatTurnDiffSummary: false }}
           settingSectionId={NATIVE_CHAT_TURN_DIFF_SETTING_SECTION_ID}

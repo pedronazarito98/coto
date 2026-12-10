@@ -24970,7 +24970,14 @@
         "composerMarkdownTitle": "Format Markdown as you type",
         "composerMarkdownCopy": "Shows bold, lists, headings and code blocks styled in the message box. The agent still gets exactly the Markdown you typed.",
         "composerMarkdownSearchMarkdown": "markdown",
-        "composerMarkdownSearchRichText": "rich text"
+        "composerMarkdownSearchRichText": "rich text",
+        "secondOpinionTitle": "Second opinion",
+        "secondOpinionCopy": "When a turn changes code, another agent reviews the diff in the background. Its findings show in the review tour. Each chat can turn it off.",
+        "secondOpinionSearchReview": "review",
+        "secondOpinionSearchReviewer": "reviewer",
+        "secondOpinionReviewerTitle": "Second opinion reviewer",
+        "secondOpinionReviewerCopy": "Auto picks an agent other than the one that did the work. Only agents that run with no tools may read a diff, so Codex’s work is reviewed by Claude, but Codex never reviews.",
+        "secondOpinionReviewerAuto": "Auto"
       },
       "voice": {
         "dictationLanguage": {
@@ -25941,6 +25948,28 @@
         "tests": "Tests and fixtures that cover the change.",
         "noise": "Formatting, lockfiles and generated files. Skim them.",
         "other": "Docs, config and other files."
+      },
+      "secondOpinion": {
+        "reviewing": "Second opinion: reviewing…",
+        "unavailable": "Second opinion unavailable",
+        "clean": "Second opinion: no findings",
+        "findings_one": "Second opinion: {{count}} finding",
+        "findings_other": "Second opinion: {{count}} findings",
+        "p1Count": "({{p1}} P1)",
+        "turnOffThread": "Turn off second opinion in this chat",
+        "turnOnThread": "Turn on second opinion in this chat",
+        "sourceWithAgent": "Second opinion · {{agent}}",
+        "source": "Second opinion",
+        "notePrefix": "Second opinion ({{severity}}): {{body}}",
+        "reviewingLong": "A second agent is reviewing this change…",
+        "failed": "The second opinion couldn’t run. {{reason}}",
+        "stepFindings_one": "{{count}} finding",
+        "stepFindings_other": "{{count}} findings",
+        "line": "line {{line}}",
+        "outdated": "Outdated: a later turn changed these lines",
+        "sent": "Sent to the agent",
+        "send": "Send to agent",
+        "dismiss": "Dismiss"
       }
     }
   },

@@ -1357,6 +1357,7 @@
 4 src/main/text-generation/models/commit-message-model-discovery.ts
 1 src/main/text-generation/policies/source-control-read-only-policy.ts
 1 src/main/text-generation/requests/diff-tour-generation-request.ts # same per-request agent env preparation as the Jira and dictation text tasks; one existsSync per tour, not per hunk
+1 src/main/text-generation/requests/second-opinion-generation-request.ts # the tour's agent env preparation; one existsSync per reviewed turn, run one at a time
 1 src/main/text-generation/requests/jira-issue-summary-requests.ts
 1 src/main/tray/system-tray.ts
 2 src/main/updater/lifecycle/main-window-updater.ts

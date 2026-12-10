@@ -24,7 +24,7 @@ import {
   NativeChatWaitingTranscriptItems
 } from './viewport/virtualization/NativeChatTranscriptItems'
 import { useNativeChatTranscriptRowContext } from './conversation/slots/use-native-chat-transcript-row-context'
-import { splitNativeChatSlotsWaitingBehindLiveTurn } from './conversation/slots/native-chat-transcript-slot-selection'
+import { useNativeChatSlotsWaitingBehindLiveTurn } from './conversation/slots/use-native-chat-waiting-slots'
 import { useNativeChatTranscriptSlots } from './conversation/slots/use-native-chat-transcript-slots'
 import { useNativeChatTranscriptWindow } from './viewport/virtualization/use-native-chat-transcript-window'
 import { useNativeChatHistoryRetention } from './viewport/history/use-native-chat-history-retention'
@@ -49,6 +49,7 @@ import { useNativeChatMessageListHandle } from './messages/actions/use-native-ch
 import { NativeChatBotFindUnfoldedContext } from './viewport/find/native-chat-find-query'
 
 import { useNativeChatTurnDiffs } from './tools/diffs/use-native-chat-turn-diffs'
+import { useSecondOpinion } from '../diff-tour/second-opinion/use-second-opinion-trigger'
 import { useNativeChatTurnOpenedPullRequests } from './tools/pull-requests/use-native-chat-turn-opened-pull-requests'
 import { NativeChatPullRequestChangeContext } from './tools/pull-requests/NativeChatOpenedPullRequestCard'
 import { useNativeChatTranscriptTail } from './conversation/slots/native-chat-transcript-tail-row'
@@ -129,6 +130,7 @@ export function NativeChatMessageList({
   const turns = scope.conversationTurns
   const turnDiffs = useNativeChatTurnDiffs(showTurnDiffs && !turnBot ? turns : null, rowsInOrder)
   const openedPullRequests = useNativeChatTurnOpenedPullRequests(turns, rowsInOrder)
+  useSecondOpinion(session.agent, latestTurnKey, turnDiffs, working, rows)
   // The clock starts once the host has the opening message.
   const turnWorking =
     working && (liveTurnKey === undefined || deliveryNotices?.get(liveTurnKey)?.sending !== true)
@@ -185,16 +187,13 @@ export function NativeChatMessageList({
   })
   useNativeChatSideChatForkPointReport(forkPoint)
   // A message waiting behind the live turn draws after that turn's live activity, not inside it.
-  const { slots, waitingSlots } = useMemo(
-    () =>
-      splitNativeChatSlotsWaitingBehindLiveTurn(
-        allSlots,
-        journalItems,
-        stopping,
-        journalSubmissions,
-        { latestTurn, ...hostWork }
-      ),
-    [allSlots, journalItems, stopping, journalSubmissions, latestTurn, hostWork]
+  const { slots, waitingSlots } = useNativeChatSlotsWaitingBehindLiveTurn(
+    allSlots,
+    journalItems,
+    stopping,
+    journalSubmissions,
+    latestTurn,
+    hostWork
   )
   const navigationRequest = useNativeChatNavigationRequest(slots, transcriptKey, isVisible)
   const newRows = useNativeChatNewRowsMarker(

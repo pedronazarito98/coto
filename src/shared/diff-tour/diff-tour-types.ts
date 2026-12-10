@@ -1,4 +1,5 @@
 import type { NativeChatEditFile } from '../native-chat/tools/native-chat-edit-model'
+import type { SecondOpinionSeverity } from './second-opinion-types'
 
 /** One contiguous region of a changed file; `lines` keep the shared edit-line model. */
 export type DiffTourHunk = {
@@ -37,6 +38,15 @@ export type DiffTourAnnotation = {
   source: string
   body: string
   tone?: 'info' | 'warning'
+  /** Set on a second-opinion finding, which the reader can send to the agent or dismiss. */
+  finding?: {
+    id: string
+    severity: SecondOpinionSeverity
+    line: number | null
+    sent: boolean
+    /** A later turn changed the lines it points at. */
+    outdated: boolean
+  }
 }
 
 export type DiffTourPlan = {
