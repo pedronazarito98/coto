@@ -1,5 +1,6 @@
 import { useEffect, useSyncExternalStore } from 'react'
 import { callRuntimeRpc } from '@/runtime/rpc/calls/runtime-rpc-call'
+import { installWindowVisibilityInterval } from '@/lib/window-activity/window-visibility-interval'
 import type { AutomationBacklogItem } from '../../../../../shared/automations/backlog/automation-backlog-types'
 
 export type AutomationBacklogStatus = {
@@ -77,8 +78,11 @@ export function useAutomationBacklogStatus(): AutomationBacklogStatus | null {
       }
     }
     refreshIfStale()
-    const timer = setInterval(refreshIfStale, POLL_MS)
-    return () => clearInterval(timer)
+    return installWindowVisibilityInterval({
+      run: refreshIfStale,
+      intervalMs: POLL_MS,
+      slowWhileUnfocused: true
+    })
   }, [])
   return useSyncExternalStore(subscribe, () => status)
 }

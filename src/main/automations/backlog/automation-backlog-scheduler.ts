@@ -21,7 +21,6 @@ import {
   automationBacklogRunPullRequestUrl
 } from './automation-backlog-run-prompt'
 
-const TICK_MS = 60_000
 /** A cron that never matters: the automation only runs through runNow. */
 const NEVER_SCHEDULED = '0 0 1 1 *'
 
@@ -50,7 +49,7 @@ function providerLimits(state: RateLimitState | null, agent: TuiAgent) {
 
 /** Pulls backlog items into automation runs while leftover quota would otherwise be lost. */
 export class AutomationBacklogScheduler {
-  private timer: ReturnType<typeof setInterval> | null = null
+  private started = false
   private ticking = false
   private lastDecision: AutomationBacklogPullDecision | null = null
 
@@ -60,17 +59,24 @@ export class AutomationBacklogScheduler {
     return this.deps.backlog
   }
 
+  /** Rides the automation scheduler's tick, after whatever already runs on it. */
   start(): void {
-    if (this.timer) {
+    if (this.started) {
       return
     }
-    this.timer = setInterval(() => void this.tick(), TICK_MS)
+    this.started = true
+    const earlier = this.deps.automations.onTick
+    this.deps.automations.onTick = () => {
+      earlier?.()
+      if (this.started) {
+        void this.tick()
+      }
+    }
     void this.tick()
   }
 
   stop(): void {
-    clearInterval(this.timer ?? undefined)
-    this.timer = null
+    this.started = false
     this.deps.backlog.close()
   }
 
