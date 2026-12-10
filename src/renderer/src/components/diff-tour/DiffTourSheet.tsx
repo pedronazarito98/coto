@@ -12,12 +12,18 @@ import {
 import { getRelativePathInsideRoot } from '@/lib/path'
 import { useTranslate } from '@/i18n/use-translate'
 import type { NativeChatEditFile } from '../../../../shared/native-chat/tools/native-chat-edit-model'
-import type { DiffTourHunk } from '../../../../shared/diff-tour/diff-tour-types'
+import type { DiffTourAnnotation, DiffTourHunk } from '../../../../shared/diff-tour/diff-tour-types'
 import { DiffTourHunkView, diffTourHunkExcerpt } from './DiffTourHunkView'
 import { useDiffTourPlan } from './use-diff-tour-plan'
 import { diffTourKindLabel, diffTourStepCopy } from './diff-tour-step-copy'
 import { submitDiffTourComment, type DiffTourCommentTarget } from './diff-tour-comment-send'
 import { resolveDiffTourCommentRange } from './diff-tour-hunk-locate'
+import type { SecondOpinionTarget } from './second-opinion/SecondOpinionSummary'
+import {
+  SecondOpinionStepCount,
+  SecondOpinionTourStatus
+} from './second-opinion/SecondOpinionTourStatus'
+import { openFindingCount, useSecondOpinionTour } from './second-opinion/use-second-opinion-tour'
 
 function isTypingTarget(target: EventTarget | null): boolean {
   return (
@@ -32,6 +38,8 @@ export type DiffTourSheetProps = DiffTourCommentTarget & {
   /** Null while the diff is still loading. */
   files: readonly NativeChatEditFile[] | null
   worktreePath: string | null
+  /** The chat turn whose second opinion the tour shows under its hunks. */
+  secondOpinion?: SecondOpinionTarget | null
 }
 
 export function DiffTourSheet(props: DiffTourSheetProps): React.JSX.Element {
@@ -49,6 +57,7 @@ function DiffTourContent({
   worktreePath,
   commentSource,
   chatSessionId,
+  secondOpinion = null,
   onOpenChange
 }: DiffTourSheetProps): React.JSX.Element {
   const t = useTranslate()
@@ -65,13 +74,18 @@ function DiffTourContent({
     () => new Map((state.status === 'loading-diff' ? [] : state.hunks).map((h) => [h.id, h])),
     [state]
   )
+  const { review, findingAnnotations, sendFinding, dismissFinding } = useSecondOpinionTour(
+    secondOpinion,
+    { worktreeId, commentSource, chatSessionId },
+    worktreePath
+  )
   const annotationsByHunk = useMemo(() => {
-    const map = new Map<string, NonNullable<typeof ready>['plan']['annotations']>()
-    for (const annotation of ready?.plan.annotations ?? []) {
+    const map = new Map<string, DiffTourAnnotation[]>()
+    for (const annotation of [...(ready?.plan.annotations ?? []), ...findingAnnotations]) {
       map.set(annotation.hunkId, [...(map.get(annotation.hunkId) ?? []), annotation])
     }
     return map
-  }, [ready])
+  }, [findingAnnotations, ready])
 
   const goTo = useCallback(
     (index: number) => {
@@ -171,6 +185,7 @@ function DiffTourContent({
           )}
         </p>
       ) : null}
+      <SecondOpinionTourStatus review={review} />
       {steps.length > 1 ? (
         <nav
           aria-label={t('components.diffTour.steps', 'Steps')}
@@ -194,6 +209,9 @@ function DiffTourContent({
                 <span className="tabular-nums text-muted-foreground">{index + 1}</span>
               )}
               <span className="truncate">{diffTourStepCopy(candidate, t).title}</span>
+              <SecondOpinionStepCount
+                count={openFindingCount(candidate.hunkIds, annotationsByHunk)}
+              />
             </Button>
           ))}
         </nav>
@@ -244,6 +262,8 @@ function DiffTourContent({
                   onStartComment={() => setCommentingHunkId(id)}
                   onCancelComment={() => setCommentingHunkId(null)}
                   onSubmitComment={(body) => submitComment(hunk, body)}
+                  onSendFinding={(annotation) => sendFinding(hunk, displayPath(hunk), annotation)}
+                  onDismissFinding={dismissFinding}
                 />
               ) : null
             })}

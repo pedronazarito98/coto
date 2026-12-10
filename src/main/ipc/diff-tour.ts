@@ -11,8 +11,17 @@ import type {
   DiffTourPromptHunk
 } from '../../shared/diff-tour/diff-tour-types'
 import { DIFF_TOUR_PROMPT_HUNK_LIMIT } from '../../shared/diff-tour/diff-tour-hunks'
+import type {
+  SecondOpinionGenerationRequest,
+  SecondOpinionGenerationResult
+} from '../../shared/diff-tour/second-opinion-types'
+import {
+  cancelSecondOpinionGeneration,
+  generateSecondOpinion
+} from '../text-generation/requests/second-opinion-generation-request'
 
-const MAX_REQUEST_CHARS = 400_000
+// Review patches run longer than ordering patches; this still bounds one prompt.
+const MAX_REQUEST_CHARS = 600_000
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -27,6 +36,13 @@ function isPromptHunk(value: unknown): value is DiffTourPromptHunk {
     typeof value.added === 'number' &&
     typeof value.removed === 'number'
   )
+}
+
+function validSecondOpinionRequest(args: unknown): SecondOpinionGenerationRequest | null {
+  const base = validRequest(args)
+  return base && isRecord(args) && typeof args.workerAgent === 'string'
+    ? { ...base, workerAgent: args.workerAgent.slice(0, 64) }
+    : null
 }
 
 function validRequest(args: unknown): DiffTourGenerationRequest | null {
@@ -67,9 +83,23 @@ export function registerDiffTourHandlers(
       })
     }
   )
+  ipc.handle(
+    'diffTour:secondOpinion',
+    (_event, args: unknown): Promise<SecondOpinionGenerationResult> => {
+      const request = validSecondOpinionRequest(args)
+      if (!request) {
+        return Promise.resolve({ status: 'failed', reason: 'Invalid second opinion request.' })
+      }
+      return generateSecondOpinion(request, {
+        getSettings: () => store.getSettings(),
+        getAgentEnvResolvers: () => agentEnvResolvers
+      })
+    }
+  )
   ipc.handle('diffTour:cancel', (_event, requestId: unknown) => {
     if (typeof requestId === 'string') {
       cancelDiffTourGeneration(requestId)
+      cancelSecondOpinionGeneration(requestId)
     }
   })
 }

@@ -24908,7 +24908,14 @@
         "promptSuggestionsTitle": "Prompts sugeridos",
         "promptSuggestionsCopy": "Depois que o Claude ou o Codex responde, o palpite dele para a sua próxima mensagem aparece na caixa de mensagem vazia. Pressione Tab para usá-lo. Cada palpite é uma solicitação extra que conta para o seu uso desse agente.",
         "promptSuggestionsSearchNext": "próximo prompt",
-        "promptSuggestionsSearchGhost": "texto fantasma"
+        "promptSuggestionsSearchGhost": "texto fantasma",
+        "secondOpinionTitle": "Segunda opinião",
+        "secondOpinionCopy": "Quando um turno muda código, outro agente revisa o diff em segundo plano. Os achados aparecem no tour de revisão. Cada chat pode desligar.",
+        "secondOpinionSearchReview": "revisão",
+        "secondOpinionSearchReviewer": "revisor",
+        "secondOpinionReviewerTitle": "Revisor da segunda opinião",
+        "secondOpinionReviewerCopy": "Automático escolhe um agente diferente do que fez o trabalho. Só agentes que rodam sem ferramentas podem ler um diff, então o Claude revisa o trabalho do Codex, mas o Codex nunca revisa.",
+        "secondOpinionReviewerAuto": "Automático"
       },
       "voice": {
         "dictationLanguage": {
@@ -25848,6 +25855,30 @@
         "tests": "Testes e fixtures que cobrem a mudança.",
         "noise": "Formatação, lockfiles e arquivos gerados. Basta passar o olho.",
         "other": "Docs, configuração e outros arquivos."
+      },
+      "secondOpinion": {
+        "reviewing": "Segunda opinião: revisando…",
+        "unavailable": "Segunda opinião indisponível",
+        "clean": "Segunda opinião: nenhum achado",
+        "findings_one": "Segunda opinião: {{count}} achado",
+        "findings_other": "Segunda opinião: {{count}} achados",
+        "findings_many": "Segunda opinião: {{count}} achados",
+        "p1Count": "({{p1}} P1)",
+        "turnOffThread": "Desligar a segunda opinião neste chat",
+        "turnOnThread": "Ligar a segunda opinião neste chat",
+        "sourceWithAgent": "Segunda opinião · {{agent}}",
+        "source": "Segunda opinião",
+        "notePrefix": "Segunda opinião ({{severity}}): {{body}}",
+        "reviewingLong": "Outro agente está revisando esta mudança…",
+        "failed": "A segunda opinião não pôde rodar. {{reason}}",
+        "stepFindings_one": "{{count}} achado",
+        "stepFindings_other": "{{count}} achados",
+        "stepFindings_many": "{{count}} achados",
+        "line": "linha {{line}}",
+        "outdated": "Desatualizado: um turno seguinte mudou estas linhas",
+        "sent": "Enviado ao agente",
+        "send": "Mandar para o agente",
+        "dismiss": "Ignorar"
       }
     }
   },

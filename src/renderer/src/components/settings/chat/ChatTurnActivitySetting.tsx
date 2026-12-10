@@ -1,11 +1,19 @@
 import type { GlobalSettings } from '../../../../../shared/settings/global-settings-types'
 import {
+  nativeChatRunsSecondOpinion,
   nativeChatShowsCiResultLines,
   nativeChatShowsTurnDiffSummary
 } from '../../../../../shared/native-chat/settings/native-chat-appearance-settings'
+import { secondOpinionReviewerAgents } from '../../../../../shared/diff-tour/second-opinion-reviewer'
+import type { SecondOpinionReviewerChoice } from '../../../../../shared/diff-tour/second-opinion-types'
+import { getCommitMessageAgentSpec } from '../../../../../shared/source-control/ai/generation/commit-message-agent-spec'
 import { useAppStore } from '../../../store/index'
 import { SearchableSetting } from '../section-layout/SearchableSetting'
-import { SettingsSwitchRow } from '../form-controls/SettingsFormControls'
+import {
+  SettingsRow,
+  SettingsSegmentedControl,
+  SettingsSwitchRow
+} from '../form-controls/SettingsFormControls'
 import { SettingsGroup } from '../section-layout/SettingsGroup'
 import { matchesSettingsSearch } from '../search/settings-search'
 import {
@@ -33,6 +41,14 @@ export function ChatTurnActivitySetting({
   const turnDiffsShown = nativeChatShowsTurnDiffSummary(settings)
   const openedPullRequestsShown = settings.nativeChatOpenedPullRequests !== false
   const ciResultLinesShown = nativeChatShowsCiResultLines(settings)
+  const secondOpinionOn = nativeChatRunsSecondOpinion(settings)
+  const reviewerOptions: { value: SecondOpinionReviewerChoice; label: string }[] = [
+    { value: 'auto', label: t('components.settings.nativeChat.secondOpinionReviewerAuto', 'Auto') },
+    ...secondOpinionReviewerAgents().map((agent) => ({
+      value: agent,
+      label: getCommitMessageAgentSpec(agent)?.label ?? agent
+    }))
+  ]
   return (
     <SettingsGroup id="chat-turn-activity" title={getChatTurnActivityTitle(t)}>
       <SearchableSetting
@@ -77,6 +93,40 @@ export function ChatTurnActivitySetting({
           checked={ciResultLinesShown}
           ariaLabel={entries.ciResultLines.title}
           onChange={() => updateSettings({ nativeChatCiResultLines: !ciResultLinesShown })}
+        />
+      </SearchableSetting>
+      <SearchableSetting
+        {...entries.secondOpinion}
+        id={entries.secondOpinion.targetSectionId}
+        forceVisible={forceVisible}
+        className="max-w-none"
+      >
+        <SettingsSwitchRow
+          label={entries.secondOpinion.title}
+          description={entries.secondOpinion.description}
+          checked={secondOpinionOn}
+          ariaLabel={entries.secondOpinion.title}
+          onChange={() => updateSettings({ nativeChatSecondOpinion: !secondOpinionOn })}
+        />
+      </SearchableSetting>
+      <SearchableSetting
+        {...entries.secondOpinionReviewer}
+        id={entries.secondOpinionReviewer.targetSectionId}
+        forceVisible={forceVisible}
+        className="max-w-none"
+      >
+        <SettingsRow
+          label={entries.secondOpinionReviewer.title}
+          description={entries.secondOpinionReviewer.description}
+          control={
+            <SettingsSegmentedControl
+              size="sm"
+              ariaLabel={entries.secondOpinionReviewer.title}
+              value={settings.nativeChatSecondOpinionReviewer ?? 'auto'}
+              options={reviewerOptions}
+              onChange={(value) => updateSettings({ nativeChatSecondOpinionReviewer: value })}
+            />
+          }
         />
       </SearchableSetting>
     </SettingsGroup>

@@ -63,6 +63,41 @@ export const getChatTurnActivityEntriesByKey = createLocalizedCatalog(
           ),
           ...translateSearchKeyword('components.settings.nativeChat.ciResultLinesSearchPr', 'PR')
         ]
+      },
+      secondOpinion: {
+        targetSectionId: 'chat-second-opinion',
+        title: translate('components.settings.nativeChat.secondOpinionTitle', 'Second opinion'),
+        description: translate(
+          'components.settings.nativeChat.secondOpinionCopy',
+          'When a turn changes code, another agent reviews the diff in the background. Its findings show in the review tour. Each chat can turn it off.'
+        ),
+        keywords: [
+          ...translateSearchKeyword(
+            'components.settings.nativeChat.secondOpinionSearchReview',
+            'review'
+          ),
+          ...translateSearchKeyword(
+            'components.settings.nativeChat.secondOpinionSearchReviewer',
+            'reviewer'
+          )
+        ]
+      },
+      secondOpinionReviewer: {
+        targetSectionId: 'chat-second-opinion-reviewer',
+        title: translate(
+          'components.settings.nativeChat.secondOpinionReviewerTitle',
+          'Second opinion reviewer'
+        ),
+        description: translate(
+          'components.settings.nativeChat.secondOpinionReviewerCopy',
+          'Auto picks an agent other than the one that did the work. Only agents that run with no tools may read a diff, so Codex’s work is reviewed by Claude, but Codex never reviews.'
+        ),
+        keywords: [
+          ...translateSearchKeyword(
+            'components.settings.nativeChat.secondOpinionSearchReviewer',
+            'reviewer'
+          )
+        ]
       }
     }) satisfies Record<string, SettingsSearchEntry>
 )

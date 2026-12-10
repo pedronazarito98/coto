@@ -28,7 +28,7 @@ import {
 import { useNativeChatTranscriptRowContext } from './conversation/slots/use-native-chat-transcript-row-context'
 import type { StructuredAgentSessionHostWork } from './session/structured/use-structured-agent-session-transport-state'
 import type { NativeChatDeliveryNotice } from './messages/rows/NativeChatMessageRow'
-import { splitNativeChatSlotsWaitingBehindLiveTurn } from './conversation/slots/native-chat-transcript-slot-selection'
+import { useNativeChatSlotsWaitingBehindLiveTurn } from './conversation/slots/use-native-chat-waiting-slots'
 import { useNativeChatTranscriptSlots } from './conversation/slots/use-native-chat-transcript-slots'
 import type { NativeChatTimedRow } from './conversation/slots/native-chat-timed-rows'
 import { useNativeChatTranscriptWindow } from './viewport/virtualization/use-native-chat-transcript-window'
@@ -62,6 +62,7 @@ import type {
 import type { AgentSessionLatestTurn } from '../../../../shared/agent-session/agent-session-wire'
 import type { NativeChatSettledTurns } from '../../../../shared/native-chat/transcript/turns/native-chat-turn-status'
 import { useNativeChatTurnDiffs } from './tools/diffs/use-native-chat-turn-diffs'
+import { useSecondOpinion } from '../diff-tour/second-opinion/use-second-opinion-trigger'
 import { useNativeChatTurnOpenedPullRequests } from './tools/pull-requests/use-native-chat-turn-opened-pull-requests'
 import { NativeChatPullRequestChangeContext } from './tools/pull-requests/NativeChatOpenedPullRequestCard'
 import { transcriptTailRow } from './conversation/slots/native-chat-transcript-tail-row'
@@ -183,6 +184,7 @@ export function NativeChatMessageList({
   const turns = scope.conversationTurns
   const turnDiffs = useNativeChatTurnDiffs(showTurnDiffs && !turnBot ? turns : null, rowsInOrder)
   const openedPullRequests = useNativeChatTurnOpenedPullRequests(turns, rowsInOrder)
+  useSecondOpinion(session.agent, latestTurnKey, turnDiffs, working, rows)
   const thinking = useNativeChatTranscriptThinking(journalItems, latestTurn, subagentId !== null)
   // The clock starts once the opening message lands, not while it still says "Sending…".
   const turnWorking =
@@ -232,16 +234,13 @@ export function NativeChatMessageList({
   const { slots: allSlots, liveLine } = transcript
   useNativeChatSideChatForkPointReport(transcript.forkPoint)
   // A message waiting behind the live turn draws after that turn's live activity, not inside it.
-  const { slots, waitingSlots } = useMemo(
-    () =>
-      splitNativeChatSlotsWaitingBehindLiveTurn(
-        allSlots,
-        journalItems,
-        stopping,
-        journalSubmissions,
-        { latestTurn, ...hostWork }
-      ),
-    [allSlots, journalItems, stopping, journalSubmissions, latestTurn, hostWork]
+  const { slots, waitingSlots } = useNativeChatSlotsWaitingBehindLiveTurn(
+    allSlots,
+    journalItems,
+    stopping,
+    journalSubmissions,
+    latestTurn,
+    hostWork
   )
   const navigationRequest = useNativeChatNavigationRequest(slots)
   const newRows = useNativeChatNewRowsMarker(
