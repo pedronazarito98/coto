@@ -14,6 +14,7 @@ import { resolveCommitMessageSettings as resolveTextGenerationParams } from '../
 import { cancelLocalGeneration } from '../execution/source-control-generation-lanes'
 import { spawnSourceControlAgent } from '../execution/source-control-agent-launch'
 import { runGenerationRequest } from '../agent-generation-request'
+import { getCommitMessageAgentSpec } from '../../../shared/source-control/ai/generation/commit-message-agent-spec'
 
 export type DiffTourGenerationDeps = {
   getSettings: () => Parameters<typeof resolveTextGenerationParams>[0]
@@ -41,6 +42,15 @@ export async function generateDiffTourPlan(
     return { status: 'failed', reason: resolved.error }
   }
   const { params } = resolved
+  // The hunks are untrusted repository text: only an agent that runs with no tools may read them,
+  // or an injected instruction could make it read local files and send them to its provider.
+  const spec = params.agentId === 'custom' ? undefined : getCommitMessageAgentSpec(params.agentId)
+  if (!spec?.runsToolFree) {
+    return {
+      status: 'failed',
+      reason: `${spec?.label ?? params.agentId} can't run without tools, which a review tour requires. Choose Claude or Pi in Settings > Source Control > AI.`
+    }
+  }
   const prepared = await prepareLocalCommitMessageAgentEnv(
     params.agentId,
     deps.getAgentEnvResolvers()

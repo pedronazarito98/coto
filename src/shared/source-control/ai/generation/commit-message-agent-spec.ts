@@ -67,6 +67,8 @@ export type CommitMessageAgentSpec = {
     toolFree?: boolean
     userArgs?: readonly string[]
   }) => (string | T)[]
+  /** The run has no tools at all when `toolFree` is asked (or always), so it may read untrusted text. */
+  runsToolFree?: true
   /** User recipe args replace generated singleton alias groups; repeats make yargs parse arrays and crash. Default: model flag only. */
   singletonOptions?: readonly (readonly string[])[]
   modelFlag: readonly TextGenerationFlag[]
