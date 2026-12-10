@@ -1,4 +1,5 @@
 import type { DesktopCore } from './desktop-core'
+import { stopAutomationBacklog } from '../automations/backlog/automation-backlog-scheduler'
 import type { DesktopCoreProfile } from './desktop-core-startup-failure'
 import type { NamedQuitTeardown } from '../startup/quit/quit-teardown-deadline'
 import { settleWithinMs } from '../startup/quit/quit-teardown-deadline'
@@ -48,10 +49,12 @@ function stopPluginsAndSessions(
   pluginHostShutdown: Promise<void>
   codexBackfillRecoveryShutdown: Promise<unknown>
   structuredAgentSessionShutdown: Promise<unknown>
+  automationBacklogShutdown: Promise<void>
 } {
   // Final stats flush closes working sessions synchronously; quit supplies no terminating hook to preserve their duration.
   core.starNag?.stop()
   core.automations?.stop()
+  const automationBacklogShutdown = stopAutomationBacklog()
   core.stopTeamPolicyRefresh?.()
   core.stopTeamPolicyRefresh = null
   core.stopTeamPluginPolicy?.()
@@ -82,7 +85,12 @@ function stopPluginsAndSessions(
   beginProviderRelayQuit()
   const structuredAgentSessionShutdown = stopStructuredAgentSessionRuntime()
   core.pluginService = null
-  return { pluginHostShutdown, codexBackfillRecoveryShutdown, structuredAgentSessionShutdown }
+  return {
+    pluginHostShutdown,
+    codexBackfillRecoveryShutdown,
+    structuredAgentSessionShutdown,
+    automationBacklogShutdown
+  }
 }
 
 function cleanUpGrokHooksOnWindows(): Promise<void> {
@@ -141,8 +149,12 @@ export function beginDesktopCoreShutdown(
   )
   core.rateLimits?.stop()
   native.afterPushStopped()
-  const { pluginHostShutdown, codexBackfillRecoveryShutdown, structuredAgentSessionShutdown } =
-    stopPluginsAndSessions(core, trigger)
+  const {
+    pluginHostShutdown,
+    codexBackfillRecoveryShutdown,
+    structuredAgentSessionShutdown,
+    automationBacklogShutdown
+  } = stopPluginsAndSessions(core, trigger)
   // Wait briefly for ref maintenance instead of killing mid-prune and stranding its lock; an orphan can finish safely.
   const refMaintenanceShutdown = settleWithinMs(
     Promise.all([core.repoMaintenanceShutdown, core.uninstallRepoMaintenanceIdleGate?.()]).then(
@@ -259,6 +271,7 @@ export function beginDesktopCoreShutdown(
     { name: 'ref-maintenance', promise: refMaintenanceShutdown },
     { name: 'codex-backfill-recovery', promise: codexBackfillRecoveryShutdown },
     { name: 'structured-agent-session', promise: structuredAgentSessionShutdown },
+    { name: 'automation-backlog', promise: automationBacklogShutdown },
     { name: 'usage-cache', promise: usageCacheFlush },
     { name: 'notification-dismissals', promise: notificationDismissalClose },
     { name: 'stats', promise: statsFlush },

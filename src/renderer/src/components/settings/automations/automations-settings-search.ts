@@ -18,5 +18,17 @@ export const getAutomationsSettingsSearchEntries = createLocalizedCatalog(() => 
       ...translateSearchKeyword('auto.components.settings.automations.keywordAgent', 'agent'),
       ...translateSearchKeyword('auto.components.settings.automations.keywordRuns', 'runs')
     ]
+  },
+  {
+    title: translate('auto.components.settings.automations.backlog.enabled', 'Run the backlog'),
+    description: translate(
+      'auto.components.settings.automations.backlog.description',
+      'Small tasks that run on quota that would otherwise be lost. Each item gets a fresh worktree and ends in a draft pull request.'
+    ),
+    keywords: [
+      ...translateSearchKeyword('auto.components.settings.automations.keywordBacklog', 'backlog'),
+      ...translateSearchKeyword('auto.components.settings.automations.keywordQuota', 'quota'),
+      ...translateSearchKeyword('auto.components.settings.automations.keywordNight', 'night')
+    ]
   }
 ])

@@ -14574,7 +14574,32 @@
           "keywordAgent": "agent",
           "keywordRuns": "runs",
           "d92f253d2d": "Show automations button",
-          "9cb6e73d53": "Open automations"
+          "9cb6e73d53": "Open automations",
+          "backlog": {
+            "title": "Backlog",
+            "description": "Small tasks that run on quota that would otherwise be lost. Each item gets a fresh worktree and ends in a draft pull request.",
+            "enabled": "Run the backlog",
+            "enabledDescription": "Starts items when the usage window resets within an hour with at least 20% left, or during night hours. Stops when 95% of any window is used.",
+            "night": "Night hours",
+            "nightDescription": "Items also run between these times. Set both to the same time to turn this off.",
+            "nightStart": "From",
+            "to": "to",
+            "nightEnd": "To",
+            "concurrent": "Items at a time",
+            "agent": "Agent",
+            "agentDescription": "Its plan’s usage decides when items run.",
+            "model": "Model",
+            "modelPlaceholder": "Agent default",
+            "items": "Items",
+            "open": "Open backlog",
+            "permission": "Permissions",
+            "permissionDescription": "Nobody is there to approve steps. Auto lets the agent’s auto mode decide; Agent’s own can stop a run at its first approval prompt.",
+            "permissionAuto": "Auto",
+            "permissionOwn": "Agent’s own"
+          },
+          "keywordBacklog": "backlog",
+          "keywordQuota": "quota",
+          "keywordNight": "night"
         },
         "AgentAwakeSetting": {
           "on": "On",
@@ -19667,10 +19692,15 @@
                 "newQuickCommand": "new quick command",
                 "browserRight": "browser right",
                 "splitBrowser": "split browser",
-                "browserSplit": "browser split"
+                "browserSplit": "browser split",
+                "addBacklog": "add backlog",
+                "backlog": "backlog",
+                "leftoverQuota": "leftover quota"
               },
               "newBrowserTabSplitRight": "New Browser Tab in Right Split",
-              "newBrowserTabSplitRightDescription": "Open a browser tab in a new split to the right."
+              "newBrowserTabSplitRightDescription": "Open a browser tab in a new split to the right.",
+              "addBacklogItem": "Add to Backlog",
+              "addBacklogItemDescription": "Queue a small task to run on leftover quota."
             }
           },
           "palette": {
@@ -20526,6 +20556,25 @@
           "attention": "Needs attention",
           "active": "Active",
           "paused": "Paused"
+        },
+        "backlog": {
+          "added": "Added to the backlog",
+          "title": "Backlog",
+          "description": "Small tasks Coto runs on quota you would otherwise lose. Each one gets a fresh worktree and ends in a draft pull request.",
+          "project": "Project",
+          "noProject": "No project",
+          "prompt": "Task",
+          "promptPlaceholder": "Describe a small, self-contained change",
+          "priority": "Priority (optional)",
+          "priorityHelp": "Higher runs first. Same priority runs oldest first.",
+          "queue": "In this project’s backlog",
+          "running": "Running",
+          "queued": "Queued",
+          "remove": "Remove",
+          "off": "The backlog is off, so items wait until you turn it on.",
+          "openSettings": "Open settings",
+          "close": "Close",
+          "add": "Add to backlog"
         }
       },
       "agent": {
@@ -21662,6 +21711,17 @@
           "nothingPlanned": "Nothing scheduled.",
           "nothingDone": "Nothing recorded.",
           "more": "+{{count}} more"
+        },
+        "backlog": {
+          "failed": "Failed",
+          "retry": "Queue again",
+          "noPr": "Finished without a pull request",
+          "title": "Backlog",
+          "add": "Add to backlog",
+          "summary": "Last night: {{ran}} ran · {{prs}} pull requests · {{failed}} failed",
+          "queued": "{{count}} in the queue",
+          "empty": "Queue small tasks to run on quota that would otherwise be lost.",
+          "turnOn": "Turn on in settings"
         }
       },
       "PaletteKindChips": {
@@ -21740,7 +21800,8 @@
       "projectViews": {
         "label": "Project view",
         "map": "Map",
-        "branches": "Branches"
+        "branches": "Branches",
+        "backlog": "Backlog"
       },
       "pullRequests": {
         "assignedIssues": "Assigned to you",

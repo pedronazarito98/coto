@@ -2,6 +2,7 @@ import type { ProviderAccountOrder } from '../agent-accounts/provider-account-or
 import type { PausedAccounts } from './paused-accounts'
 import type { WorkspaceChatHistorySettings } from './workspace-chat-history-settings'
 import type { ProjectGroupingClientSettings } from '../project/grouping/project-grouping-settings'
+import type { AutomationBacklogGlobalSettings } from '../automations/backlog/automation-backlog-types'
 import type { AntigravityChatAuthSettings } from '../agent-accounts/antigravity/antigravity-chat-auth-config'
 import type { EmulatorOpeningSettings } from '../emulator/emulator-opening-preferences'
 import type { BrowserExtensionGlobalSettings } from '../browser/extensions/browser-extension-settings'
@@ -111,7 +112,8 @@ export type GlobalSettingsBase = AntigravityChatAuthSettings &
   ChatDeleteSettings &
   FloatingWorkspaceRolloutSettings &
   WorkspaceBoardRolloutSettings &
-  WslDriveLegacyGitSetting & {
+  WslDriveLegacyGitSetting &
+  AutomationBacklogGlobalSettings & {
     /** On by default: compact a long idle Claude chat before its prompt cache expires. */
     nativeChatIdleCompaction?: boolean
     providerAccountOrder?: ProviderAccountOrder

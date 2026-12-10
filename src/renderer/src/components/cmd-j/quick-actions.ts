@@ -2,6 +2,7 @@ import { gitGraphSupport, openGitGraph } from '@/lib/source-control/graph/git-gr
 import {
   GitGraph,
   FileText,
+  ListTodo,
   FolderPlus,
   Globe,
   PanelRightClose,
@@ -20,6 +21,7 @@ import { translate } from '@/i18n/i18n'
 import { createLocalizedCatalog } from '@/i18n/localized-catalog'
 import { getNativeChatSplitQuickActions } from './native-chat-split-quick-actions'
 import { getEditorReloadQuickAction } from './editor-reload-quick-action'
+import { openAutomationBacklogDialog } from '../automations/backlog/AutomationBacklogDialog'
 
 export type CmdJQuickActionRunResult =
   | { status: 'ok' }
@@ -224,6 +226,26 @@ export const getCmdJQuickActions = createLocalizedCatalog((): CmdJQuickAction[] 
         return { status: 'unavailable', reason: availability.reason }
       }
       ctx.deleteActiveWorkspace()
+      return { status: 'ok' }
+    }
+  },
+  {
+    id: 'add-backlog-item',
+    kind: 'action',
+    title: translate('auto.components.cmd.j.quick.actions.addBacklogItem', 'Add to Backlog'),
+    description: translate(
+      'auto.components.cmd.j.quick.actions.addBacklogItemDescription',
+      'Queue a small task to run on leftover quota.'
+    ),
+    icon: ListTodo,
+    verbKeywords: [
+      translate('auto.components.cmd.j.quick.actions.verbs.addBacklog', 'add backlog'),
+      translate('auto.components.cmd.j.quick.actions.verbs.backlog', 'backlog'),
+      translate('auto.components.cmd.j.quick.actions.verbs.leftoverQuota', 'leftover quota')
+    ],
+    isAvailable: () => ({ available: true }),
+    run: async (ctx) => {
+      openAutomationBacklogDialog(ctx.activeWorktree?.repoId ?? null)
       return { status: 'ok' }
     }
   },
