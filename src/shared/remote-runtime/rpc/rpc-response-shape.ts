@@ -17,26 +17,23 @@ export type RpcFailure = {
 export type RpcResponse = RpcSuccess | RpcFailure
 
 export function isRpcResponse(value: unknown): value is RpcResponse {
-  if (!value || typeof value !== 'object') {
+  if (!value || typeof value !== 'object' || !('id' in value) || typeof value.id !== 'string') {
     return false
   }
-  const id: unknown = Reflect.get(value, 'id')
-  const ok: unknown = Reflect.get(value, 'ok')
-  if (typeof id !== 'string') {
-    return false
-  }
+  const ok = 'ok' in value ? value.ok : undefined
   if (ok === true) {
     // Not Object.hasOwn: the page's first scripts must run on iOS 15.1 to say it needs a newer iOS.
     // A parsed frame is a plain object, so nothing it inherits is named result.
     return 'result' in value
   }
-  return ok === false && isRecordWithStrings(Reflect.get(value, 'error'), 'code', 'message')
-}
-
-function isRecordWithStrings(value: unknown, ...keys: string[]): boolean {
+  const error = 'error' in value ? value.error : undefined
   return (
-    !!value &&
-    typeof value === 'object' &&
-    keys.every((key) => typeof Reflect.get(value, key) === 'string')
+    ok === false &&
+    !!error &&
+    typeof error === 'object' &&
+    'code' in error &&
+    typeof error.code === 'string' &&
+    'message' in error &&
+    typeof error.message === 'string'
   )
 }

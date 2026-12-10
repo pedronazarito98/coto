@@ -61,13 +61,14 @@ async function setupFixture(
     addedAt: 0,
     ...(hookSettings ? { hookSettings } : {})
   }
-  return Promise.all(
-    branches.map(async (b) => {
-      const wt = join(scratchDir, `wt-${b}`)
-      await git(['worktree', 'add', '-q', wt, '-b', `feature/${b}`], repoPath)
-      return wt
-    })
-  )
+  // Why: concurrent `git worktree add` can read a sibling's half-written .git/worktrees entry.
+  const worktrees: string[] = []
+  for (const b of branches) {
+    const wt = join(scratchDir, `wt-${b}`)
+    await git(['worktree', 'add', '-q', wt, '-b', `feature/${b}`], repoPath)
+    worktrees.push(wt)
+  }
+  return worktrees
 }
 
 function makeCtx(
