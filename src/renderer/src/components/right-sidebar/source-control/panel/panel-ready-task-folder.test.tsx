@@ -54,7 +54,14 @@ const props = {
   activeWorktree,
   currentWorktreeId: activeWorktree.id,
   worktreePath: activeWorktree.path,
-  model: { selectedKeys: new Set(), filterQuery: '', diffCommentCount: 0, scope: null }
+  model: {
+    selectedKeys: new Set(),
+    filterQuery: '',
+    diffCommentCount: 0,
+    scope: null,
+    hasUncommittedEntries: false,
+    branchEntries: []
+  }
 } as unknown as SourceControlPanelReadyProps
 
 describe("a Git-rooted Task Folder's Source Control when the unified read never worked", () => {
