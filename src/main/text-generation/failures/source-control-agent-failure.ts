@@ -106,7 +106,8 @@ const UNCODED_EMPTY_RESULT_NAMES = {
   'branch-name': 'branch name',
   'conversation-name': 'chat name',
   'dictation-cleanup': 'cleanup',
-  'bot-suggestions': 'answer'
+  'bot-suggestions': 'answer',
+  'diff-tour': 'review tour'
 } as const
 
 export function emptyResultFailure(
@@ -118,7 +119,8 @@ export function emptyResultFailure(
     operation === 'branch-name' ||
     operation === 'conversation-name' ||
     operation === 'dictation-cleanup' ||
-    operation === 'bot-suggestions'
+    operation === 'bot-suggestions' ||
+    operation === 'diff-tour'
   ) {
     // Background rename failures are stored as English rename errors, outside the coded result path.
     const name = UNCODED_EMPTY_RESULT_NAMES[operation]

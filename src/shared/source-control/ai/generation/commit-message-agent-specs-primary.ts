@@ -41,6 +41,7 @@ export function buildPrimaryCommitMessageAgentSpecs({
       binary: 'claude',
       // Claude -p accepts large prompts on stdin when no positional prompt is supplied.
       promptDelivery: 'stdin',
+      runsToolFree: true,
       buildArgs: ({ model, thinkingLevel, strictMcp, legacyToolPolicy, toolFree, userArgs }) => [
         '-p',
         '--output-format',
@@ -222,6 +223,7 @@ export function buildPrimaryCommitMessageAgentSpecs({
       label: 'Pi',
       binary: 'pi',
       promptDelivery: 'stdin',
+      runsToolFree: true,
       buildArgs: ({ model, thinkingLevel }) => [
         '--print',
         '--no-session',

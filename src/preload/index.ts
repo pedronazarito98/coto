@@ -100,6 +100,7 @@ import { e2eApi } from './api/diagnostics/e2e-bridge'
 import { runtimePairingApi } from './api/runtime-pairing/runtime-pairing-bridge'
 import { agentStatusApi } from './api/agent-status/agent-status-bridge'
 import { speechApi } from './api/speech/speech-bridge'
+import { diffTourApi } from './api/diff-tour/diff-tour-bridge'
 
 installBrowserFindListener()
 
@@ -216,7 +217,8 @@ const api = {
   e2e: e2eApi,
   runtimePairing: runtimePairingApi,
   agentStatus: agentStatusApi,
-  speech: speechApi
+  speech: speechApi,
+  diffTour: diffTourApi
 } satisfies PreloadApi
 
 if (process.contextIsolated) {
