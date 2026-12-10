@@ -100,7 +100,7 @@ export async function resolveRelayEndpoint(args: {
     if (new TextEncoder().encode(raw).byteLength > MAX_RESPONSE_BYTES) {
       throw new Error('relay director resolve response too large')
     }
-    const resolved = ResolveResponseSchema.parse(JSON.parse(raw) as unknown)
+    const resolved = ResolveResponseSchema.parse(parseJson(raw))
     return {
       ...args.relay,
       cellUrl: resolved.cellUrl,
@@ -120,4 +120,8 @@ function isCanonicalHttpsOrigin(value: string): boolean {
   } catch {
     return false
   }
+}
+
+function parseJson(raw: string): unknown {
+  return JSON.parse(raw)
 }

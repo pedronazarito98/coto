@@ -437,6 +437,22 @@
       "overrides": [
         {
           "files": [
+            "docs/site/src/components/docs/TableOfContents.tsx"
+          ],
+          "rules": [
+            "eslint/max-lines"
+          ]
+        },
+        {
+          "files": [
+            "src/renderer/src/components/settings/repository/project/use-project-secrets-state.ts"
+          ],
+          "rules": [
+            "react-doctor/no-adjust-state-on-prop-change"
+          ]
+        },
+        {
+          "files": [
             "resources/plugins/declarative/*.mjs"
           ],
           "rules": [

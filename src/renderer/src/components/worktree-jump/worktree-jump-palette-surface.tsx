@@ -143,7 +143,7 @@ export function WorktreeJumpPaletteSurface({
           controller.setKind(cyclePaletteKind(controller.kind, event.shiftKey ? -1 : 1))
           controller.setSelectedItemId('')
         }}
-        className="h-[52px] min-w-0 flex-1 text-[15px]"
+        className="h-[52px] min-w-0 flex-1"
         leading={
           scoped ? (
             <button

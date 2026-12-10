@@ -195,8 +195,8 @@ export function CommandInput({
       className={cn(
         'flex h-10 w-full rounded-md bg-transparent py-3 text-sm text-ellipsis outline-none placeholder:text-muted-foreground placeholder:text-ellipsis disabled:cursor-not-allowed disabled:opacity-50',
         variant === 'menu' && 'h-8 py-0 text-[13px]',
-        variant === 'pill' && 'h-full py-0 text-[13px]',
-        variant === 'picker' && 'h-full py-0 text-[13px]',
+        (variant === 'pill' || variant === 'picker') && 'h-full py-0 text-[13px]',
+        variant === 'palette' && 'text-[15px]',
         variant === 'switcher' &&
           'h-9 min-w-0 flex-1 rounded-none py-0 text-[13px] leading-[18.57px]',
         className

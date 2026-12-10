@@ -20,23 +20,23 @@ export function isRpcResponse(value: unknown): value is RpcResponse {
   if (!value || typeof value !== 'object') {
     return false
   }
-  const response = value as {
-    id?: unknown
-    ok?: unknown
-    error?: { code?: unknown; message?: unknown }
-  }
-  if (typeof response.id !== 'string') {
+  const id: unknown = Reflect.get(value, 'id')
+  const ok: unknown = Reflect.get(value, 'ok')
+  if (typeof id !== 'string') {
     return false
   }
-  if (response.ok === true) {
+  if (ok === true) {
     // Not Object.hasOwn: the page's first scripts must run on iOS 15.1 to say it needs a newer iOS.
     // A parsed frame is a plain object, so nothing it inherits is named result.
-    return 'result' in response
+    return 'result' in value
   }
+  return ok === false && isRecordWithStrings(Reflect.get(value, 'error'), 'code', 'message')
+}
+
+function isRecordWithStrings(value: unknown, ...keys: string[]): boolean {
   return (
-    response.ok === false &&
-    !!response.error &&
-    typeof response.error.code === 'string' &&
-    typeof response.error.message === 'string'
+    !!value &&
+    typeof value === 'object' &&
+    keys.every((key) => typeof Reflect.get(value, key) === 'string')
   )
 }

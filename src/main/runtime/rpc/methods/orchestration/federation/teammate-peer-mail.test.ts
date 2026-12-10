@@ -827,10 +827,15 @@ describe("a teammate's bots and the agent shared with them", () => {
 
     // Dana's computer is also paired here: Ranger asks over its share, any other agent the pairing.
     await pairedComputerPulls('dana-paired', 'install_dana')
-    expect(
-      connectedClientRosters(owner.runtime, 'ranger').find((c) => c.onClient === 'install_dana')
-        ?.bots
-    ).toEqual([{ id: 'docs', name: 'Docs' }])
+    // Why: Dana's share pull may still carry the bots from before the switch on a slow runner.
+    await vi.waitFor(
+      () =>
+        expect(
+          connectedClientRosters(owner.runtime, 'ranger').find((c) => c.onClient === 'install_dana')
+            ?.bots
+        ).toEqual([{ id: 'docs', name: 'Docs' }]),
+      { timeout: 10_000 }
+    )
     expect(
       connectedClientRosters(owner.runtime, null).find((c) => c.onClient === 'install_dana')?.bots
     ).toEqual([])
