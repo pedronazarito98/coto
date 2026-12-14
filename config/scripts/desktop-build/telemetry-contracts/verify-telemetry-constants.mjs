@@ -1,51 +1,75 @@
 #!/usr/bin/env node
 
-import { readdirSync } from 'node:fs'
-import { join } from 'node:path'
-import { extractFile, listPackage } from '@electron/asar'
+import { createHash } from 'node:crypto'
+import { createReadStream, readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { join, resolve } from 'node:path'
+import { listPackage } from '@electron/asar'
+import {
+  checkedAsarDigest,
+  PRIVACY_RECEIPT
+} from '../../../../src/main/updater/mac-install/update-privacy-policy.ts'
 
-function findAsar(rootDir) {
-  const matches = []
-  const stack = [rootDir]
-  while (stack.length > 0) {
-    const dir = stack.pop()
-    for (const entry of readdirSync(dir, { withFileTypes: true })) {
-      const fullPath = join(dir, entry.name)
-      if (entry.isDirectory()) {
-        stack.push(fullPath)
-      } else if (entry.isFile() && entry.name === 'app.asar') {
-        matches.push(fullPath)
-      }
-    }
-  }
-  return matches
+// A new transport can have unfamiliar signatures. Changes to the disabled entry points need review.
+const disabledClients = {
+  'src/main/telemetry/client.ts':
+    '189d177f49a7061121601a3763142033fd76bbbe3854d2e20bb84cfa2844c4e4',
+  'src/main/telemetry/consent.ts':
+    '6215c87b0fa455442de9c712e0f108d20b50268db99abe88cf41a09c96e9173b',
+  'src/renderer/src/diagnostics/telemetry/telemetry.ts':
+    '76cbcad4e7bf268534c91c806257604509375ab32d90789b6ecde368c12fdcda',
+  'src/preload/api/diagnostics/telemetry-api.ts':
+    'f55514dbb7ea9a784ba5ae79a910f79e9258361065368759a4412eb397f22efa'
 }
 
-const asars = findAsar(process.argv[2] ?? 'dist')
-if (asars.length === 0) {
-  throw new Error('No app.asar found')
+function verifyDisabledClients() {
+  for (const [file, expected] of Object.entries(disabledClients)) {
+    const text = readFileSync(resolve(import.meta.dirname, '../../../..', file), 'utf8')
+    if (createHash('sha256').update(text.replaceAll('\r\n', '\n')).digest('hex') !== expected) {
+      throw new Error(
+        `Review changes to the disabled telemetry entry point before releasing ${file}`
+      )
+    }
+  }
 }
 
-// The optional PostHog connector has its own branding. Only reject SDK and ingestion markers.
-const transport =
-  /posthog-node|(?:[a-z]+\.)?i\.posthog\.com|ORCA_POSTHOG_WRITE_KEY|phc_[a-zA-Z0-9_-]{24,}/
-for (const asar of asars) {
-  let foundMain = false
-  for (const entry of listPackage(asar)) {
-    const path = entry.replace(/\\/g, '/').replace(/^\/+/, '')
-    if (path.includes('node_modules/posthog-node/')) {
-      throw new Error(`Unexpected telemetry SDK in ${asar}`)
-    }
-    if (!/^out\/(main|preload|renderer)\/.*\.[cm]?js$/.test(path)) {
-      continue
-    }
-    foundMain ||= path.startsWith('out/main/')
-    if (transport.test(extractFile(asar, entry.replace(/^[\\/]+/, '')).toString('utf8'))) {
-      throw new Error(`Unexpected telemetry transport in ${asar} (${path})`)
+async function* unpackedScripts(resourcesDir) {
+  const root = join(resourcesDir, 'app.asar.unpacked', 'out')
+  for (const entry of readdirSync(root, { recursive: true, withFileTypes: true })) {
+    if (entry.isFile() && /\.[cm]?js$/.test(entry.name)) {
+      yield* createReadStream(join(entry.parentPath, entry.name))
     }
   }
-  if (!foundMain) {
-    throw new Error(`No main-process JavaScript in ${asar}`)
+}
+
+export async function verifyPackagedPrivacy(resourcesDir, { seal = false } = {}) {
+  const asar = join(resourcesDir, 'app.asar')
+  const entries = listPackage(asar).map((entry) => entry.replace(/\\/g, '/').replace(/^\/+/, ''))
+  for (const target of ['main', 'preload', 'renderer']) {
+    if (!entries.some((entry) => entry.startsWith(`out/${target}/`) && entry.endsWith('.js'))) {
+      throw new Error(`Missing ${target} JavaScript in ${asar}`)
+    }
   }
-  console.log(`No product telemetry transport found in ${asar}`)
+  verifyDisabledClients()
+  const digest = await checkedAsarDigest(createReadStream(asar))
+  await checkedAsarDigest(unpackedScripts(resourcesDir))
+  const receipt = join(resourcesDir, PRIVACY_RECEIPT)
+  if (seal) {
+    writeFileSync(receipt, `${digest}\n`)
+  } else if (readFileSync(receipt, 'utf8').trim() !== digest) {
+    throw new Error(`Privacy receipt mismatch in ${resourcesDir}`)
+  }
+  console.log(`[privacy] Verified ${asar}`)
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === import.meta.filename) {
+  const root = process.argv[2] ?? 'dist'
+  const archives = readdirSync(root, { recursive: true, withFileTypes: true }).filter(
+    (entry) => entry.isFile() && entry.name === 'app.asar'
+  )
+  if (!archives.length) {
+    throw new Error('No app.asar found')
+  }
+  for (const entry of archives) {
+    await verifyPackagedPrivacy(entry.parentPath)
+  }
 }

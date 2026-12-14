@@ -276,7 +276,7 @@ Works with **any CLI agent** — if it runs in a terminal, it runs in Orca.
 
 ## Install
 
-> This fork removes product telemetry. [Set up the development environment](.github/CONTRIBUTING.md) and run `pnpm dev` to use it. The downloads and release updates below come from upstream Orca and can restore telemetry.
+> This fork removes product telemetry. [Set up the development environment](.github/CONTRIBUTING.md) and run `pnpm dev` to use it. [Coto updates for macOS](https://github.com/pedronazarito98/coto/releases/latest) must pass the telemetry check before installation. The upstream downloads below do not include this protection.
 
 ### Desktop — macOS, Windows, Linux
 

@@ -183,8 +183,12 @@ const extraMetadata = buildElectronBuilderExtraMetadata({
   packageVersion: rootPackageVersion
 })
 // Separate dev-channel repos: 24 hourly tags/day would evict stable/RC from the ten-entry release feed; isolate adhoc from hourly subscribers too.
-const devChannelRepo = isHourlyChannel ? 'orca-hourly' : isAdhocChannel ? 'orca-adhoc' : null
-const appId = 'com.stablyai.orca'
+const devChannelRepo = isHourlyChannel ? 'coto-hourly' : isAdhocChannel ? 'coto-adhoc' : null
+const appId = 'com.coto.app'
+const {
+  findInstalledMacSigningIdentity,
+  resolveExplicitMacSigningIdentity
+} = require('./scripts/desktop-distribution/macos/mac-signing-identity.cjs')
 const featureWallResources = {
   from: 'resources/onboarding/feature-wall',
   to: 'onboarding/feature-wall'
@@ -338,13 +342,13 @@ const macUsageDescriptions = {
   ...MACOS_FOLDER_USAGE_DESCRIPTIONS
 }
 // Developer ID team that signs every release-channel mac build.
-const ORCA_MAC_TEAM_ID = '6CX3WHS9HZ'
+const ORCA_MAC_TEAM_ID = process.env.ORCA_MAC_TEAM_ID ?? process.env.APPLE_TEAM_ID
 
 /** @type {import('electron-builder').Configuration} */
 module.exports = {
   appId,
-  productName: 'Orca',
-  protocols: [{ name: 'Orca', schemes: ['orca'] }],
+  productName: 'Coto',
+  protocols: [{ name: 'Coto', schemes: ['coto'] }],
   releaseInfo: createUpdateManifestReleaseInfo(),
   toolsets: { appimage: '1.0.3' },
   // Temporary while on SignPath quota: omit the INTEGRITY/ELECTRONASAR resource from Orca.exe
@@ -354,6 +358,7 @@ module.exports = {
   ...(isWindowsBuild ? { disableAsarIntegrity: true } : {}),
   ...(Object.keys(extraMetadata).length > 0 ? { extraMetadata } : {}),
   directories: {
+    ...(process.env.COTO_DIST_DIR ? { output: process.env.COTO_DIST_DIR } : {}),
     buildResources: 'resources/build'
   },
   files: [
@@ -850,6 +855,9 @@ module.exports = {
       // Strip group/world write bits so deb/rpm/AppImage never unpack 0777/0666 runtime binaries or chrome-sandbox.
       stripGroupWorldWritePermissions(context.appOutDir)
     }
+    const { verifyPackagedPrivacy } =
+      await import('./scripts/desktop-build/telemetry-contracts/verify-telemetry-constants.mjs')
+    await verifyPackagedPrivacy(resourcesDir, { seal: true })
     // Before app signing/packaging so the read-only compile cache is sealed into the bundle and flows into all formats.
     await generateNodeCompileCache({
       appOutDir: context.appOutDir,
@@ -930,9 +938,8 @@ module.exports = {
         rank: 'Alternate'
       }))
     ],
-    // Set for ONNX Runtime (#22690, #39135), now gone; transcribe-cpp needs 11.0, Electron 12.0. Kept until
-    // Kelvin decides. The update-manifest gate reads this from Info.plist.
-    minimumSystemVersion: '13.4',
+    // The update manifest mirrors this minimum from the signed app.
+    minimumSystemVersion: '26.0',
     icon: 'resources/build/icon.icns',
     entitlements: 'resources/build/entitlements.mac.plist',
     entitlementsInherit: 'resources/build/entitlements.mac.plist',
@@ -1005,11 +1012,11 @@ module.exports = {
     target: [
       {
         target: 'dmg',
-        arch: ['x64', 'arm64']
+        arch: ['arm64']
       },
       {
         target: 'zip',
-        arch: ['x64', 'arm64']
+        arch: ['arm64']
       }
     ]
   },
@@ -1017,7 +1024,7 @@ module.exports = {
   // silently downgrading to ad-hoc artifacts that look shippable in CI logs.
   forceCodeSigning: isMacRelease,
   dmg: {
-    artifactName: 'orca-macos-${arch}.${ext}',
+    artifactName: 'coto-macos-${arch}.${ext}',
     // LZFSE (macOS 10.11+, app requires 13.4+) is smaller and faster to mount than UDZO.
     format: 'ULFO'
   },
@@ -1128,8 +1135,8 @@ module.exports = {
   npmRebuild: true,
   publish: {
     provider: 'github',
-    owner: 'stablyai',
-    repo: devChannelRepo ?? 'orca',
+    owner: 'pedronazarito98',
+    repo: devChannelRepo ?? 'coto',
     // Keep main-repo releases draft until release-cut verifies all assets; early --publish always would expose missing Windows installers.
     releaseType: devChannelRepo ? 'prerelease' : 'draft',
     ...getWindowsUpdateChannelPublishOptions()
@@ -1192,9 +1199,13 @@ async function signMacComputerUseHelper(helperAppPath, packager) {
       ? await packager.codeSigningInfo.value
       : null
   const identity =
-    process.env.ORCA_COMPUTER_MACOS_SIGN_IDENTITY ??
-    process.env.CSC_NAME ??
-    findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile) ??
+    resolveExplicitMacSigningIdentity(
+      process.env.ORCA_COMPUTER_MACOS_SIGN_IDENTITY ?? process.env.CSC_NAME,
+      codeSigningInfo?.keychainFile
+    ) ??
+    findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile, {
+      allowDevelopment: !isMacRelease
+    }) ??
     (isMacRelease ? null : '-')
   if (!identity) {
     throw new Error('Missing signing identity for Orca Computer Use helper app')
@@ -1253,8 +1264,10 @@ async function signMacStandaloneHelper(helperPath, helperName, packager, entitle
       ? await packager.codeSigningInfo.value
       : null
   const identity =
-    process.env.CSC_NAME ??
-    findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile) ??
+    resolveExplicitMacSigningIdentity(process.env.CSC_NAME, codeSigningInfo?.keychainFile) ??
+    findInstalledMacSigningIdentity(codeSigningInfo?.keychainFile, {
+      allowDevelopment: !isMacRelease
+    }) ??
     (isMacRelease ? null : '-')
   if (!identity) {
     throw new Error(`Missing signing identity for ${helperName} helper`)
@@ -1285,26 +1298,4 @@ function codesignArgs(identity, targetPath) {
   }
   args.push(targetPath)
   return args
-}
-
-function findInstalledMacSigningIdentity(keychainFile) {
-  try {
-    const output = execFileSync(
-      'security',
-      ['find-identity', '-v', '-p', 'codesigning', ...(keychainFile ? [keychainFile] : [])],
-      {
-        encoding: 'utf8'
-      }
-    )
-    const releaseMatch =
-      output.match(/"([^"]*Developer ID Application:[^"]+)"/) ??
-      output.match(/"([^"]*Apple Distribution:[^"]+)"/)
-    if (releaseMatch?.[1]) {
-      return releaseMatch[1]
-    }
-    if (!isMacRelease) {
-      return output.match(/"([^"]*Apple Development:[^"]+)"/)?.[1] ?? null
-    }
-  } catch {}
-  return null
 }

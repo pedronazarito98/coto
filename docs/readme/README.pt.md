@@ -213,7 +213,7 @@ Funciona com **qualquer agente CLI** — se roda em um terminal, roda no Orca.
 
 ## Instalação
 
-> Este fork remove a telemetria de uso. [Prepare o ambiente de desenvolvimento](../../.github/CONTRIBUTING.md) e rode `pnpm dev` para usar esta versão. Os downloads e as atualizações oficiais do Orca podem trazer a telemetria de volta.
+> Este fork remove a telemetria de uso. [Prepare o ambiente de desenvolvimento](../../.github/CONTRIBUTING.md) e rode `pnpm dev` para usar esta versão. As [atualizações do Coto para macOS](https://github.com/pedronazarito98/coto/releases/latest) passam pela verificação de telemetria antes da instalação. Os downloads do Orca oficial abaixo não incluem essa proteção.
 
 ### Desktop — macOS, Windows, Linux
 

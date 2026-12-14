@@ -5,6 +5,12 @@ description: How this fork handles usage data, local diagnostics and connected s
 
 This fork removes Orca's product telemetry from desktop builds. It does not send product usage events to PostHog. The application has no analytics SDK, consent prompt or usage-sharing switch. A previous opt-in, environment variable or release configuration cannot turn it on.
 
+## Automatic updates on macOS
+
+Coto uses the fork's release channel. Packaging requires reviewed versions of the disabled telemetry entry points and checks the application archive and unpacked JavaScript for known telemetry SDKs, endpoints and event bridges. The signed bundle carries a SHA-256 digest of the checked archive. Before handing a fresh or cached ZIP to the native installer, Coto scans the archive again and checks the digest. Missing verification data, unreadable archives and known telemetry markers block installation.
+
+This check applies to the Coto updater. An unfamiliar analytics implementation may require new detection rules. Installing the official Orca application manually bypasses this protection.
+
 ## What stays local
 
 Orca keeps the installation identifier in local settings for consistent feature rollouts and onboarding. It also maintains local usage history for the dashboard and local diagnostics for troubleshooting. These features work independently of product telemetry.
