@@ -377,6 +377,8 @@ module.exports = {
     '!cloud{,/**/*}',
     // Release archives and other build staging are not runtime resources.
     '!.build{,/**/*}',
+    // COTO_DIST_DIR nests output under dist/, so builder no longer skips older artifacts there.
+    '!dist{,/**/*}',
     // Worktree-local build, typecheck, test, and lint caches are development inputs.
     '!.cache{,/**/*}',
     '!.tmp{,/**/*}',
