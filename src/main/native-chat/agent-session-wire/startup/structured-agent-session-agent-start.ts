@@ -77,8 +77,7 @@ export type StructuredAgentSessionStartClaim = {
 export async function claimStructuredAgentSessionAgent(
   context: StructuredAgentSessionAttachContext,
   sessionId: string,
-  startedFor?: string,
-  telemetryCallerKey?: string
+  startedFor?: string
 ): Promise<StructuredAgentSessionStartClaim> {
   try {
     context.deps.store.requireWritableRecord(sessionId)
@@ -106,7 +105,7 @@ export async function claimStructuredAgentSessionAgent(
       sessionId,
       startedFor,
       (lock, attemptId, accountFence) =>
-        runStart(context, sessionId, startedFor, lock, attemptId, telemetryCallerKey, accountFence)
+        runStart(context, sessionId, startedFor, lock, attemptId, accountFence)
     )
   }
 }
@@ -133,15 +132,9 @@ export function startStructuredAgentSessionAgentForOperation(
 
 export async function claimOperationStart(
   context: StructuredAgentSessionAttachContext,
-  sessionId: string,
-  telemetryCallerKey?: string
+  sessionId: string
 ): Promise<StructuredAgentSessionStartClaim> {
-  const claim = await claimStructuredAgentSessionAgent(
-    context,
-    sessionId,
-    undefined,
-    telemetryCallerKey
-  )
+  const claim = await claimStructuredAgentSessionAgent(context, sessionId)
   return {
     outcome: claim.outcome.catch((error: unknown) => {
       context.deps.logger.warn('starting the agent for an operation failed', {
@@ -160,7 +153,6 @@ async function runStart(
   startedFor: string | undefined,
   lock: StructuredAgentSessionAttachLock,
   attemptId: string,
-  telemetryCallerKey?: string,
   accountFence?: AgentSessionAccountHome
 ): Promise<StructuredAgentSessionResumeOutcome> {
   // Never start beside a closing child; unverifiable exit refuses the restart.
@@ -193,7 +185,6 @@ async function runStart(
     attached = await attachStructuredAgentSessionForStart(context, callerKey, params, {
       lock,
       startupAttemptId: attemptId,
-      ...(telemetryCallerKey ? { telemetryCallerKey } : {}),
       ...(startedFor === undefined ? {} : { startedFor }),
       ...(startupOptions ? { startupOptions } : {}),
       ...(accountFence ? { accountFence } : {}),

@@ -276,6 +276,8 @@ Works with **any CLI agent** — if it runs in a terminal, it runs in Orca.
 
 ## Install
 
+> This fork removes product telemetry. [Set up the development environment](.github/CONTRIBUTING.md) and run `pnpm dev` to use it. The downloads and release updates below come from upstream Orca and can restore telemetry.
+
 ### Desktop — macOS, Windows, Linux
 
 - **[Download from orca.dev](https://orca.dev/download)**
@@ -314,7 +316,7 @@ Pair with your desktop app to monitor and steer your agents from your phone.
   <img src="docs/assets/wechat-qr.png" alt="WeChat QR code for Orca community Group 29" width="160" />
 
 - **Feedback &amp; Ideas:** We ship fast. Missing something? [Request a new feature](https://github.com/stablyai/orca/issues).
-- **Privacy:** See the [privacy &amp; telemetry docs](https://orca.dev/docs/telemetry) for what anonymous usage data Orca collects and how to opt out.
+- **Privacy** — This fork omits Orca's product telemetry. [Read about local diagnostics and online features](docs/site/content/docs/telemetry.mdx).
 - **Show Support:** [Star](https://github.com/stablyai/orca) this repo to follow along with our daily ships.
 
 ---

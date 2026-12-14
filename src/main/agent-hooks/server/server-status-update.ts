@@ -260,9 +260,6 @@ export abstract class AgentHookServerStatusUpdate extends AgentHookServerStatusR
       this.clearAssistantMessageRetry(effectivePayload.paneKey)
     }
     onAccepted?.()
-    if (!identity.inheritedFromActivePane) {
-      this.maybeTrackAgentPromptSent(effectivePayload, previous)
-    }
     // Preserve terminal joins only within one host; settlement lists vouch only for this transition.
     const {
       claudeRunningNonAgentTask: _unpaired,

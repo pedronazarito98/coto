@@ -213,6 +213,8 @@ Funciona com **qualquer agente CLI** — se roda em um terminal, roda no Orca.
 
 ## Instalação
 
+> Este fork remove a telemetria de uso. [Prepare o ambiente de desenvolvimento](../../.github/CONTRIBUTING.md) e rode `pnpm dev` para usar esta versão. Os downloads e as atualizações oficiais do Orca podem trazer a telemetria de volta.
+
 ### Desktop — macOS, Windows, Linux
 
 - **[Baixe em orca.dev](https://orca.dev/download)**
@@ -245,7 +247,7 @@ Conecte ao app desktop para monitorar e conduzir seus agentes pelo celular.
 - **Discord:** Entre na comunidade no **[Discord](https://discord.gg/fzjDKHxv8Q)**.
 - **Twitter / X:** Siga **[@orca_build](https://x.com/orca_build)** para atualizações e anúncios.
 - **Feedback e ideias:** Lançamos rápido. Sentiu falta de algo? [Peça um novo recurso](https://github.com/stablyai/orca/issues).
-- **Privacidade:** Veja a [documentação de privacidade e telemetria](https://orca.dev/docs/telemetry) para saber quais dados anônimos de uso o Orca coleta e como desativar.
+- **Privacidade** — [Entenda como funcionam os diagnósticos locais e os recursos online deste fork](../site/content/docs/telemetry.mdx).
 - **Mostre apoio:** Dê uma [estrela](https://github.com/stablyai/orca) neste repositório para acompanhar nossos lançamentos diários.
 
 ---

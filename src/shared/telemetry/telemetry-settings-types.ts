@@ -32,13 +32,13 @@ export type ChatUiLaunchTipCohort =
   | 'treatment-center'
 
 export type TelemetrySettings = {
-  /** New users: true at install. Existing users: null until they resolve the first-launch banner. */
+  /** Legacy profiles can contain true or null. This build normalizes both to false on load. */
   optedIn: boolean | null
   /** Local day sharing last turned on after being off; daily rows up to it are never sent. */
   sharingResumedDay?: string
   /** A launch or toggle saw sharing off and its resumed day is not yet stamped. */
   sharingWasOff?: boolean
-  /** Anonymous UUID v4. Generated on first run. Stable across launches; not surfaced in the UI. */
+  /** Local rollout and onboarding assignments use this stable installation ID. */
   installId: string
   /** Cohort marker: true for pre-existing profiles (gates the opt-in banner), false for fresh installs. */
   existedBeforeTelemetryRelease: boolean

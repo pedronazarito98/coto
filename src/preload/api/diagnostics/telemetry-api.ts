@@ -52,18 +52,16 @@ export type DiagnosticsApi = {
   readFrameWindowState: () => Promise<FrameMainWindowState>
 }
 
-export type TelemetryApi = {
-  /** Use lib/telemetry.ts; true means captured/already recorded today, void is a legacy reply. */
-  telemetryTrack: (name: string, props: Record<string, unknown>) => Promise<boolean | void>
-  /** Main permits at most five consent mutations per session. */
-  telemetrySetOptIn: (optedIn: boolean) => Promise<void>
-  /** Main retains upload payloads so the renderer cannot read or substitute arbitrary bytes. */
-  diagnostics: DiagnosticsApi
-  telemetryGetConsentState: () => Promise<TelemetryConsentState>
-  /** Asks main which browser extensions banner this install follows. */
-  telemetryAssignBrowserExtensionsBanner: () => Promise<BrowserExtensionsBannerAssignmentReply>
-  /** Banner dismissal opts in without emitting telemetry_opted_in; shares the consent rate limit. */
-  telemetryAcknowledgeBanner: () => Promise<void>
-  stats: StatsApi
-  memory: MemoryApi
+// Keep older clients compatible without exposing event or consent IPC channels.
+export const disabledTelemetryApi = {
+  telemetryTrack: (_name: string, _props: Record<string, unknown>): Promise<boolean> =>
+    Promise.resolve(false),
+  telemetrySetOptIn: (_optedIn: boolean): Promise<void> => Promise.resolve(),
+  telemetryGetConsentState: (): Promise<TelemetryConsentState> =>
+    Promise.resolve({ effective: 'disabled', reason: 'orca_disabled' }),
+  telemetryAssignBrowserExtensionsBanner: (): Promise<BrowserExtensionsBannerAssignmentReply> =>
+    Promise.resolve({ status: 'not_enrolled' }),
+  telemetryAcknowledgeBanner: (): Promise<void> => Promise.resolve()
 }
+
+export type TelemetryApi = typeof disabledTelemetryApi
