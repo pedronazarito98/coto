@@ -1,5 +1,4 @@
 import { randomUUID } from 'node:crypto'
-import { resolveTelemetryDisableEnv } from '../../telemetry/consent'
 import {
   setLegacyJournalRetirementHost,
   type LegacyJournalRetirementEvent,
@@ -70,10 +69,7 @@ class LegacyJournalRetirementRelay {
     this.listeners.set(device, listeners)
     listeners.add(listener)
     // A replacement stream can attach before the old stream's cleanup releases backoff.
-    if (
-      !resolveTelemetryDisableEnv() &&
-      (this.pending || (this.claimed && !this.claimed.accepted))
-    ) {
+    if (this.pending || (this.claimed && !this.claimed.accepted)) {
       listener()
     }
     return () => {
@@ -96,9 +92,6 @@ class LegacyJournalRetirementRelay {
     device: string,
     owner: string
   ): { receipt: string; event: LegacyJournalRetirementEvent; hostAppVersion: string } | null {
-    if (resolveTelemetryDisableEnv()) {
-      return null
-    }
     this.unavailable.delete(device)
     this.expireClaim()
     if (!this.claimed && this.pending) {
@@ -128,10 +121,6 @@ class LegacyJournalRetirementRelay {
     this.refreshClaimLease()
     const claim = this.claimed
     if (claim?.owner !== owner || claim.receipt !== receipt || claim.accepted) {
-      return
-    }
-    if (resolveTelemetryDisableEnv()) {
-      this.claimed = undefined
       return
     }
     if (accepted) {
@@ -192,11 +181,7 @@ class LegacyJournalRetirementRelay {
 
   private publish(): void {
     this.retryPending = false
-    if (
-      !resolveTelemetryDisableEnv() &&
-      !this.claimed?.accepted &&
-      (this.pending || this.claimed)
-    ) {
+    if (!this.claimed?.accepted && (this.pending || this.claimed)) {
       for (const [device, listeners] of this.listeners) {
         if (!this.unavailable.has(device)) {
           listeners.forEach((listener) => listener())

@@ -1,6 +1,5 @@
 import { forgetProviderRelayRunVerdict } from '../../../provider-relay/app-provider-relays'
 import { takeProviderRelayFrontRefused } from '../../../provider-relay/provider-relay-front-pins'
-import { observeNativeChatPromptSubmissions } from '../../../telemetry/native-chat-prompt-submissions'
 import { readAgentJournalTurn } from '../../../../shared/agent-session/lifecycle/records/agent-session-turn-record'
 import type { JournalWriterCommit } from '../../agent-session-journal/journal-writer-changes'
 import { StructuredAgentSessionConversations } from './structured-agent-session-conversations'
@@ -24,7 +23,6 @@ export function createStructuredAgentSessionPublicationWiring(input: {
     observe: (id, journal, rows) => {
       input.client().requestFailures.observe(id, journal, rows)
       input.observeRows()?.(id, journal, rows)
-      observeNativeChatPromptSubmissions(journal, rows)
       const delivery = input.delivery()
       if (delivery?.hasPendingOffAccount(id)) {
         if (commitSettledWork(rows)) {

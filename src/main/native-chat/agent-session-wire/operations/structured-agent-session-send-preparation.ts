@@ -1,4 +1,3 @@
-import { forgetNativeChatPrompt } from '../../../telemetry/native-chat-prompt-submissions'
 import type { RestartAccountCheck } from '../providers/structured-agent-session-adapter'
 import { settleRestartSelection } from '../delivery/structured-agent-session-input-readiness'
 import { RestartContinuationSupersededError } from '../recovery/structured-agent-session-restart-continuation'
@@ -217,7 +216,6 @@ export function forgetUnadmittedSend(
   ctx: { sessionId: string; journal: AgentSessionJournal },
   id: string
 ): void {
-  forgetNativeChatPrompt(ctx.journal, id)
   settleRestartSelection(context.sessions.get(ctx.sessionId), id)
 }
 

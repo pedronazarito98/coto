@@ -104,8 +104,7 @@ export function createStructuredAgentSessionHostMutationContext(
       }
       return input.conversationDelivery.open(sessionId, { signal })
     },
-    claimAgent: (sessionId, callerKey) =>
-      agentStart.claimOperationStart(input.attachContext(), sessionId, callerKey),
+    claimAgent: (sessionId) => agentStart.claimOperationStart(input.attachContext(), sessionId),
     startFlights: input.runtimeState.startFlights,
     startupAttempts: input.runtimeState.startupAttempts,
     deliveryOrder: input.runtimeState.deliveryOrder,

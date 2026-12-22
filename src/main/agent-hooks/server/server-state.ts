@@ -2,7 +2,6 @@ import { AgentHookServerStateContract } from './server-state-contract'
 import { createCanonicalAgentStatusStore } from '../../native-chat/agent-session-wire/command-details/structured-command-detail-slots'
 
 import type { createServer } from 'node:http'
-import { randomBytes } from 'node:crypto'
 
 import {
   createHookListenerState,
@@ -264,7 +263,6 @@ export abstract class AgentHookServerState extends AgentHookServerStateContract 
   protected assistantMessageRetryTimers = new Map<string, ReturnType<typeof setTimeout>>()
   protected promptSentDedupeByPaneKey = new Map<string, AgentPromptSentDedupeEntry>()
   protected activeHookTurnCompletedAtByPaneKey = new Map<string, number>()
-  protected promptSentHashSalt = randomBytes(16).toString('hex')
   protected closedAgentStatusTabIds = new Set<string>()
   protected closedAgentStatusPaneKeys = new Set<string>()
   protected restartedStatusLaunchTokenHashByPaneKey = new Map<
