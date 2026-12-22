@@ -1,6 +1,9 @@
 import { deriveCliWriterTopology } from './cli-writer-observation'
 import { leadReplyOf, withAcceptedReply } from './server-accepted-reply'
+import { createHash } from 'node:crypto'
 
+import { getCohortAtEmit } from '../../telemetry/cohort-classifier'
+import { track } from '../../telemetry/client'
 import { isCommandCodeNewTurnWhileWorking } from '../../../shared/agent-status/output/command-code-turn-boundary'
 import { isNewTurnEvent } from '../../../shared/agent-hook-listener/provider-event-routing'
 import { reduceHostTurnEnd } from '../../../shared/agent-hook-listener/state/agent-hook-turn-end-timing'
@@ -14,6 +17,7 @@ import { mainAgentState } from '../../../shared/agent-status/lifecycle/main-agen
 import { previousCodexTurnContext } from '../../../shared/agent-hook-listener/providers/codex/codex-session-start'
 import { admitLegacyAgentStatus } from '../../../shared/agent-hook-listener/listener-state'
 import type { EnrichedAgentHookEventPayload } from './server-types'
+import { agentTypeToPromptSentAgentKind } from './server-status-identity'
 import { AgentHookServerStatusDisposition } from './server-status-disposition'
 
 // Evicting remembered evidence makes later replay fall back to its arrival time.
@@ -54,9 +58,10 @@ export abstract class AgentHookServerStatusApplication extends AgentHookServerSt
   protected refreshTerminalStatusEvidence(
     previous: EnrichedAgentHookEventPayload,
     mutationBefore?: EnrichedAgentHookEventPayload,
-    emitEnrichedStatus = false,
-    newRun = false
+    /** restatesHookRow: a program lease renews and republishes only a hook row's evidence clock; receivedAt stays the last hook's time for precedence. */
+    options: { emitEnrichedStatus?: boolean; newRun?: boolean; restatesHookRow?: boolean } = {}
   ): void {
+    const { emitEnrichedStatus = false, newRun = false, restatesHookRow = false } = options
     if (!this.canWriteLegacyStatusRow(previous)) {
       return
     }
@@ -79,14 +84,16 @@ export abstract class AgentHookServerStatusApplication extends AgentHookServerSt
     const refreshed = deriveCliWriterTopology(
       {
         ...payload,
-        receivedAt: now,
+        receivedAt: restatesHookRow ? previous.receivedAt : now,
         evidenceObservedAt: now,
         stateStartedAt,
-        observation: this.stampObservation(
-          payload,
-          previous.observation?.origin === 'launch' && !newRun ? 'launch' : 'osc',
-          now
-        )
+        observation: restatesHookRow
+          ? this.stampObservation({ ...payload, isReplay: true }, 'hook', now)
+          : this.stampObservation(
+              payload,
+              previous.observation?.origin === 'launch' && !newRun ? 'launch' : 'osc',
+              now
+            )
       },
       mutationBefore ?? previous,
       this.cliWriterExecutionMatches,
@@ -109,12 +116,12 @@ export abstract class AgentHookServerStatusApplication extends AgentHookServerSt
     this.emitStatusFreshnessObservation({
       paneKey: refreshed.paneKey,
       state: refreshed.payload.state,
-      receivedAt: refreshed.receivedAt,
+      receivedAt: now,
       observedInCurrentRuntime: true,
       ...(refreshed.worktreeId ? { worktreeId: refreshed.worktreeId } : {}),
       ...(refreshed.terminalHandle ? { terminalHandle: refreshed.terminalHandle } : {})
     })
-    if (emitEnrichedStatus) {
+    if (emitEnrichedStatus || restatesHookRow) {
       this.emitEnrichedStatus(refreshed)
     }
   }
@@ -131,7 +138,9 @@ export abstract class AgentHookServerStatusApplication extends AgentHookServerSt
   protected attachStatusTiming(
     payload: AgentHookEventPayload,
     now = Date.now(),
-    observedAt?: number
+    observedAt?: number,
+    /** The stored row is an ended agent's: its timing is not this run's. */
+    freshRun = false
   ): EnrichedAgentHookEventPayload {
     // Only live submissions open a new turn; cached starts restate historical context.
     if (
@@ -142,9 +151,11 @@ export abstract class AgentHookServerStatusApplication extends AgentHookServerSt
     ) {
       this.activeHookTurnCompletedAtByPaneKey.delete(payload.paneKey)
     }
-    const previous = this.state.lastStatusByPaneKey.get(payload.paneKey) as
-      | EnrichedAgentHookEventPayload
-      | undefined
+    const previous = freshRun
+      ? undefined
+      : (this.state.lastStatusByPaneKey.get(payload.paneKey) as
+          | EnrichedAgentHookEventPayload
+          | undefined)
     const previousTurn = previousCodexTurnContext(previous, payload)
     const commandCodeNewTurn =
       previous !== undefined &&
@@ -216,6 +227,75 @@ export abstract class AgentHookServerStatusApplication extends AgentHookServerSt
       this.evidenceObservedAtByPaneKey.delete(oldest)
     }
     return observedAt
+  }
+
+  protected hashPromptForTelemetryDedupe(prompt: string): string {
+    return createHash('sha256')
+      .update(this.promptSentHashSalt)
+      .update('\0')
+      .update(prompt)
+      .digest('hex')
+  }
+
+  protected maybeTrackAgentPromptSent(
+    payload: AgentHookEventPayload,
+    previousStatus: EnrichedAgentHookEventPayload | undefined
+  ): void {
+    if (payload.isReplay === true || payload.hasExplicitPrompt !== true) {
+      return
+    }
+    const prompt = payload.payload.prompt?.trim() ?? ''
+    if (prompt.length === 0) {
+      return
+    }
+    const agentKind = agentTypeToPromptSentAgentKind(payload.payload.agentType)
+    const promptHash = this.hashPromptForTelemetryDedupe(prompt)
+    const promptInteractionKey =
+      typeof payload.promptInteractionKey === 'string' &&
+      payload.promptInteractionKey.trim().length > 0
+        ? payload.promptInteractionKey.trim()
+        : undefined
+    const previousDedupe = this.promptSentDedupeByPaneKey.get(payload.paneKey)
+    const isCompletedTurnBoundary =
+      previousStatus?.payload.state === 'done' && payload.payload.state === 'working'
+    if (
+      previousDedupe?.agentKind === agentKind &&
+      previousDedupe.promptInteractionKey !== undefined &&
+      previousDedupe.promptInteractionKey === promptInteractionKey &&
+      (agentKind === 'opencode' || previousDedupe.promptHash === promptHash)
+    ) {
+      return
+    }
+    if (
+      previousDedupe?.agentKind === agentKind &&
+      previousDedupe.promptHash === promptHash &&
+      !(
+        previousStatus?.payload.state === 'done' &&
+        payload.payload.state === 'done' &&
+        previousDedupe.promptInteractionKey !== undefined &&
+        promptInteractionKey !== undefined &&
+        previousDedupe.promptInteractionKey !== promptInteractionKey
+      ) &&
+      !isCompletedTurnBoundary
+    ) {
+      return
+    }
+    this.promptSentDedupeByPaneKey.set(payload.paneKey, {
+      agentKind,
+      promptHash,
+      promptInteractionKey
+    })
+    try {
+      // Hooks prove prompt submission but cannot identify the launching UI.
+      track('agent_prompt_sent', {
+        agent_kind: agentKind,
+        launch_source: 'unknown',
+        request_kind: 'followup',
+        ...getCohortAtEmit()
+      })
+    } catch (err) {
+      console.error('[agent-hooks] prompt-sent telemetry failed', err)
+    }
   }
 
   /** Sequence every ingress with runtime provenance, including hook/OSC precedence. */

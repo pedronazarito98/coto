@@ -20,12 +20,16 @@ import type { StructuredAgentSessionLifetimeContext } from '../termination/struc
 import type { StructuredAgentSessionTaskQueue } from '../host/structured-agent-session-task-queue'
 import type { StructuredAgentSessionConversationOpenOptions } from '../host/structured-agent-session-conversation-open'
 import type { StructuredAgentSessionConversations } from '../host/structured-agent-session-conversations'
+import type { PendingGoneRunRepairEvidence } from '../delivery/structured-agent-session-pending-gone-run-commit'
 
 export type StructuredAgentSessionAttachContext = {
   deps: StructuredAgentSessionHostDeps
   runtimeState: StructuredAgentSessionHostRuntimeState
   sessions: Map<string, StructuredAgentSessionHostSession> &
-    Pick<StructuredAgentSessionConversations, 'observeSettledTurns' | 'snapshotSource'>
+    Pick<
+      StructuredAgentSessionConversations,
+      'observeSettledTurns' | 'snapshotSource' | 'observeConversationPublications'
+    >
   subscribers: Pick<
     AgentSessionSubscribers,
     'publishLiveText' | 'promptSuggestions' | 'contextUsage' | 'liveTextReaders'
@@ -35,7 +39,7 @@ export type StructuredAgentSessionAttachContext = {
       sessionId: string,
       journal: AgentSessionJournal,
       activity?: AgentSessionTurnActivity | null,
-      renewActivity?: boolean
+      renewActivity?: boolean | 'queue-only'
     ) => void
   }
   tasks: StructuredAgentSessionTaskQueue
@@ -56,6 +60,7 @@ export type StructuredAgentSessionAttachContext = {
     sessionId: string,
     options?: StructuredAgentSessionConversationOpenOptions
   ) => Promise<StructuredAgentSessionHostSession | null>
+  trackPendingGoneRunRepair?: (sessionId: string, evidence?: PendingGoneRunRepairEvidence) => void
 }
 
 export type StructuredAgentSessionAttachOptions = {
@@ -66,6 +71,7 @@ export type StructuredAgentSessionAttachOptions = {
   onAcquisitionFailed?: AttachFlowInput['onAcquisitionFailed']
   /** The queued message a start is for; see `StructuredAgentSessionProviderChild.startedFor`. */
   startedFor?: string
+  telemetryCallerKey?: string
   startupOptions?: Readonly<Record<string, string>>
   /** A close, an admitted Stop or quit aborted this attach: its refusal is that abort's. */
   onAborted?: () => void
@@ -82,9 +88,16 @@ export type StructuredAgentSessionAttachOptions = {
 
 /** What a start's own startup attempt carries to its acquisition from the attach options. */
 export function attachStartupAttemptFields(
-  options: StructuredAgentSessionAttachOptions
-): Pick<AttachFlowInput, 'startupAttemptId' | 'startupOptions' | 'accountFence'> {
+  options: StructuredAgentSessionAttachOptions,
+  selection?: StructuredAgentSessionHostSession['restartSelection']
+): Pick<
+  AttachFlowInput,
+  'startupAttemptId' | 'startupOptions' | 'accountFence' | 'restartAccountCurrent'
+> {
   return {
+    ...(selection && selection.messageId === options.startedFor
+      ? { restartAccountCurrent: selection.current }
+      : {}),
     ...(options.startupAttemptId ? { startupAttemptId: options.startupAttemptId } : {}),
     ...(options.startupOptions ? { startupOptions: options.startupOptions } : {}),
     ...(options.accountFence ? { accountFence: options.accountFence } : {})

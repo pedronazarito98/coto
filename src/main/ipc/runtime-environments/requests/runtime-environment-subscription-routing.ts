@@ -18,7 +18,11 @@ import { decodeRuntimeEnvironmentSubscriptionEvents } from '../subscriptions/run
 import { runtimeCallQueuePool } from './runtime-environment-call-queue'
 import { isTimedPRRead } from '../../../../shared/remote-runtime/rpc/runtime-rpc-call-queue'
 import { enqueueRuntimeSubscription } from '../../../../shared/remote-runtime/rpc/runtime-rpc-subscription-queue'
+import { CLAIM_LEGACY_JOURNAL_RETIREMENT } from '../../../../shared/remote-runtime/protocol/legacy-journal-retirement-relay'
+import { isTelemetryEnabled } from '../../../telemetry/client'
+import { observeRemoteLegacyJournalRetirement } from '../subscriptions/remote-legacy-journal-retirement'
 import {
+  executeSupportRoutedCall,
   shouldRouteSubscriptionBySupport,
   subscribeSupportRoutedRuntimeEnvironment
 } from './runtime-environment-support-routing'
@@ -67,6 +71,34 @@ export async function subscribeRuntimeEnvironment(
   if (refusal) {
     throw new RemoteRuntimeClientError(refusal.code, refusal.message)
   }
+  const retirement =
+    method === 'runtime.clientEvents.subscribe' && !executionHost
+      ? observeRemoteLegacyJournalRetirement(async (runtimeId, params) => {
+          const response = await executeSupportRoutedCall({
+            userDataPath,
+            environment,
+            method: CLAIM_LEGACY_JOURNAL_RETIREMENT,
+            params,
+            timeoutMs: DEFAULT_REMOTE_RUNTIME_TIMEOUT_MS,
+            expectedRuntimeId: runtimeId,
+            expectedPairingRevision: environment.pairingRevision,
+            idlePassive: true,
+            recordUsage: false,
+            signal,
+            prepareGuard: params.result
+              ? undefined
+              : async () => () => {
+                  if (!isCurrent() || (!params.notAccepting && !isTelemetryEnabled())) {
+                    throw new Error('Telemetry consent unavailable')
+                  }
+                }
+          })
+          if (!response.ok) {
+            throw new Error(response.error.code)
+          }
+          return response.result
+        }, isCurrent)
+      : undefined
   let completeTimed = (): void => {}
   const callbacks = {
     onEvent: decodeRuntimeEnvironmentSubscriptionEvents(
@@ -77,9 +109,11 @@ export async function subscribeRuntimeEnvironment(
         }
         rawCallbacks.onEvent(event)
       },
-      isCurrent
+      isCurrent,
+      retirement?.available
     ),
     onClose: () => {
+      retirement?.close()
       completeTimed()
       rawCallbacks.onClose()
     }
@@ -90,7 +124,7 @@ export async function subscribeRuntimeEnvironment(
   let markedUsed = false
   const markUsedOnce = (runtimeId: string): void => {
     // A relayed stream's answers carry its WSL host's runtime, never the paired machine's.
-    if (markedUsed || !isCurrent() || executionHost) {
+    if (markedUsed || !isCurrent() || executionHost || preparation?.background === true) {
       return
     }
     markedUsed = true
@@ -145,7 +179,8 @@ export async function subscribeRuntimeEnvironment(
           timeoutMs: effectiveTimeoutMs,
           callbacks,
           isCurrent,
-          signal
+          signal,
+          background: preparation?.background === true
         })
       }
       return await subscribeRemoteRuntimeTransport(
@@ -176,7 +211,19 @@ export async function subscribeRuntimeEnvironment(
     }
   }
   if (!isTimedPRRead(method, rawParams)) {
-    return connect()
+    const subscription = await connect().catch((error: unknown) => {
+      retirement?.close()
+      throw error
+    })
+    return retirement
+      ? {
+          ...subscription,
+          close: () => {
+            retirement.close()
+            subscription.close()
+          }
+        }
+      : subscription
   }
   const subscription = await enqueueRuntimeSubscription(
     runtimeCallQueuePool,

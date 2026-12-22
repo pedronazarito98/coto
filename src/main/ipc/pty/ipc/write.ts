@@ -3,6 +3,7 @@ import { getPtyIpc } from '../pty-host-bindings'
 import type { OrcaRuntimeService } from '../../../runtime/orca-runtime'
 import { createPtyWriteInput } from './write-input'
 import { installPtyTerminalAttentionIpcHandler } from './terminal-attention'
+import { observeTerminalUserInput } from '../../../telemetry/protected-milestones'
 import { isActiveManagedAuthBlocked } from '../../../orca-profiles/cloud-auth/active-team-capabilities'
 
 export function installPtyWriteIpcHandlers(deps: {
@@ -17,7 +18,8 @@ export function installPtyWriteIpcHandlers(deps: {
     writePtyInputAccepted,
     isPtyWritePayload,
     isPtyViewportClaimPayload,
-    isHoldingWindowForPty
+    isHoldingWindowForPty,
+    isTrustedPtyWindowEvent
   } = createPtyWriteInput(deps)
 
   const hostViewportClaimTails = new Map<string, Promise<boolean>>()
@@ -41,6 +43,13 @@ export function installPtyWriteIpcHandlers(deps: {
   }
   // Input from every client lands here; agent sleep reads it back with who else is viewing.
   installPtyTerminalAttentionIpcHandler(deps)
+
+  ipcMain.removeAllListeners('pty:noteUserInput')
+  ipcMain.on('pty:noteUserInput', (event) => {
+    if (isTrustedPtyWindowEvent(event)) {
+      observeTerminalUserInput()
+    }
+  })
 
   ipcMain.on('pty:write', (event, args: unknown) => {
     if (

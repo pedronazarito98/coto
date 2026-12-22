@@ -2,7 +2,6 @@ import { contextBridge, ipcRenderer } from 'electron'
 import { HIDDEN_WINDOW_FRAME_PUMP_STOP_CHANNEL } from '../shared/app-lifecycle/windows/hidden-window-frame-pump'
 import { installHiddenWindowFramePump } from './renderer/hidden-window-frame-pump'
 import type { PreloadApi } from './api-types'
-import { disabledTelemetryApi } from './api/diagnostics/telemetry-api'
 import { installBrowserFindListener } from './renderer/renderer-runtime'
 import { installHistorySwipeWheel } from './history-swipe/history-swipe-wheel'
 import { appApi } from './api/app-bridge'
@@ -109,6 +108,17 @@ import { speechApi } from './api/speech/speech-bridge'
 
 installBrowserFindListener()
 
+const telemetryTrackApi: PreloadApi['telemetryTrack'] = (name, props) =>
+  ipcRenderer.invoke('telemetry:track', name, props)
+const telemetrySetOptInApi: PreloadApi['telemetrySetOptIn'] = (optedIn) =>
+  ipcRenderer.invoke('telemetry:setOptIn', optedIn)
+const telemetryAcknowledgeBannerApi: PreloadApi['telemetryAcknowledgeBanner'] = () =>
+  ipcRenderer.invoke('telemetry:acknowledgeBanner')
+const telemetryAssignBrowserExtensionsBannerApi: PreloadApi['telemetryAssignBrowserExtensionsBanner'] =
+  () => ipcRenderer.invoke('telemetry:assignBrowserExtensionsBanner')
+const telemetryGetConsentStateApi: PreloadApi['telemetryGetConsentState'] = () =>
+  ipcRenderer.invoke('telemetry:getConsentState')
+
 const api = {
   app: appApi,
   orcaProfiles: orcaProfilesApi,
@@ -141,7 +151,11 @@ const api = {
   linear: linearApi,
   jira: jiraApi,
   starNag: starNagApi,
-  ...disabledTelemetryApi,
+  telemetryTrack: telemetryTrackApi,
+  telemetrySetOptIn: telemetrySetOptInApi,
+  telemetryAcknowledgeBanner: telemetryAcknowledgeBannerApi,
+  telemetryGetConsentState: telemetryGetConsentStateApi,
+  telemetryAssignBrowserExtensionsBanner: telemetryAssignBrowserExtensionsBannerApi,
   diagnostics: diagnosticsApi,
   agentCliAutoUpdate: agentCliAutoUpdateApi,
   settings: settingsApi,

@@ -86,8 +86,16 @@ export abstract class AgentHookServerStateContract {
   protected abstract attachStatusTiming(
     payload: AgentHookEventPayload,
     now?: number,
-    observedAt?: number
+    observedAt?: number,
+    freshRun?: boolean
   ): EnrichedAgentHookEventPayload
+
+  protected abstract hashPromptForTelemetryDedupe(prompt: string): string
+
+  protected abstract maybeTrackAgentPromptSent(
+    payload: AgentHookEventPayload,
+    previousStatus: EnrichedAgentHookEventPayload | undefined
+  ): void
 
   protected abstract stampObservation(
     payload: AgentHookEventPayload,

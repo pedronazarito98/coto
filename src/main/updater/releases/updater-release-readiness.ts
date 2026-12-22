@@ -2,7 +2,6 @@ import { net } from 'electron'
 import { parse } from 'yaml'
 import {
   getUpdateManifestNamesForPlatform,
-  MAIN_RELEASES_URL,
   WINDOWS_ARM64_UPDATE_CHANNEL,
   WINDOWS_X64_UPDATE_CHANNEL
 } from '../../../shared/updater/release-channel'
@@ -15,7 +14,7 @@ import { raceWithAbort } from './updater-release-delay'
 
 const inFlightAssetHeads = new Map<string, Promise<ReleaseReadiness>>()
 
-const RELEASES_DOWNLOAD_BASE = `${MAIN_RELEASES_URL}/download`
+const RELEASES_DOWNLOAD_BASE = 'https://github.com/stablyai/orca/releases/download'
 export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {
@@ -150,7 +149,8 @@ async function getReleaseAssetReadiness(
   const isGitHubReleaseAsset =
     forceManualRedirect ||
     (process.platform === 'win32' &&
-      (isRelativeAsset || assetName.startsWith(`${RELEASES_DOWNLOAD_BASE}/`)))
+      (isRelativeAsset ||
+        /^https:\/\/github\.com\/stablyai\/orca\/releases\/download\//i.test(assetName)))
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, assetName.split('/').findLast(Boolean) ?? assetName)
     : assetName
@@ -236,7 +236,7 @@ export async function getPlatformManifestStatus(
     let manifest: Parameters<typeof getManifestAssetNames>[0]
     let assetNames: string[]
     try {
-      manifest = parse(manifestText)
+      manifest = parse(manifestText, { maxAliasCount: 0, logLevel: 'silent' })
       assetNames = getManifestAssetNames(manifest)
     } catch {
       return status('not-ready')

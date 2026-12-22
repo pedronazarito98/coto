@@ -14,6 +14,12 @@ import { getBrowserHostRequestRegistry } from '../../../browser-host/leases/brow
 import { GOOGLE_SETUP_CARDS_CLIENT_CAPABILITY } from '../../../../../shared/google/google-connect-types'
 import { registerGoogleCardRenderer } from '../../../../google/google-card-reach'
 import {
+  STRUCTURED_CHAT_START_TELEMETRY_CLIENT_CAPABILITY,
+  STRUCTURED_CHAT_PROMPT_TELEMETRY_CLIENT_CAPABILITY
+} from '../../../../../shared/agent-session/requests/structured-chat-dispatch-telemetry'
+import { subscribeStructuredChatTelemetry } from '../../../../telemetry/structured-chat-dispatch'
+import { structuredCallerFor } from '../structured-sessions/creation/structured-agent-session-gate'
+import {
   AgentWorkspaceTracker,
   workspaceTeammateOf
 } from '../../../../bots/team-share/agent-workspace-tracker'
@@ -21,6 +27,7 @@ import { callerTakesTabList } from '../../../session-tabs/person/person-workspac
 import { getLegacyJournalRetirementRelay } from '../../../../native-chat/agent-session-journal/journal-legacy-retirement-relay'
 import {
   LEGACY_JOURNAL_DELETE_DIAGNOSTICS_CAPABILITY,
+  LEGACY_JOURNAL_HOST_VERSION_CAPABILITY,
   LEGACY_JOURNAL_RETIREMENT_AVAILABLE,
   LEGACY_JOURNAL_RETIREMENT_CLIENT_CAPABILITY
 } from '../../../../../shared/remote-runtime/protocol/legacy-journal-retirement-relay'
@@ -79,12 +86,12 @@ export const CLIENT_EVENT_METHODS = [
         // Mobile discards terminalSideEffects; filter per-OSC batch frames before they cross the relay.
         const unsubscribe = runtime.onClientEvent(
           (event) => {
-            // Only a desktop keeps an agent CLI update list; a phone would search its query cache for nothing.
-            // Phones keep no desktop sidebar lineage either, so a Dispatch write is noise there.
+            // Phones keep no desktop sidebar lineage, so a Dispatch write is noise there.
+            // Phones get agent attention as pushes; only a desktop parks session mirrors.
             if (
-              (event.type === 'agentCliUpdateFinished' ||
-                event.type === 'agentOrchestrationChanged' ||
-                event.type === 'activityMarksChanged') &&
+              (event.type === 'agentOrchestrationChanged' ||
+                event.type === 'activityMarksChanged' ||
+                event.type === 'terminalAgentAttention') &&
               clientKind === 'mobile'
             ) {
               return
@@ -129,6 +136,25 @@ export const CLIENT_EVENT_METHODS = [
           clientCapabilities?.includes(GOOGLE_SETUP_CARDS_CLIENT_CAPABILITY)
             ? registerGoogleCardRenderer()
             : undefined
+        const readsStarts = clientCapabilities?.includes(
+          STRUCTURED_CHAT_START_TELEMETRY_CLIENT_CAPABILITY
+        )
+        const readsPrompts =
+          ctx.caller?.kind === 'paired-device' &&
+          clientKind === 'runtime' &&
+          clientCapabilities?.includes(STRUCTURED_CHAT_PROMPT_TELEMETRY_CLIENT_CAPABILITY)
+        const unsubscribeTelemetry =
+          readsStarts || readsPrompts
+            ? subscribeStructuredChatTelemetry((event, callerKey) => {
+                if (
+                  callerKey === structuredCallerFor(ctx).callerKey &&
+                  (event.type === 'structuredChatPromptAccepted' ? readsPrompts : readsStarts)
+                ) {
+                  emit(event)
+                }
+              })
+            : undefined
+
         let unsubscribeRetirement: (() => void) | undefined
         const seq = ++clientEventSubscriptionSeq
         const subscriptionId = `runtime-client-events-${connectionId ?? 'inproc'}-${seq}`
@@ -139,6 +165,7 @@ export const CLIENT_EVENT_METHODS = [
             unsubscribe()
             unregisterHostVolunteer?.()
             unregisterCardRenderer?.()
+            unsubscribeTelemetry?.()
             tracker?.dispose()
             unsubscribeRetirement?.()
             emit({ type: 'end' })
@@ -169,6 +196,7 @@ export const CLIENT_EVENT_METHODS = [
           snapshot: {
             // The host's SSH targets are its own, as `sshStateChanged` is.
             sshStates: teammate ? [] : sshStates,
+            botQueueFollowUps: settings.botFollowUps === 'queue',
             nativeChatQueueFollowUps: settings.nativeChatQueueFollowUps,
             nativeChatCiResultLines: settings.nativeChatCiResultLines
           }
@@ -204,15 +232,22 @@ export const CLIENT_EVENT_METHODS = [
         return null
       }
       const claim = relay.claim(device, owner)
-      if (
-        !claim ||
-        ctx.clientCapabilities?.includes(LEGACY_JOURNAL_DELETE_DIAGNOSTICS_CAPABILITY)
-      ) {
-        return claim
+      if (!claim) {
+        return null
       }
-      // Older desktops strictly validate the original event shape.
-      const { delete_errno: _errno, delete_step: _step, ...event } = claim.event
-      return { receipt: claim.receipt, event }
+      const supportsDiagnostics = ctx.clientCapabilities?.includes(
+        LEGACY_JOURNAL_DELETE_DIAGNOSTICS_CAPABILITY
+      )
+      const supportsHostVersion = ctx.clientCapabilities?.includes(
+        LEGACY_JOURNAL_HOST_VERSION_CAPABILITY
+      )
+      // Older desktops strictly validate the original claim and event shapes.
+      const event = supportsDiagnostics
+        ? claim.event
+        : (({ delete_errno: _errno, delete_step: _step, ...rest }) => rest)(claim.event)
+      return supportsHostVersion
+        ? { receipt: claim.receipt, event, hostAppVersion: claim.hostAppVersion }
+        : { receipt: claim.receipt, event }
     }
   }),
   defineMethod({
