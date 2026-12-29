@@ -36,6 +36,7 @@ import { agentCliInstallationProblemOf } from '../../agent-launch/agent-cli-inst
 import { failedCreateRefusal } from '../acquisition/structured-agent-session-failed-create-refusal'
 import { isLaunchAccountFenced } from '../providers/structured-agent-session-adapter-errors'
 import type { AgentSessionAccountHome } from '../../../../shared/agent-session/lifecycle/accounts/agent-session-account-home'
+import { errorMessage } from '../../../../shared/errors/error-message'
 import { startFailureDiagnosticOf } from './structured-agent-session-failure-text'
 import {
   joinClosingStructuredAgentSessionChild,
@@ -65,6 +66,8 @@ export type StructuredAgentSessionResumeOutcome =
       accountFenced?: true
       failure?: SubmissionRejectionFact
       startKey?: string | null
+      /** The start failed only after it had published an agent child. */
+      childPublished?: true
     })
 
 const AGENT_START_CALLER_KEY = 'trusted-local:agent-start'
@@ -78,6 +81,7 @@ export async function claimStructuredAgentSessionAgent(
   context: StructuredAgentSessionAttachContext,
   sessionId: string,
   startedFor?: string,
+  telemetryCallerKey?: string,
   retryAccount?: AgentSessionAccountHome
 ): Promise<StructuredAgentSessionStartClaim> {
   try {
@@ -106,20 +110,17 @@ export async function claimStructuredAgentSessionAgent(
       sessionId,
       startedFor,
       (lock, attemptId, accountFence) =>
-        runStart(context, sessionId, startedFor, lock, attemptId, retryAccount ?? accountFence)
+        runStart(
+          context,
+          sessionId,
+          startedFor,
+          lock,
+          attemptId,
+          telemetryCallerKey,
+          retryAccount ?? accountFence
+        )
     )
   }
-}
-
-export async function startStructuredAgentSessionAgent(
-  context: StructuredAgentSessionAttachContext,
-  sessionId: string,
-  startedFor?: string
-): Promise<StructuredAgentSessionResumeOutcome> {
-  const claim = await context.serialize(sessionId, async () =>
-    claimStructuredAgentSessionAgent(context, sessionId, startedFor)
-  )
-  return claim.outcome
 }
 
 export function startStructuredAgentSessionAgentForOperation(
@@ -133,9 +134,15 @@ export function startStructuredAgentSessionAgentForOperation(
 
 export async function claimOperationStart(
   context: StructuredAgentSessionAttachContext,
-  sessionId: string
+  sessionId: string,
+  telemetryCallerKey?: string
 ): Promise<StructuredAgentSessionStartClaim> {
-  const claim = await claimStructuredAgentSessionAgent(context, sessionId)
+  const claim = await claimStructuredAgentSessionAgent(
+    context,
+    sessionId,
+    undefined,
+    telemetryCallerKey
+  )
   return {
     outcome: claim.outcome.catch((error: unknown) => {
       context.deps.logger.warn('starting the agent for an operation failed', {
@@ -154,6 +161,7 @@ async function runStart(
   startedFor: string | undefined,
   lock: StructuredAgentSessionAttachLock,
   attemptId: string,
+  telemetryCallerKey?: string,
   accountFence?: AgentSessionAccountHome
 ): Promise<StructuredAgentSessionResumeOutcome> {
   if (await stalledStructuredAgentReplay(context, sessionId, startedFor, lock)) {
@@ -189,6 +197,7 @@ async function runStart(
     attached = await attachStructuredAgentSessionForStart(context, callerKey, params, {
       lock,
       startupAttemptId: attemptId,
+      ...(telemetryCallerKey ? { telemetryCallerKey } : {}),
       ...(startedFor === undefined ? {} : { startedFor }),
       ...(startupOptions ? { startupOptions } : {}),
       ...(accountFence ? { accountFence } : {}),
@@ -300,10 +309,7 @@ function settledResumeRefusal(
     return null
   }
   return failedCreateRefusal(
-    agentSessionRefusalFromReference(
-      reference,
-      outcome.message ?? (error instanceof Error ? error.message : String(error))
-    ),
+    agentSessionRefusalFromReference(reference, outcome.message ?? errorMessage(error)),
     outcome.status,
     context.deps.store.getRecord(sessionId)
   )

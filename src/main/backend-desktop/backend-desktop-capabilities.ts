@@ -6,9 +6,12 @@ import {
   type WebFrameMain
 } from 'electron'
 import { pathToFileURL } from 'node:url'
+import { agentTokenUsageDailySchema } from '../../shared/telemetry/schemas/telemetry-agent-token-usage-schema'
 import { claudeProfileTranscriptDirs } from '../claude-usage/transcript-file-discovery'
 import { managedOpenCodeAccountDataDirs } from '../opencode/accounts/opencode-managed-account-data-dirs'
 import { readUsageWorktreeCatalog } from '../usage/worktree-attribution/usage-worktree-metadata'
+import { isTelemetryEnabled } from '../telemetry/client'
+import { captureAgentTokenUsageDaily } from '../telemetry/agent-token-usage-capture'
 import type { UsageWorktreeSource } from '../usage/worktree-attribution/usage-worktree-metadata'
 import { windowOfSender } from '../window/app-window-registry'
 import { desktopRendererHtmlPath } from '../window/desktop-bundle-paths'
@@ -68,7 +71,7 @@ export function listBackendWindows(trustedOnly: boolean): WebContents[] {
 export function createBackendDesktopCapabilities(
   store: UsageWorktreeSource | null,
   secretsHost: DesktopSecretsHost = createDesktopSecretsHost(),
-  onRuntimeControl?: (method: string, params: unknown) => Promise<unknown>
+  onRuntimeControl?: (method: string, params: unknown, signal: AbortSignal) => Promise<unknown>
 ): (method: string, params: unknown, signal: AbortSignal) => Promise<unknown> {
   return async (method, params, signal) => {
     if (
@@ -76,7 +79,7 @@ export function createBackendDesktopCapabilities(
         method === BACKEND_RUNTIME_CORE_IPC_HOST_METHOD) &&
       onRuntimeControl
     ) {
-      return onRuntimeControl(method, params)
+      return onRuntimeControl(method, params, signal)
     }
     if (method === 'usage.catalog') {
       if (!store) {
@@ -90,8 +93,11 @@ export function createBackendDesktopCapabilities(
     if (method === 'usage.openCodeAccountDataDirs') {
       return managedOpenCodeAccountDataDirs()
     }
-    if (method === 'usage.telemetry.enabled' || method === 'usage.telemetry.captureDaily') {
-      return false
+    if (method === 'usage.telemetry.enabled') {
+      return isTelemetryEnabled()
+    }
+    if (method === 'usage.telemetry.captureDaily') {
+      return captureAgentTokenUsageDaily(agentTokenUsageDailySchema.parse(params))
     }
     if (method === DESKTOP_JIRA_HTTP_FETCH_METHOD) {
       return relayDesktopHttpFetch(params, signal)
@@ -249,6 +255,7 @@ export type BackendChildMessage = {
   capabilities?: string[]
   incarnation?: string
   stage?: string
+  errorCode?: string
 }
 
 export function isBackendReadyMessage(

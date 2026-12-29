@@ -22,6 +22,7 @@ import {
 } from '../../app-shell/chrome/workspace-chrome-metrics'
 import { AgentDashboardSettingsMenu } from './settings/AgentDashboardSettingsMenu'
 import { useLiveDashboardSnapshot } from './snapshot/useLiveDashboardSnapshot'
+import { useAgentDashboardTelemetry } from './board/use-agent-dashboard-telemetry'
 import { useTranslate } from '@/i18n/use-translate'
 import { resolveSidebarDrawerLeftEdge } from '@/components/sidebar/chrome/sidebar-drawer-left-edge'
 import { selectAppRailWidth, selectWorkspaceListOpen } from '@/components/app-rail/app-rail-layout'
@@ -49,6 +50,7 @@ function AgentDashboardDrawerBody({
   onMenuOpenChange: (open: boolean) => void
 }): React.JSX.Element {
   const snapshot = useLiveDashboardSnapshot()
+  useAgentDashboardTelemetry('in_window')
 
   // Pop-out IPC rejects this renderer; in-window reads/reveals must use the store directly.
   const handleAckAgent = useCallback((paneKey: string, intent: AgentSubjectReadIntent) => {
@@ -78,6 +80,7 @@ function AgentDashboardDrawerBody({
       containerClassName="h-full w-full bg-transparent"
       onAckAgent={handleAckAgent}
       onRevealAgent={handleRevealAgent}
+      onDialogWorktreeChange={appStoreActions.setAgentDashboardDialogWorktreeId}
       onBrowserForeground={onFocusHandoff}
       onClose={onClose}
       headerActions={

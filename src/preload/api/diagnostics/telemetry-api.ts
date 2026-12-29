@@ -2,12 +2,9 @@ import type { BrowserExtensionsBannerAssignmentReply } from '../../../shared/bro
 import type { ResourceViewAdmission } from '../../../shared/diagnostics/resource-view-admission'
 import type { PerfNoticeSignals } from '../../../shared/diagnostics/perf-notice-signals'
 import type { TelemetryConsentState } from '../../../shared/telemetry/telemetry-consent-types'
+import type { OpenPerformanceCountInput } from '../../../shared/telemetry/schemas/telemetry-open-performance-schemas'
 import type { FrameMainWindowState } from '../../../shared/diagnostics/frame-window-state'
-import type { MemorySnapshot, StatsSummary } from '../../../shared/diagnostics/process-stats-types'
-
-export type StatsApi = {
-  getSummary: () => Promise<StatsSummary>
-}
+import type { MemorySnapshot } from '../../../shared/diagnostics/process-stats-types'
 
 // Diagnostics IPC payloads; mirror the runtime types in `src/main/observability/{index,bundle}.ts`.
 export type DiagnosticsStatusPayload = {
@@ -52,16 +49,19 @@ export type DiagnosticsApi = {
   readFrameWindowState: () => Promise<FrameMainWindowState>
 }
 
-// Keep older clients compatible without exposing event or consent IPC channels.
-export const disabledTelemetryApi = {
-  telemetryTrack: (_name: string, _props: Record<string, unknown>): Promise<boolean> =>
-    Promise.resolve(false),
-  telemetrySetOptIn: (_optedIn: boolean): Promise<void> => Promise.resolve(),
-  telemetryGetConsentState: (): Promise<TelemetryConsentState> =>
-    Promise.resolve({ effective: 'disabled', reason: 'orca_disabled' }),
-  telemetryAssignBrowserExtensionsBanner: (): Promise<BrowserExtensionsBannerAssignmentReply> =>
-    Promise.resolve({ status: 'not_enrolled' }),
-  telemetryAcknowledgeBanner: (): Promise<void> => Promise.resolve()
+export type TelemetryApi = {
+  /** Use lib/telemetry.ts; true means captured/already recorded today, void is a legacy reply. */
+  telemetryTrack: (name: string, props: Record<string, unknown>) => Promise<boolean | void>
+  /** Main permits at most five consent mutations per session. */
+  telemetrySetOptIn: (optedIn: boolean) => Promise<void>
+  /** Main retains upload payloads so the renderer cannot read or substitute arbitrary bytes. */
+  diagnostics: DiagnosticsApi
+  telemetryGetConsentState: () => Promise<TelemetryConsentState>
+  /** Asks main which browser extensions banner this install follows. */
+  telemetryAssignBrowserExtensionsBanner: () => Promise<BrowserExtensionsBannerAssignmentReply>
+  /** Banner dismissal opts in without emitting telemetry_opted_in; shares the consent rate limit. */
+  telemetryAcknowledgeBanner: () => Promise<void>
+  /** Present only in sampled full windows; counts one chat or workspace open outcome. */
+  telemetryCountOpen?: (count: OpenPerformanceCountInput) => void
+  memory: MemoryApi
 }
-
-export type TelemetryApi = typeof disabledTelemetryApi

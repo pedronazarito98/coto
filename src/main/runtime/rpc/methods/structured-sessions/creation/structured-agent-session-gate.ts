@@ -2,7 +2,7 @@
 // except rename, which also admits rename-only clients (requireRenameStructuredHost).
 // Legacy tab restore may still install the host for fallback rows; that never admits agentSession calls.
 
-import { assertBotGroupSessionAccess } from '../../../../../bots/bot-group-session-access'
+import { assertBotGroupSessionAccess } from '../../../../../bots/groups/bot-group-session-access'
 import { agentSessionRefusalError } from '../../../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import { AGENT_SESSION_RENAME_ONLY_CLIENT_CAPABILITY } from '../../../../../../shared/agent-session/capabilities/structured-agent-session-surface-capabilities'
 import { getStructuredAgentSessionHost } from '../../../../../native-chat/agent-session-wire/host/structured-agent-session-registry'
@@ -73,7 +73,7 @@ export function requireStructuredSessionHost(
     assertBotGroupSessionAccess(ctx.runtime, sessionId)
   }
   const host = requireStructuredHost(ctx)
-  requireStructuredAgentAudience(ctx, host.sessionAgent(sessionId) ?? '')
+  requireStructuredAgentAudience(ctx, host.reads.sessionAgent(sessionId) ?? '')
   return host
 }
 
@@ -89,7 +89,7 @@ export function installedStructuredSessionHost(
   if (!host) {
     return null
   }
-  requireStructuredAgentAudience(ctx, host.sessionAgent(sessionId) ?? '')
+  requireStructuredAgentAudience(ctx, host.reads.sessionAgent(sessionId) ?? '')
   return host
 }
 
@@ -164,9 +164,35 @@ export async function requireRenameStructuredHost(
 export function structuredCallerFor(ctx: RpcContext): StructuredAgentSessionCaller {
   return {
     clientKind: ctx.clientKind,
+    telemetryOwnerKey:
+      ctx.caller?.kind === 'paired-device'
+        ? ctx.clientKind === 'runtime'
+          ? ctx.caller.deviceId
+          : ctx.clientKind === 'mobile'
+            ? ctx.pairedDeviceParentId
+            : undefined
+        : undefined,
+    userClient:
+      ctx.caller?.kind === 'desktop'
+        ? 'desktop'
+        : ctx.caller?.kind === 'paired-device'
+          ? ctx.clientKind === 'mobile'
+            ? 'mobile'
+            : ctx.clientKind === 'runtime'
+              ? 'desktop'
+              : undefined
+          : undefined,
     callerKey:
       ctx.caller?.kind === 'paired-device'
         ? rpcCallerOperationKey(ctx.caller)
         : ctx.clientId?.trim() || `trusted-local:${ctx.clientKind ?? 'runtime'}`
+  }
+}
+
+/** A message picked for another agent switches the chat to it, so this client must use it too. */
+export function structuredSendCallerFor(ctx: RpcContext): StructuredAgentSessionCaller {
+  return {
+    ...structuredCallerFor(ctx),
+    readsAgent: (agent) => clientReadsStructuredSessionAgent(ctx, agent)
   }
 }

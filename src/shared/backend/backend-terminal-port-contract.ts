@@ -7,6 +7,7 @@ type Direction = 'toBackend' | 'toRenderer'
 const channels = {
   toBackend: new Set([
     'pty:write',
+    'pty:noteUserInput',
     'pty:resize',
     'pty:claimViewport',
     'pty:reportGeometry',
@@ -20,6 +21,7 @@ const channels = {
     'pty:rendererDispatcherReady',
     'pty:setActiveRendererPty',
     'pty:setRendererPtyVisible',
+    'pty:prioritizeRestore',
     'pty:setHiddenRendererPty',
     'pty:setPtyDeliveryInterest',
     'pty:serializeBuffer:response',

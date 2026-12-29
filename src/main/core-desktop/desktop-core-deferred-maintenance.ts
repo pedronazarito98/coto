@@ -8,6 +8,7 @@ import { createWorkspaceCleanupRunnerGate } from '../workspaces/cleanup/workspac
 import { worktreeRemovalLifetime } from '../workspaces/removal/worktree-removal-lifetime'
 import { wslHostsServing } from '../wsl/host-lifecycle/wsl-host-gate'
 import { hasWslMoveJournalFiles } from '../startup/wsl-move-startup-probe'
+import { afterAgentHookDecision } from '../agent-hooks/installation/agent-hook-host-settings'
 
 const STAR_NAG_IPC_CHANNELS = [
   'star-nag:dismiss',
@@ -105,10 +106,12 @@ export function scheduleDeferredMaintenance(
       .catch((error) => {
         console.warn('[worktrees] Failed to sweep leftover worktree directories:', error)
       })
-    worktreeRemovalLifetime.resume(() => runtime.finishInterruptedWorktreeRemovals())
+    worktreeRemovalLifetime.resume(() =>
+      runtime.parts.workspaces.finishInterruptedWorktreeRemovals()
+    )
   })
   afterFirstWindow(() => {
-    void store.gcStaleWorktreeMeta().catch((error) => {
+    void store.parts.metadata.gcStaleWorktreeMeta().catch((error) => {
       console.warn('[worktrees] Failed to collect stale worktree metadata:', error)
     })
   })
@@ -116,10 +119,17 @@ export function scheduleDeferredMaintenance(
   afterFirstWindow(() => {
     void import('../opencode/status-hooks/opencode-status-plugin-startup-refresh')
       .then(({ refreshInstalledOpenCodeStatusPlugins }) =>
-        refreshInstalledOpenCodeStatusPlugins(store.getSettings())
+        afterAgentHookDecision(store, refreshInstalledOpenCodeStatusPlugins)
       )
       .catch((error) => console.warn('[opencode] Failed to refresh status plugins:', error))
   })
+  if (process.platform === 'win32') {
+    afterFirstWindow(() => {
+      void import('../telemetry/wsl-usage-reporter')
+        .then(({ WslUsageReporter }) => new WslUsageReporter(store, paths.userData).start())
+        .catch((error) => console.warn('[telemetry] Failed to start WSL usage reporter:', error))
+    })
+  }
   // Suspended permission probes left by older builds hold LaunchServices slots until every app launch hangs.
   if (process.platform === 'darwin') {
     afterFirstWindow(() => {

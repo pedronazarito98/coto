@@ -1,3 +1,4 @@
+import { holdPRRefreshForRemoteClient } from '../../../../github/pull-requests/refresh/pr-refresh-ease'
 import {
   getRegisteredSshState,
   listRegisteredSshTargets
@@ -14,11 +15,17 @@ import { getBrowserHostRequestRegistry } from '../../../browser-host/leases/brow
 import { GOOGLE_SETUP_CARDS_CLIENT_CAPABILITY } from '../../../../../shared/google/google-connect-types'
 import { registerGoogleCardRenderer } from '../../../../google/google-card-reach'
 import {
+  STRUCTURED_CHAT_START_TELEMETRY_CLIENT_CAPABILITY,
+  STRUCTURED_CHAT_PROMPT_TELEMETRY_CLIENT_CAPABILITY
+} from '../../../../../shared/agent-session/requests/structured-chat-dispatch-telemetry'
+import { subscribeStructuredChatTelemetry } from '../../../../telemetry/structured-chat-dispatch'
+import { structuredCallerFor } from '../structured-sessions/creation/structured-agent-session-gate'
+import {
   AgentWorkspaceTracker,
   workspaceTeammateOf
 } from '../../../../bots/team-share/agent-workspace-tracker'
 import { callerTakesTabList } from '../../../session-tabs/person/person-workspace-target'
-import { getLegacyJournalRetirementRelay } from '../../../../native-chat/agent-session-journal/journal-legacy-retirement-relay'
+import { getLegacyJournalRetirementRelay } from '../../../../native-chat/agent-session-journal/legacy-retirement/journal-legacy-retirement-relay'
 import {
   LEGACY_JOURNAL_DELETE_DIAGNOSTICS_CAPABILITY,
   LEGACY_JOURNAL_HOST_VERSION_CAPABILITY,
@@ -26,8 +33,8 @@ import {
   LEGACY_JOURNAL_RETIREMENT_CLIENT_CAPABILITY
 } from '../../../../../shared/remote-runtime/protocol/legacy-journal-retirement-relay'
 import type { RpcContext } from '../../core'
-import type { BotNeedsYouCounts } from '../../../../../shared/bots/bot-change-scope'
-import { needsLegacyBotCounts } from '../bots-list-facts'
+import type { BotNeedsYouCounts } from '../../../../../shared/bots/core/bot-change-scope'
+import { needsLegacyBotCounts } from '../bots/roster/list-facts'
 
 function legacyJournalRetirementDevice(ctx: RpcContext): string | undefined {
   return ctx.clientKind === 'runtime' &&
@@ -58,6 +65,8 @@ export const CLIENT_EVENT_METHODS = [
     name: 'runtime.clientEvents.subscribe',
     permission: 'workspace',
     share: 'not-shared',
+    // The Mac republishes host changes it already observes.
+    callers: { phone: 'paired-desktop', teammate: { class: 'filtered', hostWindow: 'none' } },
     params: ClientEventsSubscribeParams,
     handler: async (params, ctx, emit) => {
       const { runtime, connectionId, clientKind, pairedDeviceId, clientCapabilities } = ctx
@@ -116,6 +125,8 @@ export const CLIENT_EVENT_METHODS = [
           },
           { consumesTerminalSideEffects: clientKind !== 'mobile', tabLists }
         )
+        // In-process callers have no connection.
+        const releasePRRefresh = connectionId ? holdPRRefreshForRemoteClient() : undefined
         // The server asks only the owner's computers to host a page no one placed.
         const unregisterHostVolunteer =
           params.browserHostRequests === true &&
@@ -130,6 +141,25 @@ export const CLIENT_EVENT_METHODS = [
           clientCapabilities?.includes(GOOGLE_SETUP_CARDS_CLIENT_CAPABILITY)
             ? registerGoogleCardRenderer()
             : undefined
+        const readsStarts = clientCapabilities?.includes(
+          STRUCTURED_CHAT_START_TELEMETRY_CLIENT_CAPABILITY
+        )
+        const readsPrompts =
+          ctx.caller?.kind === 'paired-device' &&
+          clientKind === 'runtime' &&
+          clientCapabilities?.includes(STRUCTURED_CHAT_PROMPT_TELEMETRY_CLIENT_CAPABILITY)
+        const unsubscribeTelemetry =
+          readsStarts || readsPrompts
+            ? subscribeStructuredChatTelemetry((event, callerKey) => {
+                if (
+                  callerKey === structuredCallerFor(ctx).callerKey &&
+                  (event.type === 'structuredChatPromptAccepted' ? readsPrompts : readsStarts)
+                ) {
+                  emit(event)
+                }
+              })
+            : undefined
+
         let unsubscribeRetirement: (() => void) | undefined
         const seq = ++clientEventSubscriptionSeq
         const subscriptionId = `runtime-client-events-${connectionId ?? 'inproc'}-${seq}`
@@ -138,8 +168,10 @@ export const CLIENT_EVENT_METHODS = [
           () => {
             subscribed = false
             unsubscribe()
+            releasePRRefresh?.()
             unregisterHostVolunteer?.()
             unregisterCardRenderer?.()
+            unsubscribeTelemetry?.()
             tracker?.dispose()
             unsubscribeRetirement?.()
             emit({ type: 'end' })
@@ -149,13 +181,12 @@ export const CLIENT_EVENT_METHODS = [
         )
 
         // Listen before snapshotting to close the subscribe race and replay sleep state missed during disconnect.
-        for (const event of runtime.getTerminalSleepClientEventSnapshot?.() ?? []) {
-          if (runtime.clientEventHeard(event, tabLists)) {
+        for (const event of runtime.parts.workspaces.getTerminalSleepClientEventSnapshot()) {
+          if (runtime.parts.events.clientEventHeard(event, tabLists)) {
             deliver(event)
           }
         }
-        for (const event of runtime.getNativeChatLaunchDraftResolutionClientEventSnapshot?.() ??
-          []) {
+        for (const event of runtime.parts.startupPrompts.getNativeChatLaunchDraftResolutionClientEventSnapshot()) {
           deliver(event)
         }
         const sshStates = listRegisteredSshTargets().flatMap((target) => {
@@ -189,6 +220,7 @@ export const CLIENT_EVENT_METHODS = [
     name: 'runtime.clientEvents.claimLegacyJournalRetirement',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'refused', teammate: 'refused' },
     params: ClaimLegacyJournalRetirementParams,
     handler: async ({ consumer, notAccepting, result }, ctx) => {
       const device = legacyJournalRetirementDevice(ctx)
@@ -228,6 +260,7 @@ export const CLIENT_EVENT_METHODS = [
     name: 'runtime.clientEvents.unsubscribe',
     permission: 'workspace',
     share: 'not-shared',
+    callers: { phone: 'paired-desktop', teammate: { class: 'own', hostWindow: 'none' } },
     params: ClientEventsUnsubscribeParams,
     handler: async (params, { runtime, connectionId }) => {
       const expectedPrefix = `runtime-client-events-${connectionId ?? 'inproc'}-`

@@ -12,10 +12,9 @@ export const RELEASE_CHANNEL_LABELS: Readonly<Record<ReleaseChannel, string>> = 
 }
 
 /** Keep dev tags out of the 10-entry main releases feed, where hourlies would evict stable/RC updates. */
-export const HOURLY_RELEASE_REPO = 'pedronazarito98/coto-hourly'
-export const ADHOC_RELEASE_REPO = 'pedronazarito98/coto-adhoc'
-export const MAIN_RELEASE_REPO = 'pedronazarito98/coto'
-export const MAIN_RELEASES_URL = `https://github.com/${MAIN_RELEASE_REPO}/releases`
+export const HOURLY_RELEASE_REPO = 'stablyai/orca-hourly'
+export const ADHOC_RELEASE_REPO = 'stablyai/orca-adhoc'
+export const MAIN_RELEASE_REPO = 'stablyai/orca'
 
 /** The dev channels, each published to its own repo rather than the main one. */
 const DEDICATED_REPO_CHANNELS = ['hourly', 'adhoc'] as const
