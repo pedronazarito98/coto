@@ -1,4 +1,3 @@
-import { watchChatSwitchSend } from '../../../telemetry/native-chat-switch-outcome'
 import { refuse } from '../../../../shared/agent-session/failures/agent-session-wire-refusals'
 import type { StructuredSendAnswer } from '../../agent-session-journal/submissions/journal-mail-observation'
 import { conversationCommandInFlight } from './structured-conversation-command-admission'
@@ -46,16 +45,9 @@ export class StructuredConversationCommandController {
     }
     this.heldSends.set(key, (this.heldSends.get(key) ?? 0) + 1)
     try {
-      return await watchChatSwitchSend(
-        () => this.context().deps.store.getRecord(sessionId),
-        caller,
-        params,
-        (asked) =>
-          sendStructuredAgentSessionTurn(this.context(), caller, params, {
-            clearInFlight: this.pending.has(sessionId),
-            asked
-          })
-      )
+      return await sendStructuredAgentSessionTurn(this.context(), caller, params, {
+        clearInFlight: this.pending.has(sessionId)
+      })
     } finally {
       const left = (this.heldSends.get(key) ?? 0) - 1
       if (left > 0) {

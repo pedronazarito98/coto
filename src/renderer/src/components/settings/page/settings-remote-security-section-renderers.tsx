@@ -93,18 +93,18 @@ export function renderPrivacySettingsSection(
   context: SettingsRenderContext,
   t: Translate = translate
 ): React.JSX.Element {
-  const { model, navigation, view } = context
+  const { navigation, view } = context
   return (
     <SettingsSection
       id="privacy"
-      title={t('auto.components.settings.Settings.742ca66ea6', 'Privacy & telemetry')}
+      title={t('auto.components.settings.privacy.search.6d258d2ed6', 'Diagnostics')}
       description={t(
-        'auto.components.settings.Settings.c1b43dc4e2',
-        'Anonymous usage data and telemetry controls.'
+        'auto.components.settings.privacy.search.8b08f32366',
+        'App diagnostics and support sharing controls.'
       )}
       searchEntries={navigation.getSectionSearchEntries('privacy')}
     >
-      {view.isSectionMounted('privacy') ? <PrivacyPane settings={model.settings} /> : null}
+      {view.isSectionMounted('privacy') ? <PrivacyPane /> : null}
     </SettingsSection>
   )
 }

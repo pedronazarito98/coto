@@ -63,20 +63,5 @@ export type CodexTrustGrantTelemetryEvent = {
   verifyClass?: CodexTrustGrantVerifyClass
 }
 
-type CodexTrustGrantTelemetry = (event: CodexTrustGrantTelemetryEvent) => void
-
-// Inject telemetry because plain-Node CLI bundles cannot import its Electron dependencies.
-let telemetry: CodexTrustGrantTelemetry = () => {}
-
-export function setCodexTrustGrantTelemetry(tracker: CodexTrustGrantTelemetry): void {
-  telemetry = tracker
-}
-
-export function emitCodexTrustGrantTelemetry(event: CodexTrustGrantTelemetryEvent): void {
-  try {
-    telemetry(event)
-  } catch (error) {
-    // Telemetry failures must not change the grant outcome.
-    console.warn('[codex-trust-grant] failed to emit telemetry', error)
-  }
-}
+// Keep upstream callers typed without forwarding grant outcomes.
+export function emitCodexTrustGrantTelemetry(_event: CodexTrustGrantTelemetryEvent): void {}

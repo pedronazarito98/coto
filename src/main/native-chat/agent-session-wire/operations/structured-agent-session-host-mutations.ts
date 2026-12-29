@@ -2,7 +2,6 @@
 // provider-only effects start their child before admission, sends start through delivery.
 
 import { moving } from '../host/structured-agent-session-account-move-transition'
-import { rememberNativeChatPrompt } from '../../../telemetry/native-chat-prompt-submissions'
 import type {
   AgentSessionCancelResult,
   AgentSessionMutationEnvelope,
@@ -96,15 +95,6 @@ export function sendStructuredAgentSessionTurn(
           const blocked = await beforeSend(context, record, params, caller.callerKey)
           if (blocked) {
             return blocked
-          }
-          if (params.userSend && !params.body.command) {
-            rememberNativeChatPrompt(
-              ctx.journal,
-              params.envelope.clientOperationId,
-              ctx.agent,
-              caller.userClient,
-              caller.telemetryOwnerKey
-            )
           }
           const admission = { ...params, readsAgent: caller.readsAgent }
           return finishHostSend(context, ctx, params, () =>

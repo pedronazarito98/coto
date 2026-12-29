@@ -2,6 +2,7 @@ import { net } from 'electron'
 import { parse } from 'yaml'
 import {
   getUpdateManifestNamesForPlatform,
+  MAIN_RELEASES_URL,
   WINDOWS_ARM64_UPDATE_CHANNEL,
   WINDOWS_X64_UPDATE_CHANNEL
 } from '../../../shared/updater/release-channel'
@@ -19,7 +20,7 @@ import { raceWithAbort } from './updater-release-delay'
 
 const inFlightAssetHeads = new Map<string, Promise<ReleaseReadiness>>()
 
-const RELEASES_DOWNLOAD_BASE = 'https://github.com/stablyai/orca/releases/download'
+const RELEASES_DOWNLOAD_BASE = `${MAIN_RELEASES_URL}/download`
 export const FETCH_TIMEOUT_MS = 5000
 
 export function getReleaseDownloadUrl(tag: string): string {
@@ -175,9 +176,7 @@ async function getReleaseAssetReadiness(
   }
   const isRelativeAsset = !/^https?:\/\//i.test(assetName)
   const isGitHubReleaseAsset =
-    forceManualRedirect ||
-    isRelativeAsset ||
-    /^https:\/\/github\.com\/stablyai\/orca\/releases\/download\//i.test(assetName)
+    forceManualRedirect || isRelativeAsset || assetName.startsWith(`${RELEASES_DOWNLOAD_BASE}/`)
   const pathname = isRelativeAsset ? manifestAssetPathname(assetName) : assetName
   const assetUrl = isRelativeAsset
     ? getReleaseAssetUrl(tag, pathname.split('/').findLast(Boolean) ?? pathname)

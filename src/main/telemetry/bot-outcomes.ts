@@ -23,7 +23,6 @@ export type SlackQuestionCardPostPass = ReturnType<typeof createSlackQuestionCar
 
 const [seenPosts, seenRefusals] = [new Set<string>(), new Set<string>()]
 const committedSw = new WeakSet<object>()
-es.registerEventSamplingSessionReset(() => (seenPosts.clear(), seenRefusals.clear()))
 export const clamp = (n: number) => (Number.isFinite(n) && n > 0 ? Math.min(65_535, n | 0) : 0)
 export const safe = (fn: () => boolean) => {
   try {

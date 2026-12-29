@@ -10,7 +10,6 @@ export type MilestoneInstallCohort = z.infer<typeof milestoneInstallCohortSchema
 export const firstAgentInteractionSourceSchema = lazyZodSchema(() =>
   z.enum(['orca_send', 'native_chat', 'mobile_chat', 'unattributed_prompt'])
 )
-export type FirstAgentInteractionSource = z.infer<typeof firstAgentInteractionSourceSchema>
 
 // terminal_input: genuine xterm user input admitted by a local/remote transport, including buffered input; never its bytes.
 export const meaningfulActivityTriggerSchema = lazyZodSchema(() =>
@@ -23,7 +22,6 @@ export const meaningfulActivityTriggerSchema = lazyZodSchema(() =>
     'terminal_input'
   ])
 )
-export type MeaningfulActivityTrigger = z.infer<typeof meaningfulActivityTriggerSchema>
 
 // Observed prompt/message submission, never inferred from a launch or provider outcome.
 export const firstAgentInteractionSchema = lazyZodSchema(() =>

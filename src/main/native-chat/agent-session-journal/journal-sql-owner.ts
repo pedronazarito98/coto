@@ -15,7 +15,6 @@ import type { JournalSqlStoredRecords } from './chat-reads/journal-sql-database-
 import { loadJournalRolloutConfig } from './store/journal-rollout-flag'
 import { restoreJournalSqlFailure } from './journal-sql-failure'
 import { isSqliteReadOnly } from '../../sqlite/sqlite-read-failure'
-import { recordChatWriterReplacedReadOnly } from '../../telemetry/open-performance-summary'
 import * as ownerHolds from './sql-writer/journal-sql-owner-holds'
 import * as ownerWorker from './sql-writer/journal-sql-owner-worker'
 
@@ -371,10 +370,9 @@ export class JournalSqlOwner {
       this.activeWorker?.worker === worker &&
       this.workerReadySettled &&
       !this.workerReadOnly &&
-      isSqliteReadOnly(response.error) &&
-      this.idle.retire()
+      isSqliteReadOnly(response.error)
     ) {
-      recordChatWriterReplacedReadOnly()
+      this.idle.retire()
     }
   }
 

@@ -1,7 +1,5 @@
 import { forgetProviderRelayRunVerdict } from '../../../provider-relay/app-provider-relays'
 import { takeProviderRelayFrontRefused } from '../../../provider-relay/provider-relay-front-pins'
-import { observeNativeChatPromptSubmissions } from '../../../telemetry/native-chat-prompt-submissions'
-import { observeChatSwitch } from '../../../telemetry/native-chat-switch-outcome'
 import { readAgentJournalTurn } from '../../../../shared/agent-session/lifecycle/records/agent-session-turn-record'
 import type { JournalWriterCommit } from '../../agent-session-journal/writing/journal-writer-changes'
 import { StructuredAgentSessionConversations } from './structured-agent-session-conversations'
@@ -27,7 +25,6 @@ export function createStructuredAgentSessionPublicationWiring(input: {
       input.client().turnCompletionFeed.replyEnds.noteCommit(id, rows)
       input.observeRows()?.(id, journal, rows)
       input.deps().sidecarPromptSuggestions?.observeCommit(id, journal, rows)
-      observeNativeChatPromptSubmissions(journal, rows)
       const delivery = input.delivery()
       if (delivery?.hasPendingOffAccount(id)) {
         if (commitSettledWork(rows)) {
@@ -36,7 +33,6 @@ export function createStructuredAgentSessionPublicationWiring(input: {
           delivery.noteOffAccountCommit(id)
         }
       }
-      observeChatSwitch(id, journal, rows, () => input.deps().store.getRecord(id)?.provider)
     },
     forget: (id) => {
       input.client().requestFailures.forget(id)

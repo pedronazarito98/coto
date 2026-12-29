@@ -31,21 +31,8 @@ export const HOST_FOLDERS_FAILURE_REASONS = ['unreachable', 'timed_out', 'refuse
 export type OpenTimingBand = (typeof OPEN_TIMING_BANDS)[number]
 export type OpenWorkspaceCountBucket = (typeof OPEN_WORKSPACE_COUNT_BUCKETS)[number]
 export type ChatOpenFailureReason = (typeof CHAT_OPEN_FAILURE_REASONS)[number]
-export type WorkspaceOpenFailureReason = (typeof WORKSPACE_OPEN_FAILURE_REASONS)[number]
 export type HostFoldersTimingBand = (typeof HOST_FOLDERS_TIMING_BANDS)[number]
 export type HostFoldersFailureReason = (typeof HOST_FOLDERS_FAILURE_REASONS)[number]
-
-export type OpenPerformanceCountKey =
-  | `chat_first_${OpenTimingBand}`
-  | `chat_later_${OpenTimingBand}`
-  | `workspace_first_${OpenTimingBand}`
-  | `workspace_repeat_${OpenTimingBand}`
-  | `chat_failed_${ChatOpenFailureReason}`
-  | 'chat_failed_recovered'
-  | 'chat_writer_replaced_readonly'
-  | `workspace_failed_${WorkspaceOpenFailureReason}`
-  | `host_folders_${HostFoldersTimingBand}`
-  | `host_folders_failed_${HostFoldersFailureReason}`
 
 export const openPerformanceCountSchema = lazyZodSchema(() =>
   z.discriminatedUnion('kind', [

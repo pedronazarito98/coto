@@ -298,16 +298,12 @@ export class LoadedCohortMigrationOperations {
       typeof existing?.existedBeforeTelemetryRelease === 'boolean'
         ? existing.existedBeforeTelemetryRelease
         : fileExistedOnLoad
-    const savedChoice = typeof existing?.optedIn === 'boolean' || existing?.optedIn === null
-    // Absent, not null: a desktop that opens this profile later still applies its own default.
-    const leaveUnset =
-      !savedChoice && !resolvedExistedBefore && this.runtime.leaveUsageSharingUnset === true
     // Partial telemetry blocks still require migration unless all invariants hold.
     if (
       typeof existing?.existedBeforeTelemetryRelease === 'boolean' &&
       validId &&
       existing.onboardingAgentSurfaceCohort === inherited &&
-      (savedChoice || leaveUnset)
+      existing.optedIn === false
     ) {
       return state
     }
@@ -319,8 +315,7 @@ export class LoadedCohortMigrationOperations {
         telemetry: {
           ...existing,
           existedBeforeTelemetryRelease: resolvedExistedBefore,
-          // Preserve explicit true, false and null; only absence uses the cohort default.
-          ...(savedChoice || leaveUnset ? {} : { optedIn: resolvedExistedBefore ? null : true }),
+          optedIn: false,
           installId: validId ? installId : randomUUID(),
           onboardingAgentSurfaceCohort: validId
             ? inherited

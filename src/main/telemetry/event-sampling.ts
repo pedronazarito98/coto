@@ -10,7 +10,6 @@ import type { Store } from '../persistence/loading-store/store'
 
 export const HEALTH_SAMPLE_RATE = 0.05
 const INSTALL_SAMPLE_BUCKETS = 10_000
-const CHAT_ACCOUNT_SWITCH_SAMPLE_RATE = 0.1
 
 function isInstallSampled(
   installId: string | null | undefined,
@@ -29,36 +28,8 @@ export function isHealthSampled(installId: string | null | undefined): boolean {
   return isInstallSampled(installId, 'health', HEALTH_SAMPLE_RATE)
 }
 
-export function telemetryInstallSampleRate(
-  name: EventName,
-  props: Readonly<Record<string, unknown>>,
-  installId: string
-): 0 | typeof CHAT_ACCOUNT_SWITCH_SAMPLE_RATE | undefined {
-  if (
-    props?.surface === 'chat' &&
-    (name === 'automatic_account_switch_attempt' ||
-      name === 'automatic_account_switch_limit_reached' ||
-      name === 'automatic_account_switch_continued')
-  ) {
-    return isInstallSampled(installId, 'chat-account-switch', CHAT_ACCOUNT_SWITCH_SAMPLE_RATE)
-      ? CHAT_ACCOUNT_SWITCH_SAMPLE_RATE
-      : 0
-  }
-  return undefined
-}
-
-// Low-volume protected milestones: never sampled and exempt from the shared session ceiling.
-const PROTECTED_MILESTONE_EVENTS: ReadonlySet<string> = new Set<EventName>([
-  'first_agent_interaction',
-  'meaningful_activity_day'
-])
-
-export function isProtectedMilestoneEvent(name: string): boolean {
-  return PROTECTED_MILESTONE_EVENTS.has(name)
-}
-
 // First chat send per client each UTC day stays exact for adoption and active-day counts.
-export type ChatClient = 'desktop' | 'mobile'
+type ChatClient = 'desktop' | 'mobile'
 const chatMessageSentDay = new Map<ChatClient | 'switch', number>()
 // Caps `agent_hook_ran_long` at one event per install every two UTC days, seeded once from settings.
 let agentHookRanLongDay: number | null | undefined
@@ -119,11 +90,8 @@ function deletedChatsDiscardFailureKey(props: Readonly<Record<string, unknown>>)
 }
 
 const BOT_CAPS = { bot_agent_switch: 4, slack_question_card: 8, bot_workspace_cleanup_run: 4 }
-export type BotOutcomeEvent = keyof typeof BOT_CAPS
-const [botCounts, sessionResets] = [new Map<BotOutcomeEvent, number>(), new Set<() => void>()]
-let sessionGeneration = 0
-export const registerEventSamplingSessionReset = (fn: () => void) => void sessionResets.add(fn)
-export const getEventSamplingSessionGeneration = () => sessionGeneration
+type BotOutcomeEvent = keyof typeof BOT_CAPS
+const botCounts = new Map<BotOutcomeEvent, number>()
 export const hasBotOutcomeSessionBudget = (n: BotOutcomeEvent) =>
   (botCounts.get(n) ?? 0) < BOT_CAPS[n]
 const isBotOutcomeEvent = (n: EventName): n is BotOutcomeEvent => n in BOT_CAPS
@@ -301,16 +269,4 @@ export function noteTelemetryEventQueued(
   } catch (err) {
     console.warn('[telemetry] failed to persist chat sampling day', err)
   }
-}
-
-export function resetEventSamplingForSession(): void {
-  chatMessageSentDay.clear()
-  agentHookRanLongDay = undefined
-  addedModelRefusedDay = undefined
-  unattributedHookReasonsSeen.clear()
-  workflowOutcomeSlotsSeen.clear()
-  deletedChatsDiscardFailuresSeen.clear()
-  botCounts.clear()
-  sessionGeneration += 1
-  sessionResets.forEach((fn) => fn())
 }

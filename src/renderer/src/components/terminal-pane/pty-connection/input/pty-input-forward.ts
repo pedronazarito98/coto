@@ -30,7 +30,6 @@ import {
 import type { ConnectPanePtySession } from '../connect-pane-pty-session'
 import type { InterruptInputIntent } from '../agent-identity/interrupt-input-intent'
 import type { PaneSessionBase } from '../pane-session-field-groups'
-import { recordAdmittedTerminalUserInput } from '@/diagnostics/telemetry/telemetry'
 import { noteTerminalWebglAtlasTyping } from '@/lib/pane-manager/terminal-rendering/terminal-webgl-atlas-rebuild-interaction'
 import type { AgentStatusEntry } from '../../../../../../shared/agent-status/contracts/agent-status-types'
 import type { IDisposable } from '@xterm/xterm'
@@ -161,9 +160,6 @@ export function installPtyInputForward(session: PtyInputForwardSession): void {
         .sendInputAccepted(data, inputKind)
         .then((accepted): boolean | Promise<boolean> | null => {
           if (accepted) {
-            if (wasUserInput) {
-              recordAdmittedTerminalUserInput()
-            }
             // Why: rejected writes use transport recovery and must not arm a parser probe.
             session.markAcceptedTerminalInputSent()
             session.observeAcceptedShellCommandInput(data)
@@ -191,9 +187,6 @@ export function installPtyInputForward(session: PtyInputForwardSession): void {
       session.predictiveEcho?.onBoundaryInput()
       session.viewportClaim.claimForUserActivity(data)
       if (session.transport.sendInput(data, inputKind)) {
-        if (wasUserInput) {
-          recordAdmittedTerminalUserInput()
-        }
         session.markAcceptedTerminalInputSent()
         session.observeAcceptedShellCommandInput(data)
         session.observeAcceptedTerminalInput(data, intent)
@@ -208,9 +201,6 @@ export function installPtyInputForward(session: PtyInputForwardSession): void {
       ? session.predictiveEcho.runForwardedInput(() => session.transport.sendInput(data, inputKind))
       : session.transport.sendInput(data, inputKind)
     if (sent) {
-      if (wasUserInput) {
-        recordAdmittedTerminalUserInput()
-      }
       session.predictiveEcho?.onUserInput(data, wasUserInput)
       session.markAcceptedTerminalInputSent()
       session.observeAcceptedShellCommandInput(data)

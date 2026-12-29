@@ -14,7 +14,6 @@ import {
 } from '../creation/structured-agent-session-gate'
 import { isAgentSessionProviderSwitchReleased } from '../../../../../../shared/agent-session/lifecycle/provider-switch/agent-session-provider-switch-release'
 import { readsQueuedImageCards } from '../attachments/structured-agent-session-queued-image-capability'
-import { recordMobileChatSend } from '../../../../../telemetry/mobile-client-telemetry'
 import { typedByOf } from '../../../callers/rpc-caller-typed-by'
 import {
   desktopBrowserBridgeRequesterPeerKey,
@@ -45,11 +44,6 @@ export async function sendStructuredAgentSessionForClient(
     userSend: true,
     queuedImageCards: readsQueuedImageCards(context)
   })
-  recordMobileChatSend(
-    context.clientKind,
-    host.reads.sessionAgent(params.envelope.sessionId),
-    result
-  )
   if (result.ok && !result.replayed) {
     noteDesktopBrowserBridgeInputRequester(
       context.runtime,

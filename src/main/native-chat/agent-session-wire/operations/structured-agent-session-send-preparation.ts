@@ -3,7 +3,6 @@ import type { StructuredSendHostParams } from '../delivery/structured-agent-sess
 import { bindTarget, moving } from '../host/structured-agent-session-account-move-transition'
 import { withdrawMoveCard } from '../host/structured-agent-session-account-move-queue'
 import type { TurnOutcome } from './structured-agent-session-turns'
-import { forgetNativeChatPrompt } from '../../../telemetry/native-chat-prompt-submissions'
 import type { RestartAccountCheck } from '../providers/structured-agent-session-adapter'
 import { settleRestartSelection } from '../delivery/structured-agent-session-input-readiness'
 import { RestartContinuationSupersededError } from '../recovery/structured-agent-session-restart-continuation'
@@ -237,7 +236,6 @@ export async function finishHostSend(
   const id = params.envelope.clientOperationId
   const move = params.targetAccount && params.continuation
   const forget = () => {
-    forgetNativeChatPrompt(ctx.journal, id)
     settleRestartSelection(context.sessions.get(ctx.sessionId), id)
   }
   try {

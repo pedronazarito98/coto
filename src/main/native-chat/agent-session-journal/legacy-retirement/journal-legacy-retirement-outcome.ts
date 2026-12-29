@@ -9,26 +9,6 @@ import { LEGACY_SOURCE_INVENTORY, type LegacyProofCounts } from './journal-legac
 
 export type LegacyJournalRetirementEvent = z.infer<typeof legacyJournalRetirementSchema>
 
-export type LegacyJournalRetirementOffer = {
-  signature: string
-  event: LegacyJournalRetirementEvent
-  hostAppVersion: string
-  commit: () => Promise<boolean>
-}
-
-type Host = {
-  report?: (event: LegacyJournalRetirementEvent) => Promise<unknown>
-  /** Whether a report would be taken now; a cheap check before resending one that wasn't. */
-  accepting?: () => boolean
-  offer?: (report: LegacyJournalRetirementOffer) => () => void
-  refreshOffer?: () => void
-}
-let host: Host | undefined
-
-export function setLegacyJournalRetirementHost(next: Host | undefined): void {
-  host = next
-}
-
 export type LegacyJournalRetirementOutcome = Pick<
   LegacyJournalRetirementEvent,
   | 'outcome'
@@ -96,9 +76,7 @@ export class LegacyJournalRetirementLaunchReport {
     }
     // No cross-launch deduplication or retries can write to a profile we cannot use.
     this.reported = true
-    const event = legacyJournalRetirementEvent({ defer, deletes })
-    logLegacyJournalRetirement(event)
-    await sendLegacyJournalRetirement(event)
+    logLegacyJournalRetirement(legacyJournalRetirementEvent({ defer, deletes }))
   }
 }
 
@@ -111,18 +89,6 @@ function logLegacyJournalRetirement(event: LegacyJournalRetirementEvent): void {
       ` ${event.completeness}${event.resumed ? ', resumed' : ''}, chats ${event.chats_bucket},` +
       ` size ${event.source_bytes_bucket}, took ${event.active_ms_bucket})`
   )
-}
-
-/** True only when the usage client took the event (consent given, under its limits). */
-export async function sendLegacyJournalRetirement(
-  event: LegacyJournalRetirementEvent
-): Promise<boolean> {
-  // Reporting never fails the cleanup.
-  try {
-    return (await host?.report?.(event)) === true
-  } catch {
-    return false
-  }
 }
 
 function countBucket(
@@ -178,29 +144,17 @@ function durationBucket(
               : 'gte_1h'
 }
 
-/**
- * Logs every launch's outcome; reports it when it, its progress buckets or the app version differ
- * from what this store last reported, so a saved state yields one report per version.
- */
+/** Logs every launch's outcome on this computer; nothing is reported. */
 export class LegacyJournalRetirementReporter {
-  private last: string | null | undefined
   private readonly logged = new Set<string>()
-  private withdrawOffer?: () => void
-  /** The latest report the usage client didn't take, sent again once it would. */
-  private unsent: { event: LegacyJournalRetirementEvent; signature: string } | null = null
 
   constructor(
-    private readonly writer: {
-      maintain(operation: { kind: 'legacy-retirement-reported'; value: string }): Promise<unknown>
-    },
+    _writer: unknown,
     private readonly version: string | null,
     private readonly deletes: () => boolean
   ) {}
 
-  /** What the store last recorded; read once per launch, before the first report. */
-  saved(reported: string | null): void {
-    this.last ??= reported
-  }
+  saved(_reported: string | null): void {}
 
   async report(fields: Partial<LegacyJournalRetirementOutcome>): Promise<void> {
     const event = legacyJournalRetirementEvent({
@@ -233,70 +187,7 @@ export class LegacyJournalRetirementReporter {
       this.logged.add(signature)
       logLegacyJournalRetirement(event)
     }
-    // Whatever it says, this observation supersedes a refused older one.
-    this.unsent = null
-    if (!this.news(outcome, progress)) {
-      this.withdrawOffer?.()
-      this.withdrawOffer = undefined
-    } else if (host?.offer) {
-      // An unversioned run cannot safely record a cross-launch claim.
-      if (this.version) {
-        this.withdrawOffer = host.offer({
-          signature,
-          event,
-          hostAppVersion: this.version,
-          commit: () => this.commitAccepted(signature)
-        })
-      }
-    } else {
-      await this.deliver(event, signature)
-    }
-    host?.refreshOffer?.()
   }
 
-  /** A report the usage client refused (no consent yet, say) goes once it would take it. */
-  async resendUnsent(): Promise<void> {
-    host?.refreshOffer?.()
-    if (this.unsent && host?.accepting?.() === true) {
-      await this.deliver(this.unsent.event, this.unsent.signature)
-    }
-  }
-
-  // Marked reported only once the usage client took it, so a dropped event is sent again later.
-  private async deliver(event: LegacyJournalRetirementEvent, signature: string): Promise<void> {
-    if (!(await sendLegacyJournalRetirement(event))) {
-      this.unsent = { event, signature }
-      return
-    }
-    this.unsent = null
-    await this.commitAccepted(signature)
-  }
-
-  private async commitAccepted(signature: string): Promise<boolean> {
-    // The desktop already captured it. Keep that true in memory while retrying a failed write.
-    this.last = signature
-    try {
-      return (
-        (await this.writer.maintain({ kind: 'legacy-retirement-reported', value: signature })) ===
-        true
-      )
-    } catch {
-      return false
-    }
-  }
-
-  /** A different outcome than last reported, or the same one further along. */
-  private news(outcome: string, progress: number[]): boolean {
-    let last: unknown
-    try {
-      last = this.last ? JSON.parse(this.last) : null
-    } catch {
-      return true
-    }
-    if (!Array.isArray(last) || last[0] !== outcome || !Array.isArray(last[1])) {
-      return true
-    }
-    const before: unknown[] = last[1]
-    return progress.some((bucket, index) => bucket > Number(before[index] ?? -1))
-  }
+  async resendUnsent(): Promise<void> {}
 }

@@ -10,7 +10,6 @@ import {
 } from './terminal-subscribe-json-and-lease'
 import type { TerminalSubscriptionArgs } from './terminal-subscribe-types'
 import { registerTerminalSubscription } from './terminal-subscription-registration'
-import { recordMobileViewOpened } from '../../../../telemetry/mobile-client-telemetry'
 import { desktopBrowserBridgeRequesterPeerKey } from '../../../desktop-browser-bridge/desktop-browser-bridge-requester'
 
 export const TERMINAL_SUBSCRIBE_METHODS = [
@@ -28,7 +27,6 @@ export const TERMINAL_SUBSCRIBE_METHODS = [
         sendBinary,
         registerBinaryStreamHandler,
         signal,
-        clientKind,
         pairedDeviceId,
         clientId: viewerDeviceId,
         clientCapabilities
@@ -116,16 +114,6 @@ export const TERMINAL_SUBSCRIBE_METHODS = [
           isMobile,
           supportsDesktopViewportClaims: params.capabilities?.desktopViewportClaims === 1,
           supportsWriteUnavailable: params.capabilities?.writeUnavailable === 1,
-          // Only a full stream that published its snapshot counts; the lease under a chat view never does.
-          onEstablished: () =>
-            recordMobileViewOpened(
-              { clientKind, pairedDeviceId },
-              {
-                surface: 'terminal',
-                viewKey: `terminal:${ptyId}`,
-                agent: () => runtime.parts.agents.getPaneTerminalAgent(ptyId)
-              }
-            ),
           rendererMountRequestedBeforePty,
           missingHeadlessStateBeforeMobileFit,
           serializerGenerationBeforeMobileFit: missingHeadlessStateBeforeMobileFit

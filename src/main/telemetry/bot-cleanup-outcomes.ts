@@ -1,6 +1,5 @@
 // Non-throwing desktop telemetry tracker for scheduled bot workspace cleanup runs.
 import type * as S from '#shared/telemetry/schemas/telemetry-bot-outcome-schemas'
-import { getEventSamplingSessionGeneration } from './event-sampling'
 import { canEmit, clamp, emit, safe, sumReasons } from './bot-outcomes'
 
 type ClnF = S.BotWorkspaceCleanupFailureReason
@@ -41,7 +40,7 @@ export const hasBotCleanupScope = (s: BotStore, rules: Iterable<string>) =>
   s.getBots().length > 0 && [...rules].some((k) => k.includes(':botWorkspaces:{'))
 type R = readonly { reason: string }[]
 export function createBotWorkspaceCleanupTracker() {
-  let last: { gen: number; count: number; hXor: bigint; hSum: bigint } | null = null
+  let last: { count: number; hXor: bigint; hSum: bigint } | null = null
   return (
     trigger: string,
     only: unknown,
@@ -57,8 +56,6 @@ export function createBotWorkspaceCleanupTracker() {
     if (only || !tr || !canEmit('bot_workspace_cleanup_run')) {
       return
     }
-    const gen = getEventSamplingSessionGeneration()
-    last = last?.gen === gen ? last : null
     const rs = new Map<ClnF, number>()
     let [rm, ar, kp, fl, sRem, ab] = [0, 0, 0, 0, 0, 0]
     let [hXor, hSum] = [0n, 0n]
@@ -104,7 +101,7 @@ export function createBotWorkspaceCleanupTracker() {
       last = stop ? last : null
       return
     }
-    const [held, dg] = [s > 0 && !d && !fl && kp > 0, { gen, count: kp, hXor, hSum }]
+    const [held, dg] = [s > 0 && !d && !fl && kp > 0, { count: kp, hXor, hSum }]
     const same = last && last.count === kp && last.hXor === hXor && last.hSum === hSum
     if (held && (stop || same)) {
       return
